@@ -145,8 +145,8 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.22 }}
-            className="relative z-20 flex flex-col justify-between rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 lg:col-span-4"
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.52, delay: 0.22 }}
+            className="relative z-20 mt-24 flex flex-col justify-between rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 sm:mt-28 lg:col-span-4 lg:mt-0"
           >
             <div className="relative z-10">
               <DonationHandAnimation />
@@ -172,7 +172,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
             <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3">
               <a
                 href="#donate-upi"
-                className="inline-flex items-center gap-2 rounded-full bg-[#052F2F] px-5 py-2.5 font-display text-xs font-bold text-white ring-1 ring-white/20 transition-colors hover:bg-[#F09837]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#052F2F] px-5 py-2.5 font-display text-xs font-bold text-white ring-1 ring-white/20 transition-all hover:bg-[#F09837] active:scale-[0.98]"
               >
                 <HeartHandshake className="h-3.5 w-3.5" />
                 <span>{t.hero.ctaDonate}</span>
@@ -181,7 +181,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={onOpenPreview}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white/15 px-3.5 py-2 font-display text-xs font-bold text-white transition-colors hover:bg-white/25"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-white/15 px-3.5 py-2 font-display text-xs font-bold text-white transition-all hover:bg-white/25 active:scale-[0.98]"
               >
                 <Play className="h-3 w-3 fill-current" />
                 <span>{t.hero.previewLabel}</span>
@@ -193,12 +193,12 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.26 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.52, delay: 0.26 }}
             className="flex flex-col gap-4 lg:col-span-4"
           >
             {/* Amber gradient highlight card */}
             <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[26px] bg-gradient-to-br from-[#F4A23E] via-[#EA8E2B] to-[#CC721A] p-6 text-white shadow-lg shadow-[#EA8E2B]/20">
-              <div className="relative z-10 max-w-[230px]">
+              <div className="relative z-10 sm:max-w-[240px]">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 font-display text-[0.7rem] font-bold tracking-wider text-white uppercase backdrop-blur-xs">
                   <Sparkles className="h-3 w-3" />
                   <span>{t.donation.upiCardTitle}</span>

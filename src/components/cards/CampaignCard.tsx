@@ -70,16 +70,16 @@ export function CampaignCard({ campaignId }: CampaignCardProps) {
           </p>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
           <Link
             to={`/campaigns/${campaign.id}`}
-            className="inline-flex items-center justify-center rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-4 py-2.5 font-display text-xs font-bold text-[#0D2622] transition-colors hover:bg-[#E5F6EE]"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-4 py-2.5 font-display text-xs font-bold text-[#0D2622] transition-all hover:bg-[#E5F6EE] active:scale-[0.98]"
           >
             {t.common.learnMore}
           </Link>
           <Link
             to={`/donate?campaign=${encodeURIComponent(campaign.title)}`}
-            className="inline-flex items-center justify-center rounded-full bg-[#0D6E6E] px-4 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#095555]"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0D6E6E] px-4 py-2.5 font-display text-xs font-bold text-white transition-all hover:bg-[#095555] active:scale-[0.98]"
           >
             {t.common.donateNow}
           </Link>

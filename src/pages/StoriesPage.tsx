@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Clock, Info } from 'lucide-react';
 import { STORY_IMAGES } from '../data/foundationData';
 import { MISSION_ORDER } from '../data/pagesData';
@@ -99,13 +100,20 @@ export function StoriesPage() {
                 type="button"
                 onClick={() => setSelectedMission('all')}
                 aria-pressed={selectedMission === 'all'}
-                className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
+                className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
                   selectedMission === 'all'
-                    ? 'bg-[#0D6E6E] text-white'
+                    ? 'text-white'
                     : 'border border-[#0D6E6E]/18 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
                 }`}
               >
-                {t.campaigns.filterAll}
+                {selectedMission === 'all' && (
+                  <motion.span
+                    layoutId="stories-filter-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#0D6E6E]"
+                  />
+                )}
+                <span className="relative z-10">{t.campaigns.filterAll}</span>
               </button>
               {MISSION_ORDER.map((mId) => {
                 const active = selectedMission === mId;
@@ -115,24 +123,45 @@ export function StoriesPage() {
                     type="button"
                     onClick={() => setSelectedMission(mId)}
                     aria-pressed={active}
-                    className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
+                    className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
                       active
-                        ? 'bg-[#0D6E6E] text-white'
+                        ? 'text-white'
                         : 'border border-[#0D6E6E]/18 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
                     }`}
                   >
-                    {t.missions.items[mId].title}
+                    {active && (
+                      <motion.span
+                        layoutId="stories-filter-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#0D6E6E]"
+                      />
+                    )}
+                    <span className="relative z-10">{t.missions.items[mId].title}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((story) => (
-              <StoryCard key={story.id} storyId={story.id} />
-            ))}
-          </div>
+          <motion.div
+            layout
+            className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <AnimatePresence mode="popLayout">
+              {filtered.map((story) => (
+                <motion.div
+                  key={story.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <StoryCard storyId={story.id} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 

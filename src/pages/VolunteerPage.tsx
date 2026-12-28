@@ -5,6 +5,7 @@ import { FOUNDATION_INFO } from '../data/foundationData';
 import { useTranslation } from '../i18n';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
+import { SectionReveal } from '../components/common/SectionReveal';
 import { VolunteerForm } from '../components/forms/VolunteerForm';
 
 const roleAreaId: Record<string, string> = {
@@ -68,7 +69,7 @@ export function VolunteerPage() {
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Role Picker */}
-            <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <SectionReveal className="lg:sticky lg:top-24 lg:col-span-5">
               <SectionHeading
                 eyebrow={stepEyebrow}
                 title={rolesHeading}
@@ -84,10 +85,10 @@ export function VolunteerPage() {
                       key={role.id}
                       type="button"
                       onClick={() => setSelectedArea(areaKey)}
-                      className={`w-full cursor-pointer rounded-2xl border p-5 text-left transition-all ${
+                      className={`min-h-[44px] w-full cursor-pointer rounded-2xl border p-5 text-left transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
                         active
                           ? 'border-[#0D6E6E] bg-[#E5F6EE] shadow-sm'
-                          : 'border-[#0D6E6E]/12 bg-white hover:border-[#0D6E6E]/60'
+                          : 'border-[#0D6E6E]/12 bg-white hover:border-[#0D6E6E]/60 hover:shadow-xs'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -133,12 +134,12 @@ export function VolunteerPage() {
                   </a>
                 </div>
               </div>
-            </div>
+            </SectionReveal>
 
             {/* Right Volunteer Form */}
-            <div className="lg:col-span-7">
+            <SectionReveal delay={0.08} className="lg:col-span-7">
               <VolunteerForm defaultArea={selectedArea} />
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>

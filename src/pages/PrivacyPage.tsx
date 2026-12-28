@@ -3,6 +3,7 @@ import { AlertCircle, ArrowLeft } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/foundationData';
 import { useTranslation } from '../i18n';
 import { PageHero } from '../components/common/PageHero';
+import { SectionReveal } from '../components/common/SectionReveal';
 
 export function PrivacyPage() {
   const { t, language } = useTranslation();
@@ -92,8 +93,15 @@ export function PrivacyPage() {
               {t.legal.onThisPage}
             </p>
             <ul className="mt-3 space-y-2 text-sm font-medium text-[#0D6E6E]">
-              {sections.map((s) => (
-                <li key={s.title}>{s.title}</li>
+              {sections.map((s, idx) => (
+                <li key={s.title}>
+                  <a
+                    href={`#privacy-section-${idx}`}
+                    className="inline-block py-0.5 underline decoration-[#0D6E6E]/30 underline-offset-4 transition-colors hover:text-[#074444] hover:decoration-[#0D6E6E]"
+                  >
+                    {s.title}
+                  </a>
+                </li>
               ))}
             </ul>
             <Link
@@ -106,16 +114,18 @@ export function PrivacyPage() {
           </aside>
 
           <div className="space-y-6 text-[0.98rem] leading-[1.8] text-[#0D2622]/85 lg:col-span-8">
-            {sections.map((sec) => (
-              <section
-                key={sec.title}
-                className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 sm:p-9"
-              >
-                <h2 className="font-display text-xl font-extrabold text-[#0D6E6E]">
-                  {sec.title}
-                </h2>
-                <p className="mt-3">{sec.body}</p>
-              </section>
+            {sections.map((sec, idx) => (
+              <SectionReveal key={sec.title} delay={idx * 0.04}>
+                <section
+                  id={`privacy-section-${idx}`}
+                  className="scroll-mt-24 rounded-[24px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-shadow hover:shadow-md sm:p-9"
+                >
+                  <h2 className="font-display text-xl font-extrabold text-[#0D6E6E]">
+                    {sec.title}
+                  </h2>
+                  <p className="mt-3">{sec.body}</p>
+                </section>
+              </SectionReveal>
             ))}
           </div>
         </div>

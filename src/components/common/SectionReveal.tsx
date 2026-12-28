@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface SectionRevealProps {
   children: ReactNode;
@@ -12,12 +12,18 @@ export function SectionReveal({
   className = '',
   delay = 0,
 }: SectionRevealProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.44, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -34,16 +40,22 @@ export function StaggerContainer({
   children,
   className = '',
 }: StaggerContainerProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         show: {
           transition: {
-            staggerChildren: 0.065,
+            staggerChildren: 0.06,
           },
         },
       }}
@@ -61,14 +73,20 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 12 },
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.44, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
         },
       }}
       className={className}

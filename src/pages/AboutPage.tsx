@@ -106,8 +106,8 @@ export function AboutPage() {
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <SectionReveal className="lg:col-span-5">
-              <div className="rounded-[28px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-7 text-white shadow-xl shadow-[#0D6E6E]/12 sm:p-10">
-                <div className="flex items-center gap-5">
+              <div className="rounded-[28px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-6 text-white shadow-xl shadow-[#0D6E6E]/12 sm:p-10">
+                <div className="flex flex-col gap-4 min-[380px]:flex-row min-[380px]:items-center sm:gap-5">
                   <div className="h-20 w-20 shrink-0 rounded-2xl bg-[#F6FAF8] p-3 shadow-sm">
                     <img
                       src={logoSrc}
@@ -151,34 +151,35 @@ export function AboutPage() {
       {/* Mission & Vision */}
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <SectionReveal className="rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 shadow-xs sm:p-10">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F6EE] text-[#0D6E6E]">
-                <Target className="h-6 w-6 text-[#0D6E6E]" />
-              </span>
-              <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
-                {t.missionVision.missionTitle}
-              </h2>
-              <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/80">
-                {t.missionVision.missionText}
-              </p>
-            </SectionReveal>
+          <StaggerContainer className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <StaggerItem>
+              <div className="group h-full rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F6EE] text-[#0D6E6E] transition-transform duration-300 group-hover:scale-105">
+                  <Target className="h-6 w-6 text-[#0D6E6E]" />
+                </span>
+                <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
+                  {t.missionVision.missionTitle}
+                </h2>
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/80">
+                  {t.missionVision.missionText}
+                </p>
+              </div>
+            </StaggerItem>
 
-            <SectionReveal
-              delay={0.08}
-              className="rounded-[26px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7 shadow-xs sm:p-10"
-            >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#0D6E6E]">
-                <Compass className="h-6 w-6 text-[#0D6E6E]" />
-              </span>
-              <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
-                {t.missionVision.visionTitle}
-              </h2>
-              <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/82">
-                {t.missionVision.visionText}
-              </p>
-            </SectionReveal>
-          </div>
+            <StaggerItem>
+              <div className="group h-full rounded-[26px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#0D6E6E] transition-transform duration-300 group-hover:scale-105">
+                  <Compass className="h-6 w-6 text-[#0D6E6E]" />
+                </span>
+                <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
+                  {t.missionVision.visionTitle}
+                </h2>
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/82">
+                  {t.missionVision.visionText}
+                </p>
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -298,7 +299,7 @@ export function AboutPage() {
             {ROADMAP_STEPS.map((step) => (
               <StaggerItem
                 key={step.phase}
-                className="rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs"
+                className="rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <span className="inline-block rounded-full bg-[#E5F6EE] px-3 py-1 font-display text-xs font-bold text-[#0D6E6E]">
                   {step.phase}

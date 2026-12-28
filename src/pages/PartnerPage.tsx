@@ -3,6 +3,7 @@ import { FOUNDATION_INFO } from '../data/foundationData';
 import { useTranslation } from '../i18n';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
+import { SectionReveal } from '../components/common/SectionReveal';
 import { PartnershipForm } from '../components/forms/PartnershipForm';
 
 export function PartnerPage() {
@@ -40,14 +41,14 @@ export function PartnerPage() {
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Partnership Opportunities */}
-            <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <SectionReveal className="lg:sticky lg:top-24 lg:col-span-5">
               <SectionHeading eyebrow={eyebrow} title={title} />
 
               <div className="mt-6 space-y-4">
                 {t.involve.partnerships.map((tier) => (
                   <div
                     key={tier.id}
-                    className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-6 shadow-xs"
+                    className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <span className="inline-block rounded-full bg-[#E5F6EE] px-3 py-0.5 font-display text-[0.7rem] font-bold text-[#0D6E6E]">
                       {tier.audience}
@@ -94,12 +95,12 @@ export function PartnerPage() {
                   </a>
                 </div>
               </div>
-            </div>
+            </SectionReveal>
 
             {/* Partnership Inquiry Form */}
-            <div className="lg:col-span-7">
+            <SectionReveal delay={0.08} className="lg:col-span-7">
               <PartnershipForm />
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>

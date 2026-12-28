@@ -1,7 +1,11 @@
 import { Compass, Eye, Sprout } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import { ActionPillButton } from '../common/ActionPillButton';
-import { SectionReveal } from '../common/SectionReveal';
+import {
+  SectionReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../common/SectionReveal';
 
 export function MissionVisionSection() {
   const { t } = useTranslation();
@@ -24,10 +28,12 @@ export function MissionVisionSection() {
               {t.common.ourFullStory}
             </ActionPillButton>
           </div>
+        </SectionReveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <article className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg sm:p-9">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F6EE] text-[#0D6E6E]">
+        <StaggerContainer className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <StaggerItem>
+            <article className="group h-full rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0D6E6E]/8 sm:p-9">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F6EE] text-[#0D6E6E] transition-transform duration-300 group-hover:scale-105">
                 <Compass className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mt-5 font-display text-2xl font-extrabold text-[#0D2622]">
@@ -37,9 +43,11 @@ export function MissionVisionSection() {
                 {t.missionVision.missionText}
               </p>
             </article>
+          </StaggerItem>
 
-            <article className="rounded-[24px] bg-gradient-to-br from-[#0D6E6E] to-[#074444] p-7 text-white shadow-md sm:p-9">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-[#F5B056]">
+          <StaggerItem>
+            <article className="group h-full rounded-[24px] bg-gradient-to-br from-[#0D6E6E] to-[#074444] p-7 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0D6E6E]/20 sm:p-9">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-[#F5B056] transition-transform duration-300 group-hover:scale-105">
                 <Eye className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mt-5 font-display text-2xl font-extrabold text-white">
@@ -49,8 +57,8 @@ export function MissionVisionSection() {
                 {t.missionVision.visionText}
               </p>
             </article>
-          </div>
-        </SectionReveal>
+          </StaggerItem>
+        </StaggerContainer>
       </div>
     </section>
   );

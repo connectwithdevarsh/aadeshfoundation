@@ -5,7 +5,11 @@ import { useTranslation } from '../i18n';
 import type { GalleryImage } from '../types/foundation';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
-import { SectionReveal } from '../components/common/SectionReveal';
+import {
+  SectionReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../components/common/SectionReveal';
 import { ImpactStatCard } from '../components/cards/ImpactStatCard';
 import { StoryCard } from '../components/cards/StoryCard';
 import { ImageGallery } from '../components/common/ImageGallery';
@@ -57,16 +61,17 @@ export function ImpactPage() {
             title={t.stats.badge}
             subtitle={t.stats.subnote}
           />
-          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerContainer className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {t.stats.items.map((metric) => (
-              <ImpactStatCard
-                key={metric.id}
-                label={metric.label}
-                value={metric.value}
-                note={metric.note}
-              />
+              <StaggerItem key={metric.id}>
+                <ImpactStatCard
+                  label={metric.label}
+                  value={metric.value}
+                  note={metric.note}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -115,11 +120,13 @@ export function ImpactPage() {
             title={t.stories.title}
             subtitle={t.stories.subtitle}
           />
-          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <StaggerContainer className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-3">
             {t.stories.items.slice(0, 3).map((story) => (
-              <StoryCard key={story.id} storyId={story.id} />
+              <StaggerItem key={story.id}>
+                <StoryCard storyId={story.id} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -141,7 +148,7 @@ export function ImpactPage() {
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SectionReveal className="rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 sm:p-9">
+            <SectionReveal className="rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-9">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
                   <FileText className="h-5 w-5" />

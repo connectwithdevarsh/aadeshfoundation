@@ -10,7 +10,11 @@ import type { GalleryImage, MissionArea } from '../types/foundation';
 import { PageHero } from '../components/common/PageHero';
 import { ActionPillButton } from '../components/common/ActionPillButton';
 import { SectionHeading } from '../components/common/SectionHeading';
-import { SectionReveal } from '../components/common/SectionReveal';
+import {
+  SectionReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../components/common/SectionReveal';
 import { ImageGallery } from '../components/common/ImageGallery';
 import { CampaignCard } from '../components/cards/CampaignCard';
 import { CTASection } from '../components/common/CTASection';
@@ -139,21 +143,20 @@ export function MissionDetailPage() {
               <h2 className="font-display text-2xl font-extrabold text-[#0D6E6E]">
                 {t.missions.activitiesHeading}
               </h2>
-              <div className="mt-5 space-y-4">
+              <StaggerContainer className="mt-5 space-y-4">
                 {mission.proposedActivities.map((act) => (
-                  <div
-                    key={act.title}
-                    className="rounded-2xl border border-[#0D6E6E]/12 bg-[#F6FAF8] p-5"
-                  >
-                    <h3 className="font-display text-base font-bold text-[#0D6E6E]">
-                      {act.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#0D2622]/78">
-                      {act.summary}
-                    </p>
-                  </div>
+                  <StaggerItem key={act.title}>
+                    <div className="rounded-2xl border border-[#0D6E6E]/12 bg-[#F6FAF8] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm">
+                      <h3 className="font-display text-base font-bold text-[#0D6E6E]">
+                        {act.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#0D2622]/78">
+                        {act.summary}
+                      </p>
+                    </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
 
               {/* Ways to contribute */}
               <div className="mt-6 rounded-2xl border border-[#0D6E6E]/12 bg-[#E5F6EE] p-6">
@@ -174,29 +177,28 @@ export function MissionDetailPage() {
           </div>
 
           {kidneyHighlights && (
-            <div className="mt-12 rounded-[24px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-6 text-white sm:p-8">
+            <SectionReveal className="mt-12 rounded-[24px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-6 text-white sm:p-8">
               <h3 className="font-display text-xl font-extrabold text-[#F8C978]">
                 {mission.title} — {mission.tagline}
               </h3>
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <StaggerContainer className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {kidneyHighlights.map((pt) => (
-                  <div
-                    key={pt.title}
-                    className="rounded-xl border border-white/15 bg-white/10 p-4"
-                  >
-                    <p className="font-display text-sm font-bold text-[#F8C978]">
-                      {pt.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-white/85">
-                      {pt.detail}
-                    </p>
-                  </div>
+                  <StaggerItem key={pt.title}>
+                    <div className="h-full rounded-xl border border-white/15 bg-white/10 p-4 transition-colors hover:bg-white/15">
+                      <p className="font-display text-sm font-bold text-[#F8C978]">
+                        {pt.title}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-white/85">
+                        {pt.detail}
+                      </p>
+                    </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
               <p className="mt-4 text-xs text-white/70">
                 {t.missions.medicalDisclaimer}
               </p>
-            </div>
+            </SectionReveal>
           )}
         </div>
       </section>
@@ -222,11 +224,13 @@ export function MissionDetailPage() {
               eyebrow={t.missions.relatedCampaignsEyebrow}
               title={t.missions.relatedCampaignsTitle}
             />
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerContainer className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {relatedCampaigns.map((c) => (
-                <CampaignCard key={c.id} campaignId={c.id} />
+                <StaggerItem key={c.id}>
+                  <CampaignCard campaignId={c.id} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
 
             <div className="mt-10">
               <Link

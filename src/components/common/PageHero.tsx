@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 
 interface PageHeroProps {
@@ -25,6 +25,7 @@ export function PageHero({
   imageCaption,
   actions,
 }: PageHeroProps) {
+  const shouldReduceMotion = useReducedMotion();
   const isLightSurface = surface === 'mint';
 
   const surfaceStyles = {
@@ -51,9 +52,9 @@ export function PageHero({
           }`}
         >
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className={image ? 'lg:col-span-7' : 'max-w-3xl'}
           >
             {breadcrumbs && (
@@ -76,7 +77,7 @@ export function PageHero({
             )}
 
             <h1
-              className={`mt-4 font-display text-[2.2rem] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[3rem] lg:text-[3.4rem] ${
+              className={`mt-4 break-words font-display text-[1.95rem] leading-[1.1] font-extrabold tracking-[-0.03em] sm:text-[2.95rem] lg:text-[3.35rem] ${
                 isLightSurface ? 'text-[#0D2622]' : 'text-white'
               }`}
             >
@@ -98,16 +99,17 @@ export function PageHero({
 
           {image && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.98, y: 12 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <div className="overflow-hidden rounded-[24px] border border-[#0D6E6E]/15 bg-white shadow-xl">
+              <div className="group overflow-hidden rounded-[24px] border border-[#0D6E6E]/15 bg-white shadow-xl">
                 <img
                   src={image}
                   alt={imageAlt}
-                  className="aspect-[4/3] w-full object-cover"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 {imageCaption && (
                   <p

@@ -4,7 +4,11 @@ import { useTranslation } from '../i18n';
 import type { FaqCategory, FaqItem } from '../types/foundation';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
-import { SectionReveal } from '../components/common/SectionReveal';
+import {
+  SectionReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../components/common/SectionReveal';
 import { ActionPillButton } from '../components/common/ActionPillButton';
 import { FAQAccordion } from '../components/common/FAQAccordion';
 import { CTASection } from '../components/common/CTASection';
@@ -71,24 +75,23 @@ export function GetInvolvedPage() {
             align="center"
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {t.involve.howSteps.map((step) => (
-              <SectionReveal
-                key={step.num}
-                className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 text-center shadow-xs"
-              >
-                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0D6E6E] font-display text-lg font-extrabold text-[#F8C978]">
-                  {step.num}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D6E6E]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
-                  {step.desc}
-                </p>
-              </SectionReveal>
+              <StaggerItem key={step.num}>
+                <div className="h-full rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0D6E6E] font-display text-lg font-extrabold text-[#F8C978]">
+                    {step.num}
+                  </span>
+                  <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D6E6E]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
+                    {step.desc}
+                  </p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -109,45 +112,43 @@ export function GetInvolvedPage() {
             </Link>
           </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {t.involve.roles.map((role, idx) => {
+          <StaggerContainer className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {t.involve.roles.map((role) => {
               const targetMission = roleMissionId[role.id] ?? 'hungry-relief';
               return (
-                <SectionReveal
-                  key={role.id}
-                  delay={idx * 0.05}
-                  className="flex flex-col justify-between rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-transform duration-200 hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
-                      <Users className="h-5 w-5" />
-                    </span>
-                    <span className="mt-3 block font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
-                      {role.missionArea}
-                    </span>
-                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#0D6E6E]">
-                      {role.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
-                      {role.description}
-                    </p>
+                <StaggerItem key={role.id}>
+                  <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div>
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
+                        <Users className="h-5 w-5" />
+                      </span>
+                      <span className="mt-3 block font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
+                        {role.missionArea}
+                      </span>
+                      <h3 className="mt-1 font-display text-lg font-extrabold text-[#0D6E6E]">
+                        {role.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
+                        {role.description}
+                      </p>
+                    </div>
+                    <div className="mt-5 border-t border-[#0D6E6E]/10 pt-3">
+                      <p className="text-xs font-medium text-[#0D2622]/65">
+                        {role.timeCommitment}
+                      </p>
+                      <Link
+                        to={`/volunteer?area=${encodeURIComponent(targetMission)}`}
+                        className="mt-2 inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] hover:text-[#074444]"
+                      >
+                        <span>{t.common.volunteerWithUs}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-5 border-t border-[#0D6E6E]/10 pt-3">
-                    <p className="text-xs font-medium text-[#0D2622]/65">
-                      {role.timeCommitment}
-                    </p>
-                    <Link
-                      to={`/volunteer?area=${encodeURIComponent(targetMission)}`}
-                      className="mt-2 inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] hover:text-[#074444]"
-                    >
-                      <span>{t.common.volunteerWithUs}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </SectionReveal>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -168,46 +169,44 @@ export function GetInvolvedPage() {
             </Link>
           </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {t.involve.partnerships.map((tier, idx) => (
-              <SectionReveal
-                key={tier.id}
-                delay={idx * 0.06}
-                className="flex flex-col justify-between rounded-[24px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7"
-              >
-                <div>
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0D6E6E]">
-                    <Handshake className="h-5 w-5 text-[#0D6E6E]" />
-                  </span>
-                  <span className="mt-3 block font-display text-xs font-bold text-[#0D6E6E] uppercase">
-                    {tier.audience}
-                  </span>
-                  <h3 className="mt-1 font-display text-xl font-extrabold text-[#0D6E6E]">
-                    {tier.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#0D2622]/80">
-                    {tier.description}
-                  </p>
-                  <ul className="mt-4 space-y-2 text-xs text-[#0D2622]/78">
-                    {tier.examples.map((ex) => (
-                      <li key={ex} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D6E6E]" />
-                        <span>{ex}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          <StaggerContainer className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {t.involve.partnerships.map((tier) => (
+              <StaggerItem key={tier.id}>
+                <div className="flex h-full flex-col justify-between rounded-[24px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <div>
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0D6E6E]">
+                      <Handshake className="h-5 w-5 text-[#0D6E6E]" />
+                    </span>
+                    <span className="mt-3 block font-display text-xs font-bold text-[#0D6E6E] uppercase">
+                      {tier.audience}
+                    </span>
+                    <h3 className="mt-1 font-display text-xl font-extrabold text-[#0D6E6E]">
+                      {tier.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#0D2622]/80">
+                      {tier.description}
+                    </p>
+                    <ul className="mt-4 space-y-2 text-xs text-[#0D2622]/78">
+                      {tier.examples.map((ex) => (
+                        <li key={ex} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D6E6E]" />
+                          <span>{ex}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                <Link
-                  to="/partner"
-                  className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
-                >
-                  <span>{t.common.partnerWithUs}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </SectionReveal>
+                  <Link
+                    to="/partner"
+                    className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
+                  >
+                    <span>{t.common.partnerWithUs}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 

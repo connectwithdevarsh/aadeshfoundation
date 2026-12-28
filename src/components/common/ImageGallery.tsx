@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import type { GalleryImage } from '../../types/foundation';
+import { StaggerContainer, StaggerItem } from './SectionReveal';
 
 interface ImageGalleryProps {
   images: GalleryImage[];
@@ -10,6 +11,7 @@ interface ImageGalleryProps {
 
 export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const selected =
     selectedIndex !== null && images[selectedIndex] ? images[selectedIndex] : null;
@@ -44,36 +46,37 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
 
   return (
     <>
-      <div className={`grid gap-5 ${gridCols}`}>
+      <StaggerContainer className={`grid gap-5 ${gridCols}`}>
         {images.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setSelectedIndex(idx)}
-            aria-label={`Open photo: ${item.caption}`}
-            className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#0D6E6E]/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] opacity-0 shadow-xs transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-              >
-                <Expand className="h-4 w-4" />
-              </span>
-            </div>
-            <p className="px-4 py-3 text-xs font-medium text-[#0D2622]/82">
-              {item.caption}
-            </p>
-          </button>
+          <StaggerItem key={item.id}>
+            <button
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              aria-label={`Open photo: ${item.caption}`}
+              className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-[#0D6E6E]/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] active:scale-[0.99]"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] opacity-0 shadow-xs transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  <Expand className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="px-4 py-3 text-xs font-medium text-[#0D2622]/82">
+                {item.caption}
+              </p>
+            </button>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerContainer>
 
       <AnimatePresence>
         {selected && selectedIndex !== null && (
@@ -81,17 +84,17 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
             role="dialog"
             aria-modal="true"
             aria-label={selected.caption}
-            initial={{ opacity: 0 }}
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedIndex(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#F6FAF8] shadow-2xl"
             >
@@ -99,7 +102,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
                 type="button"
                 onClick={() => setSelectedIndex(null)}
                 aria-label="Close photo preview"
-                className="absolute top-3.5 right-3.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#0D6E6E] shadow-md transition-colors hover:bg-[#E5F6EE] focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
+                className="absolute top-3.5 right-3.5 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-[#0D6E6E] shadow-md transition-colors hover:bg-[#E5F6EE] focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -114,7 +117,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
                       )
                     }
                     aria-label="Previous photo"
-                    className="absolute top-1/2 left-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
+                    className="absolute top-1/2 left-3 z-10 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -124,7 +127,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
                       setSelectedIndex((selectedIndex + 1) % images.length)
                     }
                     aria-label="Next photo"
-                    className="absolute top-1/2 right-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
+                    className="absolute top-1/2 right-3 z-10 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -134,6 +137,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
               <img
                 src={selected.src}
                 alt={selected.alt}
+                decoding="async"
                 className="max-h-[72vh] w-full bg-black/8 object-contain"
               />
               <div className="flex items-center justify-between gap-4 px-6 py-4">

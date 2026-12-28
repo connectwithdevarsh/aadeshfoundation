@@ -46,7 +46,7 @@ export function OurWorkPage() {
               <Link
                 key={id}
                 to={`/our-work/${id}`}
-                className="rounded-full border border-[#0D6E6E]/15 bg-[#E5F6EE]/70 px-3.5 py-1.5 font-display text-xs font-bold text-[#0D6E6E] transition-colors hover:bg-[#0D6E6E] hover:text-white"
+                className="inline-flex min-h-[38px] items-center rounded-full border border-[#0D6E6E]/15 bg-[#E5F6EE]/70 px-3.5 py-1.5 font-display text-xs font-bold text-[#0D6E6E] transition-all hover:bg-[#0D6E6E] hover:text-white active:scale-[0.98]"
               >
                 {t.missions.items[id].title}
               </Link>
@@ -109,10 +109,11 @@ export function OurWorkPage() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {kidney.kidneyHighlights.map((pt) => (
-                <div
+              {kidney.kidneyHighlights.map((pt, idx) => (
+                <SectionReveal
                   key={pt.title}
-                  className="rounded-2xl border border-[#0D6E6E]/10 bg-white p-5"
+                  delay={idx * 0.05}
+                  className="rounded-2xl border border-[#0D6E6E]/10 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                 >
                   <p className="font-display text-sm font-extrabold text-[#0D6E6E]">
                     {pt.title}
@@ -120,7 +121,7 @@ export function OurWorkPage() {
                   <p className="mt-1.5 text-xs leading-relaxed text-[#0D2622]/78">
                     {pt.detail}
                   </p>
-                </div>
+                </SectionReveal>
               ))}
             </div>
 

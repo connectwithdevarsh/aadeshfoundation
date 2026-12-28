@@ -164,7 +164,7 @@ export function UpiDonationWidget({
                     setSelectedAmount(amt);
                     setCustomAmount('');
                   }}
-                  className={`cursor-pointer rounded-xl border py-3 font-display text-sm font-extrabold transition-all ${
+                  className={`min-h-[44px] cursor-pointer rounded-xl border py-3 font-display text-sm font-extrabold transition-all active:scale-[0.98] ${
                     active
                       ? 'border-[#0D6E6E] bg-[#E5F6EE] text-[#0D6E6E] shadow-xs ring-1 ring-[#0D6E6E]'
                       : 'border-[#0D6E6E]/15 bg-[#F6FAF8] text-[#0D2622] hover:border-[#0D6E6E]/40'
@@ -216,7 +216,7 @@ export function UpiDonationWidget({
               <p className="text-[0.72rem] font-bold tracking-wider text-[#526360] uppercase">
                 {t.donation.upiIdLabel}
               </p>
-              <p className="mt-0.5 font-display text-lg font-extrabold tracking-tight text-[#0D6E6E] sm:text-xl">
+              <p className="mt-0.5 break-all font-display text-lg font-extrabold tracking-tight text-[#0D6E6E] sm:text-xl">
                 {UPI_CONFIG.upiId}
               </p>
               <p className="mt-0.5 text-xs text-[#4D625E]">
@@ -227,7 +227,7 @@ export function UpiDonationWidget({
             <button
               type="button"
               onClick={handleCopyUpi}
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0D6E6E]/20 bg-white px-4 py-2.5 font-display text-xs font-bold text-[#0D6E6E] shadow-xs transition-colors hover:bg-[#E5F6EE]"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0D6E6E]/20 bg-white px-4 py-2.5 font-display text-xs font-bold text-[#0D6E6E] shadow-xs transition-all hover:bg-[#E5F6EE] active:scale-[0.98]"
             >
               {upiCopied ? (
                 <>
@@ -284,7 +284,7 @@ export function UpiDonationWidget({
                   }
                   handleUpiLaunch(app);
                 }}
-                className="inline-flex items-center justify-center rounded-xl border border-[#0D6E6E]/18 bg-[#F6FAF8] px-3 py-2.5 text-center font-display text-xs font-bold text-[#0D2622] transition-colors hover:border-[#0D6E6E] hover:bg-[#E5F6EE]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#0D6E6E]/18 bg-[#F6FAF8] px-3 py-2.5 text-center font-display text-xs font-bold text-[#0D2622] transition-all hover:border-[#0D6E6E] hover:bg-[#E5F6EE] active:scale-[0.98]"
               >
                 {app}
               </a>
@@ -373,7 +373,7 @@ export function UpiDonationWidget({
             <a
               href={qrDataUrl}
               download="aadesh-foundation-upi-qr.png"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0D6E6E] px-5 py-2.5 font-display text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#095555]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0D6E6E] px-5 py-2.5 font-display text-xs font-bold text-white shadow-xs transition-all hover:bg-[#095555] active:scale-[0.98]"
             >
               <Download className="h-3.5 w-3.5" />
               <span>{t.donation.downloadQrBtn}</span>

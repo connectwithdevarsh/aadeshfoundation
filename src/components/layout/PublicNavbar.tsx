@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Check,
@@ -36,6 +36,7 @@ const missionIcons: Record<MissionArea['id'], typeof Utensils> = {
 
 export function PublicNavbar() {
   const { language, setLanguage, t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -117,7 +118,7 @@ export function PublicNavbar() {
           : 'border-b border-[#0D6E6E]/8 bg-[#F9FCFB]/90 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex max-w-[1260px] items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 xl:px-8">
+      <div className="mx-auto flex max-w-[1260px] items-center justify-between gap-1.5 px-4 py-3 sm:gap-3 sm:px-6 xl:px-8">
         <Link
           to="/"
           aria-label={t.common.brandName}
@@ -181,10 +182,10 @@ export function PublicNavbar() {
                   <AnimatePresence>
                     {megaOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
                         className="absolute top-full left-1/2 z-50 mt-2.5 w-[610px] -translate-x-1/2 rounded-[24px] border border-[#0D6E6E]/15 bg-white p-5 text-[#0D2622] shadow-2xl"
                       >
                         <div className="mb-3 flex items-center justify-between border-b border-[#0D6E6E]/10 pb-3">
@@ -303,7 +304,7 @@ export function PublicNavbar() {
         </nav>
 
         {/* Right Controls: Language Switcher + HopeRise Teal Donate CTA */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <div ref={langContainerRef} className="relative">
             <button
               type="button"
@@ -311,7 +312,7 @@ export function PublicNavbar() {
               aria-expanded={langMenuOpen}
               aria-haspopup="menu"
               aria-label={t.nav.langLabel}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0D6E6E]/20 bg-white px-3 py-2 font-display text-xs font-bold text-[#0D2622] transition-colors hover:border-[#0D6E6E]/45 hover:bg-[#E5F6EE]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#0D6E6E]/20 bg-white px-2.5 py-2 font-display text-xs font-bold text-[#0D2622] transition-all hover:border-[#0D6E6E]/45 hover:bg-[#E5F6EE]/60 active:scale-[0.98] sm:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
             >
               <Globe className="h-3.5 w-3.5 text-[#0D6E6E]" />
               <span className="hidden sm:inline">{currentLangObj.label}</span>
@@ -387,10 +388,10 @@ export function PublicNavbar() {
         {mobileOpen && (
           <motion.div
             id="mobile-nav-drawer"
-            initial={{ opacity: 0, height: 0 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="max-h-[84vh] overflow-y-auto border-t border-[#0D6E6E]/12 bg-white lg:hidden"
           >
             <nav

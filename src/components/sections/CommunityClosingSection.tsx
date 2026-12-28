@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { CLOSING_MEDIA } from '../../data/foundationData';
 import { useTranslation } from '../../i18n';
 import { ActionPillButton } from '../common/ActionPillButton';
@@ -6,6 +6,7 @@ import { SectionReveal } from '../common/SectionReveal';
 
 export function CommunityClosingSection() {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section className="py-12 sm:py-16">
@@ -35,15 +36,15 @@ export function CommunityClosingSection() {
           <div className="mx-auto mt-10 max-w-4xl px-4 sm:px-10">
             <div className="overflow-hidden rounded-t-[24px] border-x border-t border-[#0D6E6E]/12 bg-white shadow-lg">
               <motion.img
-                initial={{ scale: 1.04 }}
+                initial={shouldReduceMotion ? false : { scale: 1.03 }}
                 whileInView={{ scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
                 src={CLOSING_MEDIA.image}
                 alt={CLOSING_MEDIA.alt}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[16/8.5] w-full object-cover object-center"
+                className="aspect-[16/10] w-full object-cover object-center sm:aspect-[16/8.5]"
               />
             </div>
           </div>

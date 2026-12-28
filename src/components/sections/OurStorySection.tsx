@@ -78,12 +78,13 @@ export function OurStorySection({ onOpenFullStory }: OurStorySectionProps) {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-[24px] border border-[#0D6E6E]/12 bg-white shadow-sm">
+            <div className="group overflow-hidden rounded-[24px] border border-[#0D6E6E]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <img
                 src={STORY_MEDIA.image}
                 alt={STORY_MEDIA.alt}
                 loading="lazy"
-                className="aspect-[16/10] w-full object-cover"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
           </SectionReveal>
@@ -134,12 +135,13 @@ export function OurStorySection({ onOpenFullStory }: OurStorySectionProps) {
 
           {/* Column 3: Top photo + Bottom pillars highlight card */}
           <SectionReveal delay={0.12} className="flex flex-col gap-5 lg:col-span-4">
-            <div className="overflow-hidden rounded-[24px] border border-[#0D6E6E]/12 bg-white shadow-sm">
+            <div className="group overflow-hidden rounded-[24px] border border-[#0D6E6E]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <img
                 src={HERO_IMAGES['care-kits'].src}
                 alt={HERO_IMAGES['care-kits'].alt}
                 loading="lazy"
-                className="aspect-[16/10] w-full object-cover"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
 

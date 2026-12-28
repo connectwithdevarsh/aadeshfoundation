@@ -125,13 +125,20 @@ export function CampaignsPage() {
                 type="button"
                 onClick={() => setSelectedMission('all')}
                 aria-pressed={selectedMission === 'all'}
-                className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
+                className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
                   selectedMission === 'all'
-                    ? 'bg-[#0D6E6E] text-white'
+                    ? 'text-white'
                     : 'border border-[#0D6E6E]/18 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
                 }`}
               >
-                {t.campaigns.filterAll}
+                {selectedMission === 'all' && (
+                  <motion.span
+                    layoutId="campaigns-filter-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#0D6E6E]"
+                  />
+                )}
+                <span className="relative z-10">{t.campaigns.filterAll}</span>
               </button>
               {MISSION_ORDER.map((mId) => {
                 const active = selectedMission === mId;
@@ -141,13 +148,20 @@ export function CampaignsPage() {
                     type="button"
                     onClick={() => setSelectedMission(mId)}
                     aria-pressed={active}
-                    className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
+                    className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
                       active
-                        ? 'bg-[#0D6E6E] text-white'
+                        ? 'text-white'
                         : 'border border-[#0D6E6E]/18 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
                     }`}
                   >
-                    {t.missions.items[mId].title}
+                    {active && (
+                      <motion.span
+                        layoutId="campaigns-filter-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#0D6E6E]"
+                      />
+                    )}
+                    <span className="relative z-10">{t.missions.items[mId].title}</span>
                   </button>
                 );
               })}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import type { FaqItem } from '../../types/foundation';
 
@@ -9,6 +9,7 @@ interface FAQAccordionProps {
 }
 
 export function FAQAccordion({ items, defaultOpenId }: FAQAccordionProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [openId, setOpenId] = useState<string | null>(
     defaultOpenId ?? (items[0]?.id ?? null)
   );
@@ -50,10 +51,10 @@ export function FAQAccordion({ items, defaultOpenId }: FAQAccordionProps) {
               {isOpen && (
                 <motion.div
                   id={`faq-panel-${item.id}`}
-                  initial={{ height: 0, opacity: 0 }}
+                  initial={shouldReduceMotion ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
                   <div className="border-t border-[#12552A]/10 px-5 pt-3.5 pb-5 text-sm leading-relaxed text-[#202522]/82 sm:px-6">
