@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, HeartHandshake, Play, Smile, Sparkles } from 'lucide-react';
 import { HERO_IMAGES, HERO_PREVIEW_CARD } from '../../data/foundationData';
 import { useTranslation } from '../../i18n';
+import { DonationHandAnimation } from '../hero/DonationHandAnimation';
 
 interface HeroSectionProps {
   onOpenPreview: () => void;
@@ -20,7 +21,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
   ];
 
   return (
-    <section className="hoperise-hero-bg relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-18">
+    <section className="hoperise-hero-bg relative overflow-x-clip pt-9 pb-14 sm:pt-12 sm:pb-18 lg:pt-9">
       <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
         {/* Centered Editorial Hero Header (HopeRise Inspiration) */}
         <div className="mx-auto max-w-3xl text-center">
@@ -86,8 +87,8 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Lower 3-Column Bento Row Inspired by HopeRise */}
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 lg:mt-12 lg:grid-cols-12">
+        {/* Lower 3-Column Bento Row Inspired by HopeRise (Desktop clearance prevents hand overlapping CTAs) */}
+        <div className="mt-26 grid grid-cols-1 items-stretch gap-5 sm:mt-32 lg:mt-[176px] xl:mt-[190px] 2xl:mt-[228px] lg:grid-cols-12">
           {/* Card 1: Pastel Lime-Mint Mission & Volunteers Card */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -140,18 +141,15 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Card 2: Deep Teal Center Donation Slot / Humanitarian Feature Card */}
+          {/* Card 2: Deep Teal Center Donation Slot + Realistic Hand & Coin Animation */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.22 }}
-            className="relative flex flex-col justify-between overflow-hidden rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 lg:col-span-4"
+            className="relative z-20 flex flex-col justify-between rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 lg:col-span-4"
           >
-            {/* Donation slot visual bar inspired by HopeRise */}
             <div className="relative z-10">
-              <div className="mx-auto mb-5 flex h-11 w-full max-w-[240px] items-center justify-center rounded-2xl border border-white/20 bg-white/12 px-4 shadow-inner">
-                <div className="h-2.5 w-full rounded-full bg-[#042828] ring-1 ring-white/25" />
-              </div>
+              <DonationHandAnimation />
 
               <div className="overflow-hidden rounded-2xl border border-white/20 shadow-md">
                 <img
