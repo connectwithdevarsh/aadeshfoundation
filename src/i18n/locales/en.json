@@ -1,0 +1,896 @@
+{
+  "meta": {
+    "title": "Aadesh Foundation — Endless Care, Endless Support (Regd. No. E24463)",
+    "description": "Aadesh Foundation (Regd. No. E24463), founded in 2026 by Payal Chavda, supports families through Hunger Relief, Social Welfare, Healthcare, and Kidney Awareness."
+  },
+  "common": {
+    "brandName": "Aadesh Foundation",
+    "brandLegal": "Aadesh Foundation NGO",
+    "regdLabel": "Regd. No. : E24463",
+    "tagline": "Endless Care, Endless Support",
+    "founderLine": "Founded in 2026 by Payal Chavda",
+    "launchBadge": "Launching 2026 · Together for a Better Tomorrow",
+    "founderName": "Payal Chavda",
+    "founderPhone": "+91 98246 12141",
+    "founderPhoneRaw": "+919824612141",
+    "founderWa": "919824612141",
+    "email": "chavda.payal9@gmail.com",
+    "repName": "Adv. Krishan Desai",
+    "repPhone": "+91 82003 50514",
+    "repPhoneRaw": "+918200350514",
+    "repWa": "918200350514",
+    "learnMore": "Learn More",
+    "getInvolved": "Get Involved",
+    "donateNow": "Donate Now",
+    "volunteerWithUs": "Volunteer With Us",
+    "partnerWithUs": "Partner With Us",
+    "contactUs": "Contact Us",
+    "exploreWork": "Explore Our Work",
+    "viewAllCampaigns": "View All Campaigns",
+    "ourFullStory": "Our Full Story",
+    "backHome": "Back to Homepage",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "callDirect": "Call Direct",
+    "chatWhatsapp": "Chat on WhatsApp",
+    "sampleTag": "Illustrative Target · 2026",
+    "proposedTag": "Proposed 2026 Initiative",
+    "home": "Home",
+    "skipToContent": "Skip to main content",
+    "loadingPage": "Loading page...",
+    "values": [
+      "Care",
+      "Dignity",
+      "Compassion",
+      "Community"
+    ]
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "ourWork": "Our Work",
+    "campaigns": "Campaigns",
+    "ourImpact": "Our Impact",
+    "getInvolved": "Get Involved",
+    "contact": "Contact",
+    "donateNow": "Donate Now",
+    "stories": "Stories",
+    "faq": "FAQ",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "toggleSubmenu": "Toggle Our Work submenu",
+    "viewAllWork": "View All Work",
+    "megaEyebrow": "Mission Areas · Regd. No. E24463",
+    "megaSub": "Four pillars serving families with care and dignity",
+    "megaExplore": "Explore Community & Knowledge Pages",
+    "langLabel": "Language"
+  },
+  "hero": {
+    "badge": "Regd. No. E24463 · Founded in 2026 by Payal Chavda",
+    "headlineLine1": "One Foundation.",
+    "headlineLine2": "Endless Care.",
+    "subtitle": "Aadesh Foundation stands beside families and communities through food support, social welfare, healthcare, and kidney-health awareness.",
+    "ctaMission": "Explore Our Mission",
+    "ctaDonate": "Donate via UPI",
+    "ctaInvolved": "Get Involved",
+    "previewLabel": "2026 Vision Preview",
+    "previewTitle": "Preparing our 2026 programs",
+    "slides": [
+      {
+        "id": "meal-care",
+        "tag": "Hunger Relief",
+        "caption": "Nutritious meal distribution with warmth and dignity"
+      },
+      {
+        "id": "community-aid",
+        "tag": "Social Welfare",
+        "caption": "Standing beside families and elderly neighbors"
+      },
+      {
+        "id": "health-support",
+        "tag": "Healthcare",
+        "caption": "Accessible community health support alongside medical partners"
+      },
+      {
+        "id": "care-kits",
+        "tag": "Community Care",
+        "caption": "Community-powered care drives launching 2026"
+      }
+    ]
+  },
+  "stats": {
+    "badge": "Illustrative Impact Targets · 2026",
+    "subnote": "Sample targets for visual presentation, not finalized achievements",
+    "items": [
+      {
+        "id": "families",
+        "label": "Families Supported",
+        "value": "85",
+        "note": "Illustrative 2026 Target"
+      },
+      {
+        "id": "meals",
+        "label": "Meals Distributed",
+        "value": "95",
+        "note": "Illustrative 2026 Target"
+      },
+      {
+        "id": "health",
+        "label": "Health Initiatives",
+        "value": "65",
+        "note": "Illustrative 2026 Target"
+      },
+      {
+        "id": "volunteers",
+        "label": "Volunteers Engaged",
+        "value": "45",
+        "note": "Illustrative 2026 Target"
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Foundation Introduction & Story",
+    "headlineLine1": "Care for people.",
+    "headlineLine2": "Hope for communities.",
+    "p1": "Aadesh Foundation (Regd. No. E24463), founded in 2026 by Payal Chavda, is built on a clear belief — no family should face hunger, illness, or hardship alone. Like the young sprout in our emblem, we want every person we reach to grow with dignity and hope.",
+    "p2": "Our work brings together four interconnected pillars: nutritious food for those in need, social welfare guidance that empowers communities, accessible healthcare for underserved families, and education and screening support for kidney health.",
+    "p3": "As our initiatives unfold in 2026, we welcome volunteers, hospitals, local businesses, and compassionate supporters to build lasting community care with us.",
+    "belief": "No family should face hunger, illness, or hardship alone. Like the young sprout in our logo, we want every person we reach to grow with dignity and hope.",
+    "beliefAttr": "Aadesh Foundation Guiding Belief · Regd. No. E24463",
+    "ctaRoadmap": "View 2026 Launch Roadmap"
+  },
+  "missionVision": {
+    "eyebrow": "Mission & Vision",
+    "title": "Purpose-driven service built for lasting dignity",
+    "missionTitle": "Our Mission",
+    "missionText": "To stand beside families and communities through coordinated food support, compassionate social welfare guidance, accessible healthcare camps, and proactive kidney-health awareness.",
+    "visionTitle": "Our Vision",
+    "visionText": "A community where no household faces hunger or silent preventable illness alone — where early screening, caring neighbors, and trustworthy support foster lasting hope."
+  },
+  "whyUs": {
+    "eyebrow": "Why Aadesh Foundation",
+    "headlineLine1": "Care built on",
+    "headlineLine2": "dignity & trust.",
+    "subtitle": "Registered under Regd. No. E24463 and founded in 2026 by Payal Chavda, we put community respect, transparent communication, and local collaboration first.",
+    "pillars": [
+      {
+        "id": "dignity",
+        "title": "Care & Dignity First",
+        "description": "Every meal drive, welfare connection, and health session welcomes families with respect, warmth, and zero judgment."
+      },
+      {
+        "id": "transparent-launch",
+        "title": "Registered & Transparent",
+        "description": "Registered under Regd. No. E24463. We keep sample placeholders clearly labeled and share verified program updates openly."
+      },
+      {
+        "id": "sprout-growth",
+        "title": "Community-Led Growth",
+        "description": "Like the young sprout in our emblem, we work alongside local volunteers, medical partners, and neighbors so care endures."
+      }
+    ]
+  },
+  "missions": {
+    "sectionEyebrow": "Our Four Mission Areas",
+    "sectionTitle": "Four pillars of care, one unified promise.",
+    "sectionSub": "Explore how our volunteer-led programs and medical partnerships support families across all four focus areas.",
+    "proposedBadge": "Proposed 2026 Initiatives",
+    "aimsHeading": "What this initiative aims to do",
+    "activitiesHeading": "Proposed Activities & Community Support Concepts",
+    "waysHeading": "Ways to Contribute",
+    "galleryEyebrow": "Visual Context",
+    "relatedCampaignsEyebrow": "Related Sample Campaigns",
+    "relatedCampaignsTitle": "Planned initiatives in this mission area",
+    "allMissionAreas": "All Mission Areas",
+    "volunteerFor": "Volunteer for",
+    "supportCause": "Support This Cause",
+    "medicalDisclaimer": "General awareness information only — please consult a doctor for personal medical advice.",
+    "items": {
+      "hungry-relief": {
+        "title": "Hunger Relief",
+        "badge": "Nutrition & Meals",
+        "tagline": "Providing nutritious food to those in need",
+        "description": "Providing fresh, nutritious meals to families, elderly neighbors, and vulnerable community members through volunteer-led local drives.",
+        "details": [
+          "Fresh, nutritious meal distribution for families in need",
+          "Support for elderly and vulnerable community members",
+          "Volunteer-led drives with local community partners"
+        ],
+        "heroSubtitle": "Proposed 2026 initiatives focused on fresh, nutritious meal distribution and warm community support.",
+        "intro": "No family or elderly neighbor should go hungry when a community can stand together. Our Hunger Relief pillar is designed to deliver fresh, balanced meals in a spirit of warmth and dignity.",
+        "aims": [
+          "Provide reliable access to fresh, nutritious meals for families experiencing hardship.",
+          "Reach elderly, homebound, and vulnerable community members with respectful care.",
+          "Mobilize neighborhood volunteers and local community kitchens for sustainable food drives."
+        ],
+        "proposedActivities": [
+          {
+            "title": "Community Meal Drives (Proposed 2026)",
+            "summary": "Volunteer-led preparation and distribution of freshly packed nutritious meal boxes in underserved neighborhoods."
+          },
+          {
+            "title": "Senior Nutrition Support (Proposed 2026)",
+            "summary": "Focused outreach to ensure elderly residents without family support receive warm, dependable meals."
+          },
+          {
+            "title": "Pantry & Ration Kit Coordination (Proposed 2026)",
+            "summary": "Partnering with community contributors to assemble staple pantry kits during seasonal hardships."
+          }
+        ],
+        "waysToContribute": [
+          "Join as a Food Drive Volunteer to pack and distribute meals.",
+          "Partner as a local grocery supplier, community kitchen, or civic group.",
+          "Contribute via our verified UPI ID (8200350514@ptyes) or connect on WhatsApp."
+        ]
+      },
+      "social-welfare": {
+        "title": "Social Welfare",
+        "badge": "Community Support",
+        "tagline": "Empowering communities with care and resources",
+        "description": "Walking beside families facing difficult seasons with practical welfare guidance, local resources, and community-built support.",
+        "details": [
+          "Guidance and resources for families facing hardship",
+          "Community support initiatives built with local people",
+          "Connecting those in need with the right help"
+        ],
+        "heroSubtitle": "Proposed 2026 programs uniting practical guidance, essential kits, and local community solidarity.",
+        "intro": "Hardship rarely arrives as a single problem. Through Social Welfare, Aadesh Foundation aims to listen to families closely, offer practical guidance, and connect households with dependable support.",
+        "aims": [
+          "Listen without judgment and guide families toward appropriate community resources.",
+          "Co-design local welfare activities alongside residents and community elders.",
+          "Support children, caregivers, and families navigating difficult transitions."
+        ],
+        "proposedActivities": [
+          {
+            "title": "Family Resource Guidance (Proposed 2026)",
+            "summary": "Volunteer coordinators helping families identify local support services, education continuity aid, and essential care."
+          },
+          {
+            "title": "Household Care Kits (Proposed 2026)",
+            "summary": "Curated essential household and hygiene kits prepared through volunteer drives."
+          },
+          {
+            "title": "Community Solidarity Circles (Proposed 2026)",
+            "summary": "Neighborhood listening spaces bringing local groups and elders together."
+          }
+        ],
+        "waysToContribute": [
+          "Serve as a Community Support Volunteer to help connect families with resources.",
+          "Collaborate through a neighborhood association, school, or business.",
+          "Support welfare kits or share verified community needs with our coordinators."
+        ]
+      },
+      "healthcare": {
+        "title": "Healthcare",
+        "badge": "Accessible Care",
+        "tagline": "Accessible health support for underprivileged families",
+        "description": "Bridging gaps to primary medical care with health awareness, basic check-ups, and community health camps alongside medical partners.",
+        "details": [
+          "Health awareness and basic health-check support",
+          "Guidance for families who struggle to access care",
+          "Community health camps with medical partners"
+        ],
+        "heroSubtitle": "Proposed 2026 medical outreach bringing preventive check-ups and health guidance closer to families.",
+        "intro": "Cost, distance, and lack of guidance often keep families from seeking timely medical care. Our Healthcare pillar focuses on community health camps, basic screening support, and clear navigation alongside medical partners.",
+        "aims": [
+          "Increase accessible health awareness and basic vital checks in underserved neighborhoods.",
+          "Support families who struggle to navigate primary healthcare facilities.",
+          "Collaborate with qualified physicians, clinics, and diagnostic partners for community health camps."
+        ],
+        "proposedActivities": [
+          {
+            "title": "Neighborhood Health Camps (Proposed 2026)",
+            "summary": "Periodic basic screening camps organized alongside volunteer doctors and healthcare institutions."
+          },
+          {
+            "title": "Care Access Navigation (Proposed 2026)",
+            "summary": "Helping families understand basic test reports and follow-up consultation pathways."
+          },
+          {
+            "title": "Preventive Wellness Sessions (Proposed 2026)",
+            "summary": "Community talks focusing on hydration, nutrition, blood pressure, and everyday preventive habits."
+          }
+        ],
+        "waysToContribute": [
+          "Join as a Health Camp Support Volunteer for family registration and guidance.",
+          "Partner as a hospital, clinic, doctor, or diagnostic lab.",
+          "Help host a neighborhood health camp or support medical supplies."
+        ]
+      },
+      "kidney-awareness": {
+        "title": "Kidney Awareness",
+        "badge": "Preventive Spotlight",
+        "tagline": "Education, screening and prevention support",
+        "description": "Kidney disease often develops silently without clear early symptoms. Education, screening support, and BP/sugar awareness help protect families.",
+        "details": [
+          "Awareness sessions on kidney health and early signs",
+          "Screening support so problems are caught early",
+          "Prevention guidance for at-risk families"
+        ],
+        "heroSubtitle": "Education, early screening awareness, and preventive guidance — because early care saves lives.",
+        "intro": "Kidney disease often develops silently, without obvious symptoms in its early stages. By focusing on community education, simple screening awareness, and blood pressure and diabetes vigilance, Aadesh Foundation aims to help families protect kidney health early.",
+        "aims": [
+          "Raise clear public awareness about silent early warning signs such as swelling, unusual tiredness, or changes in urination.",
+          "Encourage timely basic blood and urine screening through medical partner camps.",
+          "Highlight everyday prevention: managing blood pressure and blood sugar, staying hydrated, eating balanced meals, and avoiding self-medication."
+        ],
+        "proposedActivities": [
+          {
+            "title": "Kidney Health Awareness Talks (Proposed 2026)",
+            "summary": "Plain-language workshops in local neighborhoods covering early signs and risk factors."
+          },
+          {
+            "title": "BP & Sugar Vigilance Drives (Proposed 2026)",
+            "summary": "Basic blood pressure and glucose screening coordination with medical partners, since hypertension and diabetes are leading causes of kidney damage."
+          },
+          {
+            "title": "Preventive Guidance Distribution (Proposed 2026)",
+            "summary": "Multilingual informational handouts encouraging doctor-guided care over unprescribed painkillers or self-medication."
+          }
+        ],
+        "waysToContribute": [
+          "Volunteer as a Kidney Awareness Volunteer to help organize local education sessions.",
+          "Partner as a nephrologist, general physician, diagnostic center, or medical college.",
+          "Invite our awareness team to share preventive information with your community group."
+        ],
+        "kidneyHighlights": [
+          {
+            "title": "Know the signs",
+            "detail": "Swelling, unusual tiredness, or changes in urination are reasons to get checked."
+          },
+          {
+            "title": "Get screened",
+            "detail": "Simple blood and urine tests can detect kidney problems early."
+          },
+          {
+            "title": "Watch BP & sugar",
+            "detail": "High blood pressure and diabetes are leading causes of kidney damage."
+          },
+          {
+            "title": "Care daily",
+            "detail": "Stay hydrated, eat balanced meals, and avoid self-medication."
+          }
+        ]
+      }
+    }
+  },
+  "campaigns": {
+    "badge": "Sample Campaigns · Pre-Launch Preview",
+    "title": "Where care turns into action",
+    "allLink": "All Campaigns",
+    "filterAll": "All",
+    "featuredBadge": "Featured Sample Campaign",
+    "exploreBtn": "Explore Campaign",
+    "donateBtn": "Donate via UPI",
+    "shareBtn": "Share Campaign",
+    "goalHeading": "Goal & Objective",
+    "goalSub": "What this initiative sets out to accomplish",
+    "detailsHeading": "Planned Activity Details",
+    "supportHeading": "Ways to Support",
+    "bannerNote": "Campaigns below are clearly marked pre-launch samples until official 2026 campaign targets open. No fabricated fundraising totals or fake progress bars are shown.",
+    "items": [
+      {
+        "id": "sample-meal-drive",
+        "title": "Community Meal & Nutrition Drive",
+        "category": "Hunger Relief",
+        "description": "Sample campaign preparing volunteer-led meal packaging and warm food distribution for families and senior citizens.",
+        "statusLabel": "Sample Campaign · 2026 Launch",
+        "transparencyNote": "Verified campaign totals will be published once drives commence.",
+        "objective": "Establish volunteer-run meal preparation and distribution workflows to serve balanced meals to families and senior citizens.",
+        "activityDetails": [
+          "Volunteer food sorting, hygienic packing, and community table setup",
+          "Respectful distribution prioritizing elderly neighbors and vulnerable households",
+          "Collaboration with local food contributors and neighborhood volunteers"
+        ],
+        "waysToSupport": [
+          "Sign up as a Food Drive Volunteer for upcoming 2026 meal initiatives",
+          "Partner as a local grocery or kitchen supporter",
+          "Contribute directly via our verified UPI ID (8200350514@ptyes)"
+        ]
+      },
+      {
+        "id": "sample-health-camp",
+        "title": "Neighborhood Health & Checkup Camps",
+        "category": "Healthcare",
+        "description": "Sample initiative uniting physicians and community volunteers to bring basic check-ups and care guidance to underserved areas.",
+        "statusLabel": "Sample Campaign · 2026 Launch",
+        "transparencyNote": "Verified campaign totals will be published once drives commence.",
+        "objective": "Coordinate periodic neighborhood health check-up camps alongside partner physicians so families can access early screenings.",
+        "activityDetails": [
+          "Registration desk coordination and family queue assistance",
+          "Basic vitals, general health consultation, and referral guidance",
+          "Clear follow-up information shared respectfully with attendees"
+        ],
+        "waysToSupport": [
+          "Volunteer as Health Camp Support alongside medical professionals",
+          "Partner as a physician, nurse, clinic, or diagnostic facility",
+          "Support camp supplies via official UPI or partnership inquiry"
+        ]
+      },
+      {
+        "id": "sample-kidney-screening",
+        "title": "Early Kidney Screening & BP Awareness",
+        "category": "Kidney Awareness",
+        "description": "Sample awareness campaign helping families understand silent kidney risk factors, routine screening, and daily hydration.",
+        "statusLabel": "Sample Campaign · 2026 Launch",
+        "transparencyNote": "Verified campaign totals will be published once drives commence.",
+        "objective": "Help communities recognize early kidney-health risks through blood pressure awareness, simple screening education, and safe daily care habits.",
+        "activityDetails": [
+          "Plain-language community awareness sessions on early warning signs",
+          "Blood pressure and blood sugar awareness check coordination",
+          "Educational guidance reminding families to consult doctors rather than self-medicate"
+        ],
+        "waysToSupport": [
+          "Join as a Kidney Awareness Volunteer",
+          "Partner as a diagnostic lab, clinic, or healthcare educator",
+          "Share verified kidney-health awareness with your family"
+        ]
+      },
+      {
+        "id": "sample-welfare-kits",
+        "title": "Family Welfare & Essentials Outreach",
+        "category": "Social Welfare",
+        "description": "Sample program connecting households experiencing hardship with essential supplies and dependable community support networks.",
+        "statusLabel": "Sample Campaign · 2026 Launch",
+        "transparencyNote": "Verified campaign totals will be published once drives commence.",
+        "objective": "Build community-led social welfare outreach that connects families facing hardship with essential care kits and dependable guidance.",
+        "activityDetails": [
+          "Packing essential dry provisions and family care supplies",
+          "Listening to family needs and guiding them to community resources",
+          "Coordinating volunteer check-ins built on dignity and trust"
+        ],
+        "waysToSupport": [
+          "Volunteer with our Community Support team",
+          "Partner as an employer, civic club, or local vendor",
+          "Support welfare kits via our official UPI channel"
+        ]
+      }
+    ]
+  },
+  "donation": {
+    "eyebrow": "Support Aadesh Foundation · Regd. No. E24463",
+    "headline": "Support a family with one small contribution.",
+    "flyerQuote": "Your small contribution can make a big difference in someone's life.",
+    "subtitle": "Contribute directly through our official UPI ID using Google Pay, PhonePe, Paytm, or BHIM. Every contribution goes directly to the foundation’s verified UPI handle.",
+    "causeLabel": "1. Select Mission Cause",
+    "causes": [
+      "Where Most Needed (General Fund)",
+      "Hunger Relief",
+      "Social Welfare",
+      "Healthcare",
+      "Kidney Awareness"
+    ],
+    "amountLabel": "2. Choose Donation Amount (INR)",
+    "customLabel": "Or enter a custom amount (₹)",
+    "customPlaceholder": "Enter amount in INR (e.g. 1000)",
+    "invalidAmount": "Please enter an amount between ₹1 and ₹5,00,000.",
+    "upiCardTitle": "Official UPI Payment",
+    "upiIdLabel": "Official UPI ID",
+    "payeeLabel": "Payee Display Name",
+    "copyUpiBtn": "Copy UPI ID",
+    "upiCopied": "UPI ID copied!",
+    "donateViaUpiBtn": "Donate via UPI App",
+    "appsHeading": "Open directly with a supported UPI app:",
+    "qrSectionTitle": "Scan & Donate",
+    "fallbackTitle": "Opening your UPI app for ₹{{amount}}",
+    "fallbackDesktop": "If you are on a desktop browser or your device does not open a UPI app automatically, please copy the official UPI ID (8200350514@ptyes) and pay manually inside Google Pay, PhonePe, Paytm, or BHIM.",
+    "instructionsTitle": "How to Donate via UPI",
+    "instructionsSteps": [
+      "Select a cause and donation amount above (or leave custom amount flexible).",
+      "On mobile, tap 'Donate via UPI App' or pick Google Pay / PhonePe / Paytm to launch your app with 8200350514@ptyes pre-filled.",
+      "On desktop, copy the official UPI ID (8200350514@ptyes) and complete the transfer from your mobile UPI app.",
+      "Review the recipient name and authorize the payment inside your UPI app."
+    ],
+    "whatsappConfirmPrompt": "Share Donation Reference on WhatsApp",
+    "fullDonatePageLink": "View Full Donation Details & FAQ",
+    "qrScanSubtitle": "Scan with Google Pay, PhonePe, Paytm, or BHIM",
+    "downloadQrBtn": "Download QR"
+  },
+  "involve": {
+    "eyebrow": "Help Another Way",
+    "title": "Join hands with our mission",
+    "subtitle": "Give your time at community drives, partner as a hospital or business, or support a cause close to your heart.",
+    "cards": [
+      {
+        "id": "volunteer",
+        "title": "Volunteer With Us",
+        "subtitle": "Join meal drives, health camps, and neighborhood outreach"
+      },
+      {
+        "id": "partner",
+        "title": "Partner With Us",
+        "subtitle": "Hospitals, doctors, businesses, and civic groups creating impact"
+      },
+      {
+        "id": "support",
+        "title": "Support Our Mission",
+        "subtitle": "Champion food relief, welfare, healthcare, or kidney awareness"
+      }
+    ],
+    "howEyebrow": "How Your Support Travels",
+    "howTitle": "From your kindness to a family’s care",
+    "howSteps": [
+      {
+        "num": "1",
+        "title": "Choose how to help",
+        "desc": "Donate via verified UPI, volunteer your time, or collaborate as a community partner."
+      },
+      {
+        "num": "2",
+        "title": "We reach families",
+        "desc": "Collective support becomes nutritious meals, welfare guidance, health camps, and kidney awareness."
+      },
+      {
+        "num": "3",
+        "title": "Care keeps growing",
+        "desc": "Families gain dignity, early care, and hope — and our neighborhoods grow stronger together."
+      }
+    ],
+    "roles": [
+      {
+        "id": "food-drive",
+        "title": "Food Drive Volunteer",
+        "missionArea": "Hunger Relief",
+        "description": "Help pack and distribute nutritious meals, and welcome families with warmth and dignity.",
+        "timeCommitment": "Flexible · Weekend / Drive days"
+      },
+      {
+        "id": "health-camp",
+        "title": "Health Camp Support",
+        "missionArea": "Healthcare",
+        "description": "Help with registration, guiding families, and supporting basic health-check activities alongside medical partners.",
+        "timeCommitment": "Camp days · Flexible hours"
+      },
+      {
+        "id": "kidney-awareness",
+        "title": "Kidney Awareness Volunteer",
+        "missionArea": "Kidney Awareness",
+        "description": "Spread awareness about early signs, screening, and prevention, and support kidney awareness sessions.",
+        "timeCommitment": "Session-based · Outreach & Education"
+      },
+      {
+        "id": "community-support",
+        "title": "Community Support Volunteer",
+        "missionArea": "Social Welfare",
+        "description": "Listen to families, help connect them with the right support, and assist in social welfare initiatives.",
+        "timeCommitment": "Ongoing · Neighborhood outreach"
+      }
+    ],
+    "partnerships": [
+      {
+        "id": "medical",
+        "title": "Hospitals, Clinics & Doctors",
+        "audience": "Healthcare Institutions",
+        "description": "Collaborate on community health camps, preventive blood pressure and kidney screenings, and referral pathways.",
+        "examples": [
+          "Physician participation in community health camps",
+          "Subsidized or sponsored basic blood and urine screenings",
+          "Preventive kidney-health workshops for local neighborhoods"
+        ]
+      },
+      {
+        "id": "business",
+        "title": "Businesses & Local Enterprises",
+        "audience": "Corporate & Local Sponsors",
+        "description": "Support food distribution drives, care kit supplies, or employee volunteering.",
+        "examples": [
+          "In-kind food staples and essential welfare supplies",
+          "Team volunteering days for meal and care-kit packing",
+          "Awareness sponsorship for community health materials"
+        ]
+      },
+      {
+        "id": "community",
+        "title": "Community Groups & Educators",
+        "audience": "Civic & Neighborhood Partners",
+        "description": "Host neighborhood awareness talks, share safe venues for outreach, and identify families needing support.",
+        "examples": [
+          "Providing community halls or spaces for camps and drives",
+          "Co-hosting kidney-health awareness sessions",
+          "Connecting vulnerable households respectfully"
+        ]
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Community Gallery",
+    "title": "Care in action across our pillars",
+    "subtitle": "Tap any photo to open full-screen gallery view.",
+    "viewImpactLink": "View Full Impact & Gallery",
+    "captions": [
+      "Hunger Relief — Nutritious meals shared with dignity",
+      "Social Welfare — Standing alongside elderly neighbors",
+      "Healthcare — Accessible primary check-up outreach",
+      "Kidney Awareness — Preventive BP & screening focus",
+      "Volunteer Spirit — Fresh food box preparation",
+      "Community Hope — Growing stronger together"
+    ]
+  },
+  "closing": {
+    "headlineLine1": "Somewhere right now,",
+    "headlineLine2": "a family needs a helping hand.",
+    "subtitle": "Join Aadesh Foundation (Regd. No. E24463) as we bring nutritious meals, social welfare support, healthcare access, and early kidney-health awareness to communities.",
+    "ctaPrimary": "Get Involved",
+    "ctaSecondary": "Our Impact"
+  },
+  "stories": {
+    "eyebrow": "Editorial Stories · Demonstration Content",
+    "title": "Stories, perspectives & preventive guides.",
+    "subtitle": "Editorial essays introducing the heart behind Aadesh Foundation’s four causes. Real field stories will be added as 2026 initiatives proceed.",
+    "banner": "Sample Editorial Content: Articles below are pre-launch demonstration essays. No identifiable personal beneficiary stories are fabricated.",
+    "featuredBadge": "Featured Editorial",
+    "readFull": "Read Full Editorial",
+    "readShort": "Read Story",
+    "backToStories": "Back to Stories",
+    "relatedMissionLabel": "Related Mission Area",
+    "exploreMission": "Explore",
+    "items": [
+      {
+        "id": "sprout-philosophy-2026",
+        "title": "Why a Young Sprout Symbolizes Our 2026 Mission",
+        "category": "Social Welfare",
+        "relatedMissionId": "social-welfare",
+        "relatedMissionTitle": "Social Welfare",
+        "label": "Sample Editorial Story · Demonstration",
+        "readTime": "3 min read",
+        "excerpt": "Every resilient tree begins as a small sprout cared for at the right moment. Founded in 2026 by Payal Chavda, we share the vision behind Aadesh Foundation.",
+        "paragraphs": [
+          "Aadesh Foundation (Regd. No. E24463) is built around a quiet conviction: no family should ever have to face hunger, untreated illness, or life hardship alone. Notice the sprout at the heart of our emblem — three leaves rising steadily from curved earth.",
+          "That sprout reflects how we approach community welfare. Short-term help matters deeply in moments of crisis, yet true care stays long enough to help families regain stability, dignity, and hope.",
+          "Note: This article is sample demonstration editorial content published ahead of full 2026 field reporting. Verified field stories from community programs will be shared here as operations grow."
+        ]
+      },
+      {
+        "id": "understanding-kidney-early-signs",
+        "title": "Kidney Health Matters: Why Early Awareness Saves Lives",
+        "category": "Kidney Awareness",
+        "relatedMissionId": "kidney-awareness",
+        "relatedMissionTitle": "Kidney Awareness",
+        "label": "Sample Editorial Guide · Preventive Awareness",
+        "readTime": "4 min read",
+        "excerpt": "Kidney conditions often progress silently without clear early warnings. Knowing the signs, checking blood pressure and sugar, and screening early make all the difference.",
+        "paragraphs": [
+          "Across many households, kidney health is rarely discussed until serious symptoms appear. Yet chronic kidney concerns frequently develop quietly over years without severe pain.",
+          "Through our Kidney Awareness initiative, Aadesh Foundation focuses on four simple preventive pillars: recognizing early signs (swelling, unusual fatigue, or urinary changes), encouraging simple blood and urine screening, monitoring blood pressure and blood sugar closely, and practicing daily hydration while avoiding self-medication.",
+          "Disclaimer: This editorial article is general awareness demonstration content only — always consult a qualified physician for personal medical advice."
+        ]
+      },
+      {
+        "id": "dignity-at-the-meal-table",
+        "title": "Serving Nutrition With Warmth, Never Charity Fatigue",
+        "category": "Hunger Relief",
+        "relatedMissionId": "hungry-relief",
+        "relatedMissionTitle": "Hunger Relief",
+        "label": "Sample Editorial Essay · Demonstration",
+        "readTime": "3 min read",
+        "excerpt": "Food support is about more than calories — it is about welcoming elderly neighbors and hardworking families with respect and care.",
+        "paragraphs": [
+          "When communities organize food drives thoughtfully, a meal becomes a bridge of solidarity rather than a transaction. Volunteers greet every person with patience and respect.",
+          "Our Hunger Relief focus centers on nutritious, hygienically prepared food boxes and thoughtful outreach to elderly or mobility-limited community members.",
+          "Note: Sample editorial demonstration content."
+        ]
+      },
+      {
+        "id": "bridging-community-healthcare-gaps",
+        "title": "Bringing Primary Health Check-Ups Closer to Neighborhoods",
+        "category": "Healthcare",
+        "relatedMissionId": "healthcare",
+        "relatedMissionTitle": "Healthcare",
+        "label": "Sample Editorial Essay · Demonstration",
+        "readTime": "3 min read",
+        "excerpt": "Routine health checks and clear guidance empower underserved families to act early before minor symptoms turn urgent.",
+        "paragraphs": [
+          "Many families postpone simple check-ups due to lost work hours, transport costs, or confusion about where to start. Local health camps organized alongside medical partners bridge that critical first step.",
+          "Our Healthcare mission pairs medical volunteers with compassionate community coordinators who help families understand next steps clearly.",
+          "Note: Sample editorial demonstration content."
+        ]
+      }
+    ]
+  },
+  "impact": {
+    "eyebrow": "Our Impact · Transparency",
+    "title": "Impact built on honesty and measurable care.",
+    "subtitle": "Registered under Regd. No. E24463 (Founded 2026 by Payal Chavda). Verified community numbers and annual reports will appear here as initiatives progress.",
+    "banner": "Illustrative Impact Targets · 2026: Figures shown represent sample program targets for presentation rather than verified historical achievements.",
+    "reportsTitle": "Foundation Reports",
+    "reportsDesc": "Annual activity reports and audited summaries will be published here as 2026 field operations mature. Registered under Regd. No. E24463.",
+    "transparencyTitle": "Our Transparency Commitment",
+    "transparencyPoints": [
+      "Separating pre-launch sample content clearly from verified field metrics.",
+      "Publishing verified registration No. E24463 and official UPI ID (8200350514@ptyes) openly.",
+      "Never displaying fabricated receipts, fake payment verifications, or unverified tax claims."
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions & Answers",
+    "title": "Frequently asked questions",
+    "subtitle": "Everything you may want to know about Aadesh Foundation, UPI donations, volunteering, and requesting support.",
+    "searchPlaceholder": "Search questions (e.g., donate, UPI, E24463, volunteer, kidney)...",
+    "clearSearch": "Clear search",
+    "noMatches": "No questions matched",
+    "resetFilters": "Reset Filters",
+    "viewAllFaq": "View All FAQs",
+    "categories": [
+      "About Foundation",
+      "Our Work",
+      "Donations",
+      "Volunteers",
+      "Partnerships",
+      "Requesting Support"
+    ],
+    "items": [
+      {
+        "id": "af-1",
+        "category": "About Foundation",
+        "question": "What is Aadesh Foundation and who founded it?",
+        "answer": "Aadesh Foundation (Regd. No. E24463) was founded in 2026 by Payal Chavda with the motto 'Endless Care, Endless Support' across Hunger Relief, Social Welfare, Healthcare, and Kidney Awareness."
+      },
+      {
+        "id": "af-2",
+        "category": "About Foundation",
+        "question": "Are 80G tax exemptions or annual audit reports published yet?",
+        "answer": "While the foundation is registered under Regd. No. E24463, tax-exemption status (such as 80G/12A) and annual financial reports are not claimed here and must be confirmed directly with the foundation."
+      },
+      {
+        "id": "ow-1",
+        "category": "Our Work",
+        "question": "What are Aadesh Foundation’s four mission areas?",
+        "answer": "Our work focuses on Hunger Relief (nutritious meals), Social Welfare (guidance and community resources), Healthcare (accessible health support), and Kidney Awareness (education, screening, and prevention)."
+      },
+      {
+        "id": "ow-2",
+        "category": "Our Work",
+        "question": "What happens at Kidney Awareness camps?",
+        "answer": "Kidney awareness activities cover early warning signs, simple blood and urine screening guidance, blood pressure and diabetes awareness, and daily prevention habits. Schedules need to be confirmed with the foundation. Always consult a doctor for medical advice."
+      },
+      {
+        "id": "dn-1",
+        "category": "Donations",
+        "question": "How can I donate via UPI right now?",
+        "answer": "You can donate using our official UPI ID 8200350514@ptyes via Google Pay, PhonePe, Paytm, or BHIM. On mobile, tapping 'Donate via UPI App' opens your installed UPI app; on desktop, copy the UPI ID and send via your mobile UPI app."
+      },
+      {
+        "id": "dn-2",
+        "category": "Donations",
+        "question": "Does the website verify or issue receipts automatically?",
+        "answer": "No. Because this is a frontend-only website without a backend, you verify the recipient name and complete payment inside your own UPI app. To share your contribution reference, please message us on WhatsApp (+91 98246 12141 or +91 82003 50514) or email chavda.payal9@gmail.com."
+      },
+      {
+        "id": "vl-1",
+        "category": "Volunteers",
+        "question": "How can I volunteer with Aadesh Foundation?",
+        "answer": "Visit the Volunteer page (/volunteer) or Contact section, select an area such as Hunger Relief, Healthcare, Kidney Awareness, or Social Welfare, and send your details directly via WhatsApp."
+      },
+      {
+        "id": "vl-2",
+        "category": "Volunteers",
+        "question": "Do I need medical training to volunteer?",
+        "answer": "No medical degree is required for food drives, registration desks, or community welfare support. Qualified doctors and nurses are warmly welcomed for health camps."
+      },
+      {
+        "id": "pt-1",
+        "category": "Partnerships",
+        "question": "Can hospitals, businesses, or community groups partner with you?",
+        "answer": "Yes. Hospitals, clinics, local enterprises, schools, and community organizations can partner on meal drives, health camps, and awareness sessions via the Partner page (/partner)."
+      },
+      {
+        "id": "pt-2",
+        "category": "Partnerships",
+        "question": "How do partnership inquiries reach the foundation?",
+        "answer": "Submitting the Partnership form prepares a direct WhatsApp message with your organization's details so you can discuss collaboration directly with founder Payal Chavda or Adv. Krishan Desai."
+      },
+      {
+        "id": "rs-1",
+        "category": "Requesting Support",
+        "question": "How can I request help for a family in need?",
+        "answer": "Fill the Connect form selecting 'Need family support', message Payal Chavda on WhatsApp (+91 98246 12141), email chavda.payal9@gmail.com, or contact Adv. Krishan Desai (+91 82003 50514)."
+      },
+      {
+        "id": "rs-2",
+        "category": "Requesting Support",
+        "question": "Does Aadesh Foundation provide emergency hospital treatment?",
+        "answer": "No. Our healthcare and kidney awareness efforts focus on preventive education, health camps, and guidance — please contact emergency medical services or a hospital immediately for urgent clinical care."
+      }
+    ]
+  },
+  "forms": {
+    "noServerNote": "This frontend-only website stores no personal data on any server. Submitting prepares your message in WhatsApp ready to send.",
+    "contactTitle": "Send a Message via WhatsApp",
+    "volunteerTitle": "Volunteer Interest Form",
+    "partnerTitle": "Partnership Inquiry Form",
+    "fullName": "Full Name *",
+    "fullNamePh": "Your full name",
+    "phone": "Phone / WhatsApp *",
+    "phonePh": "10-digit mobile number",
+    "email": "Email",
+    "emailOpt": "Email (Optional)",
+    "emailPh": "you@example.com",
+    "city": "City *",
+    "cityPh": "Your city or town",
+    "topic": "Inquiry Topic",
+    "interest": "I Am Interested In",
+    "areaInterest": "Area of Interest *",
+    "missionAreaOpt": "Mission Area (Optional)",
+    "selectMissionArea": "Select a mission area",
+    "availability": "Availability",
+    "skills": "Skills or Background (Optional)",
+    "skillsPh": "e.g., Community outreach, medical/nursing, logistics",
+    "orgName": "Organization / Business Name *",
+    "orgPh": "Hospital, company, or community group",
+    "contactPerson": "Contact Person *",
+    "partnerType": "Partnership Type *",
+    "message": "Your Message",
+    "messagePh": "Share how you would like to volunteer, partner, or request support...",
+    "submitWhatsapp": "Open Message in WhatsApp",
+    "submitVolunteer": "Send Volunteer Interest via WhatsApp",
+    "submitPartner": "Send Partnership Inquiry via WhatsApp",
+    "preparedTitle": "Message prepared for WhatsApp",
+    "preparedDesc": "Nothing was saved on this website. If WhatsApp did not open automatically, copy your details or call directly.",
+    "copyMessage": "Copy Message",
+    "topics": {
+      "general": "General Inquiry",
+      "volunteer": "Volunteer",
+      "partner": "Partner with us",
+      "support": "Support a cause",
+      "need": "Need family support"
+    },
+    "availOptions": [
+      "Weekends",
+      "Weekdays",
+      "Camp / Drive Days",
+      "Flexible"
+    ],
+    "partnerOptions": [
+      "Hospital / Medical Partner",
+      "Business / Collaboration",
+      "Community / Civic Group",
+      "In-Kind Food or Medical Supplies",
+      "Venue / Camp Host"
+    ],
+    "errors": {
+      "name": "Please enter your full name.",
+      "phone": "Please enter a valid phone or WhatsApp number.",
+      "email": "Please enter a valid email address.",
+      "city": "Please enter your city or town.",
+      "org": "Organization or business name is required.",
+      "contactPerson": "Contact person name is required."
+    }
+  },
+  "contact": {
+    "eyebrow": "Official Contact Details",
+    "title": "Talk to Aadesh Foundation",
+    "subtitle": "Need support for a family, want to volunteer, or wish to collaborate? Connect directly with founder Payal Chavda or our representative desk.",
+    "founderCardRole": "Founder · Aadesh Foundation (Regd. No. E24463)",
+    "repCardRole": "Representative & Legal Desk",
+    "emailLabel": "Official Email",
+    "addressTitle": "Location & Map Placeholder",
+    "addressDesc": "No physical street address is provided in current foundation documents yet. A Google Maps embed will be activated only once the verified office address is confirmed.",
+    "socialTitle": "Social Media Channels (Placeholder)",
+    "socialDesc": "Official social profile URLs have not been supplied yet and will be added when published."
+  },
+  "legal": {
+    "draftBadge": "Draft Policy · Pre-Launch Placeholder",
+    "draftNotice": "This page presents clearly marked draft policy text for informational use and does not constitute formal legal certification or final reviewed legal text.",
+    "privacyTitle": "Privacy Policy",
+    "privacySubtitle": "Draft informational privacy statement for Aadesh Foundation (Regd. No. E24463).",
+    "termsTitle": "Terms of Use",
+    "termsSubtitle": "Draft usage guidelines for Aadesh Foundation (Regd. No. E24463).",
+    "onThisPage": "On This Page"
+  },
+  "footer": {
+    "explore": "Explore",
+    "involve": "Get Involved",
+    "connect": "Connect",
+    "summary": "Endless Care, Endless Support — standing beside families through Hunger Relief, Social Welfare, Healthcare, and Kidney Awareness.",
+    "socialPlaceholderLabel": "Social Channels (Placeholder · 2026)",
+    "socialPlaceholderMsg": "Official social handles are not supplied yet.",
+    "copyright": "© 2026 Aadesh Foundation (Regd. No. E24463). Founded by Payal Chavda.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms"
+  },
+  "notFound": {
+    "eyebrow": "404 · Page Not Found",
+    "title": "We couldn’t find that page.",
+    "subtitle": "The page may have moved or the URL may be misspelled. Return to our homepage or explore our four mission areas below."
+  }
+}

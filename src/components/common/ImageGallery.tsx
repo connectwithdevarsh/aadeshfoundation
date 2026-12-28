@@ -1,0 +1,155 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import type { GalleryImage } from '../../types/foundation';
+
+interface ImageGalleryProps {
+  images: GalleryImage[];
+  columns?: 2 | 3;
+}
+
+export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const selected =
+    selectedIndex !== null && images[selectedIndex] ? images[selectedIndex] : null;
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedIndex(null);
+      if (e.key === 'ArrowRight') {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev + 1) % images.length
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev - 1 + images.length) % images.length
+        );
+      }
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedIndex, images.length]);
+
+  const gridCols =
+    columns === 2
+      ? 'grid-cols-1 sm:grid-cols-2'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+
+  return (
+    <>
+      <div className={`grid gap-5 ${gridCols}`}>
+        {images.map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setSelectedIndex(idx)}
+            aria-label={`Open photo: ${item.caption}`}
+            className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#12552A]/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12552A]"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#12552A] opacity-0 shadow-xs transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                <Expand className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="px-4 py-3 text-xs font-medium text-[#202522]/82">
+              {item.caption}
+            </p>
+          </button>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {selected && selectedIndex !== null && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.caption}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedIndex(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#F6F5EE] shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(null)}
+                aria-label="Close photo preview"
+                className="absolute top-3.5 right-3.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#12552A] shadow-md transition-colors hover:bg-[#E8FFF4] focus-visible:outline-2 focus-visible:outline-[#12552A]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex(
+                        (selectedIndex - 1 + images.length) % images.length
+                      )
+                    }
+                    aria-label="Previous photo"
+                    className="absolute top-1/2 left-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#12552A] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#12552A]"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex((selectedIndex + 1) % images.length)
+                    }
+                    aria-label="Next photo"
+                    className="absolute top-1/2 right-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#12552A] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#12552A]"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+
+              <img
+                src={selected.src}
+                alt={selected.alt}
+                className="max-h-[72vh] w-full bg-black/8 object-contain"
+              />
+              <div className="flex items-center justify-between gap-4 px-6 py-4">
+                <p className="text-sm font-medium text-[#12552A]">
+                  {selected.caption}
+                </p>
+                {images.length > 1 && (
+                  <span className="shrink-0 rounded-full bg-[#E8FFF4] px-3 py-1 font-display text-xs font-bold text-[#12552A]">
+                    {selectedIndex + 1} / {images.length}
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

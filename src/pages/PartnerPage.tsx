@@ -1,0 +1,108 @@
+import { CheckCircle2, Mail, PhoneCall } from 'lucide-react';
+import { FOUNDATION_INFO } from '../data/foundationData';
+import { useTranslation } from '../i18n';
+import { PageHero } from '../components/common/PageHero';
+import { SectionHeading } from '../components/common/SectionHeading';
+import { PartnershipForm } from '../components/forms/PartnershipForm';
+
+export function PartnerPage() {
+  const { t, language } = useTranslation();
+
+  const eyebrow =
+    language === 'gu'
+      ? 'સહકારની રીતો'
+      : language === 'hi'
+        ? 'सहयोग के तरीके'
+        : 'Ways to Collaborate';
+
+  const title =
+    language === 'gu'
+      ? 'ભાગીદારીની તકો'
+      : language === 'hi'
+        ? 'साझेदारी के अवसर'
+        : 'Partnership opportunities';
+
+  return (
+    <div>
+      <PageHero
+        eyebrow={`${t.common.partnerWithUs} · ${t.common.regdLabel}`}
+        title={t.involve.title}
+        subtitle={t.involve.subtitle}
+        surface="forest"
+        breadcrumbs={[
+          { label: t.nav.home, href: '/' },
+          { label: t.nav.getInvolved, href: '/get-involved' },
+          { label: t.common.partnerWithUs },
+        ]}
+      />
+
+      <section className="py-14 sm:py-20">
+        <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Partnership Opportunities */}
+            <div className="lg:sticky lg:top-24 lg:col-span-5">
+              <SectionHeading eyebrow={eyebrow} title={title} />
+
+              <div className="mt-6 space-y-4">
+                {t.involve.partnerships.map((tier) => (
+                  <div
+                    key={tier.id}
+                    className="rounded-2xl border border-[#12552A]/12 bg-white p-6 shadow-xs"
+                  >
+                    <span className="inline-block rounded-full bg-[#E8FFF4] px-3 py-0.5 font-display text-[0.7rem] font-bold text-[#12552A]">
+                      {tier.audience}
+                    </span>
+                    <h3 className="mt-2.5 font-display text-lg font-extrabold text-[#12552A]">
+                      {tier.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#202522]/78">
+                      {tier.description}
+                    </p>
+                    <ul className="mt-3 space-y-1.5 text-xs text-[#202522]/75">
+                      {tier.examples.map((ex) => (
+                        <li key={ex} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0AB51A]" />
+                          <span>{ex}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-[#12552A]/12 bg-[#E8FFF4] p-5">
+                <p className="font-display text-sm font-bold text-[#12552A]">
+                  {t.contact.founderCardRole}
+                </p>
+                <p className="mt-1 text-xs text-[#202522]/80">
+                  {t.common.founderName} · {t.common.founderPhone}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <a
+                    href={`tel:${FOUNDATION_INFO.founderPhoneRaw}`}
+                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#12552A] underline decoration-[#0AB51A]"
+                  >
+                    <PhoneCall className="h-3.5 w-3.5 text-[#0AB51A]" />
+                    <span>{t.common.callDirect}</span>
+                  </a>
+                  <a
+                    href={`mailto:${FOUNDATION_INFO.email}`}
+                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#12552A] underline decoration-[#0AB51A]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#0AB51A]" />
+                    <span>{FOUNDATION_INFO.email}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Partnership Inquiry Form */}
+            <div className="lg:col-span-7">
+              <PartnershipForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
