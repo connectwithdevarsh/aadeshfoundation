@@ -1,4 +1,5 @@
-import { Mail, MapPin, MessageCircle, PhoneCall, Share2 } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, PhoneCall, Share2 } from 'lucide-react';
+import developerLogoSrc from '../assets/developer-logo.svg';
 import { FOUNDATION_INFO, SOCIAL_PLACEHOLDERS } from '../data/foundationData';
 import { useTranslation } from '../i18n';
 import type { FaqCategory, FaqItem } from '../types/foundation';
@@ -163,6 +164,40 @@ export function ContactPage() {
           <div className="mt-8">
             <FAQAccordion items={contactFaqs} />
           </div>
+        </div>
+      </section>
+
+      {/* Connect with Developer */}
+      <section
+        aria-label="Connect with Developer"
+        className="border-t border-[#0D6E6E]/10 bg-[#F6FAF8]/70 py-8 sm:py-10"
+      >
+        <div className="mx-auto flex max-w-[1220px] justify-center px-5 sm:px-8">
+          <SectionReveal>
+            <a
+              href="https://devarshsathiya.is-a.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="af-card-transition af-card-idle af-card-pressable group inline-flex min-h-[48px] max-w-full items-center gap-3.5 rounded-full border px-5 py-2.5 sm:px-6 sm:py-3"
+            >
+              <img
+                src={developerLogoSrc}
+                alt="Developer logo"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                className="h-9 w-9 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="af-card-title font-display text-sm font-bold tracking-[-0.01em] text-[#0D2622] transition-colors sm:text-[0.95rem]">
+                Connect with Developer
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="af-card-accent h-4 w-4 shrink-0 text-[#0D6E6E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </SectionReveal>
         </div>
       </section>
     </div>
