@@ -87,8 +87,8 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Lower 3-Column Bento Row Inspired by HopeRise (Compact spacing keeping hand clear of CTAs) */}
-        <div className="mt-22 grid grid-cols-1 items-stretch gap-5 sm:mt-28 lg:mt-[154px] xl:mt-[164px] 2xl:mt-[198px] lg:grid-cols-12">
+        {/* Lower 3-Column Bento Row Inspired by HopeRise (Clear spacing below CTAs and Card 1) */}
+        <div className="mt-22 grid grid-cols-1 items-stretch gap-5 sm:mt-28 lg:mt-[168px] xl:mt-[178px] 2xl:mt-[192px] lg:grid-cols-12">
           {/* Card 1: Pastel Lime-Mint Mission & Volunteers Card */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -146,7 +146,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.52, delay: 0.22 }}
-            className="relative z-20 mt-24 flex flex-col justify-between rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 sm:mt-28 lg:col-span-4 lg:mt-0"
+            className="relative z-20 mt-28 flex flex-col justify-between rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 sm:mt-32 lg:col-span-4 lg:mt-0"
           >
             <div className="relative z-10">
               <DonationHandAnimation />

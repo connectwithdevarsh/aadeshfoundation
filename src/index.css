@@ -223,3 +223,173 @@
     animation: none;
   }
 }
+
+/* Synchronized Hero Hand & Coin Slot Drop Animation (6.2s shared timeline) */
+@keyframes af-hand-stage {
+  0% {
+    opacity: 0;
+    transform: translate3d(96px, -18px, 0) rotate(3deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(52px, -10px, 0) rotate(1.6deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0px, 3px, 0) rotate(-1deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0px, -1px, 0) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(18px, -8px, 0) rotate(1.2deg);
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translate3d(96px, -22px, 0) rotate(3deg);
+  }
+}
+
+@keyframes af-thumb-stage {
+  0% {
+    opacity: 0;
+    transform: translate3d(96px, -18px, 0) rotate(3deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(52px, -10px, 0) rotate(1.6deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0px, 3px, 0) rotate(-1deg);
+  }
+  44% {
+    opacity: 1;
+    transform: translate3d(2px, 1px, 0) rotate(-0.5deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(2px, -1px, 0) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(18px, -8px, 0) rotate(1.2deg);
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translate3d(96px, -22px, 0) rotate(3deg);
+  }
+}
+
+@keyframes af-coin-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(96px, -18px, 0) rotate(6deg) scale(1);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(52px, -10px, 0) rotate(4deg) scale(1);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(2deg) scale(1);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0px, 3px, 0) rotate(0deg) scale(0.98);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0px, 108px, 0) rotate(0deg) scale(0.93);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0px, 134px, 0) rotate(0deg) scale(0.92);
+  }
+}
+
+@keyframes af-tray-bounce {
+  0%,
+  52%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  58% {
+    transform: translate3d(0, 2.5px, 0);
+  }
+  64% {
+    transform: translate3d(0, -0.5px, 0);
+  }
+}
+
+@keyframes af-slot-glow {
+  0%,
+  50%,
+  74%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+  58% {
+    opacity: 0.9;
+    transform: scaleX(1.12);
+  }
+}
+
+.animate-af-hand {
+  animation: af-hand-stage 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-af-thumb {
+  animation: af-thumb-stage 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-af-coin {
+  animation: af-coin-drop 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-af-tray {
+  animation: af-tray-bounce 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-af-slot-glow {
+  animation: af-slot-glow 6.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-af-hand,
+  .animate-af-thumb,
+  .animate-af-coin,
+  .animate-af-tray,
+  .animate-af-slot-glow {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  .animate-af-hand,
+  .animate-af-thumb,
+  .animate-af-coin {
+    opacity: 1 !important;
+  }
+
+  .animate-af-slot-glow {
+    opacity: 0 !important;
+  }
+}
