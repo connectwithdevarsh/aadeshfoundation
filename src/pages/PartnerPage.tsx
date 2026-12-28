@@ -47,21 +47,21 @@ export function PartnerPage() {
                 {t.involve.partnerships.map((tier) => (
                   <div
                     key={tier.id}
-                    className="rounded-2xl border border-[#12552A]/12 bg-white p-6 shadow-xs"
+                    className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-6 shadow-xs"
                   >
-                    <span className="inline-block rounded-full bg-[#E8FFF4] px-3 py-0.5 font-display text-[0.7rem] font-bold text-[#12552A]">
+                    <span className="inline-block rounded-full bg-[#E5F6EE] px-3 py-0.5 font-display text-[0.7rem] font-bold text-[#0D6E6E]">
                       {tier.audience}
                     </span>
-                    <h3 className="mt-2.5 font-display text-lg font-extrabold text-[#12552A]">
+                    <h3 className="mt-2.5 font-display text-lg font-extrabold text-[#0D6E6E]">
                       {tier.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#202522]/78">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#0D2622]/78">
                       {tier.description}
                     </p>
-                    <ul className="mt-3 space-y-1.5 text-xs text-[#202522]/75">
+                    <ul className="mt-3 space-y-1.5 text-xs text-[#0D2622]/75">
                       {tier.examples.map((ex) => (
                         <li key={ex} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0AB51A]" />
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0D6E6E]" />
                           <span>{ex}</span>
                         </li>
                       ))}
@@ -70,26 +70,26 @@ export function PartnerPage() {
                 ))}
               </div>
 
-              <div className="mt-5 rounded-2xl border border-[#12552A]/12 bg-[#E8FFF4] p-5">
-                <p className="font-display text-sm font-bold text-[#12552A]">
+              <div className="mt-5 rounded-2xl border border-[#0D6E6E]/12 bg-[#E5F6EE] p-5">
+                <p className="font-display text-sm font-bold text-[#0D6E6E]">
                   {t.contact.founderCardRole}
                 </p>
-                <p className="mt-1 text-xs text-[#202522]/80">
+                <p className="mt-1 text-xs text-[#0D2622]/80">
                   {t.common.founderName} · {t.common.founderPhone}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <a
                     href={`tel:${FOUNDATION_INFO.founderPhoneRaw}`}
-                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#12552A] underline decoration-[#0AB51A]"
+                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] underline decoration-[#0D6E6E]"
                   >
-                    <PhoneCall className="h-3.5 w-3.5 text-[#0AB51A]" />
+                    <PhoneCall className="h-3.5 w-3.5 text-[#0D6E6E]" />
                     <span>{t.common.callDirect}</span>
                   </a>
                   <a
                     href={`mailto:${FOUNDATION_INFO.email}`}
-                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#12552A] underline decoration-[#0AB51A]"
+                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] underline decoration-[#0D6E6E]"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#0AB51A]" />
+                    <Mail className="h-3.5 w-3.5 text-[#0D6E6E]" />
                     <span>{FOUNDATION_INFO.email}</span>
                   </a>
                 </div>

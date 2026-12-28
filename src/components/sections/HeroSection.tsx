@@ -1,239 +1,247 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Play } from 'lucide-react';
-import {
-  HERO_IMAGES,
-  HERO_PREVIEW_CARD,
-} from '../../data/foundationData';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, HeartHandshake, Play, Smile, Sparkles } from 'lucide-react';
+import { HERO_IMAGES, HERO_PREVIEW_CARD } from '../../data/foundationData';
 import { useTranslation } from '../../i18n';
-import { ActionPillButton } from '../common/ActionPillButton';
 
 interface HeroSectionProps {
   onOpenPreview: () => void;
 }
 
-const SLIDE_INTERVAL_MS = 4500;
-
 export function HeroSection({ onOpenPreview }: HeroSectionProps) {
-  const { t, language } = useTranslation();
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const { t } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
 
-  const slides = t.hero.slides;
-
-  useEffect(() => {
-    if (shouldReduceMotion || isPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, SLIDE_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [shouldReduceMotion, isPaused, slides.length]);
-
-  const currentSlide = slides[activeSlide] ?? slides[0];
-  const currentImg =
-    HERO_IMAGES[currentSlide.id as keyof typeof HERO_IMAGES] ?? HERO_IMAGES['meal-care'];
-
-  const slideSelectLabel =
-    language === 'gu'
-      ? 'સ્લાઇડ પસંદ કરો'
-      : language === 'hi'
-        ? 'स्लाइड चुनें'
-        : 'Select slide';
+  const heroAvatars = [
+    HERO_IMAGES['meal-care'],
+    HERO_IMAGES['community-aid'],
+    HERO_IMAGES['health-support'],
+    HERO_IMAGES['care-kits'],
+  ];
 
   return (
-    <section className="px-2.5 pt-2 sm:px-5 sm:pt-3 lg:px-7">
-      <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-[24px] bg-[#0AB51A] text-white shadow-[0_24px_60px_rgba(10,181,26,0.22)] sm:rounded-[34px]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-[#E2F72F]/14 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#12552A]/28 blur-3xl"
-        />
+    <section className="hoperise-hero-bg relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-18">
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
+        {/* Centered Editorial Hero Header (HopeRise Inspiration) */}
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.span
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 rounded-full border border-[#0D6E6E]/18 bg-white/90 px-4 py-1.5 text-xs font-bold tracking-wide text-[#0D6E6E] shadow-xs"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#F09837]" aria-hidden="true" />
+            <span>{t.hero.badge}</span>
+          </motion.span>
 
-        <div className="relative mx-auto max-w-[1220px] px-5 pt-24 pb-20 sm:px-8 sm:pt-32 sm:pb-24 lg:px-10 lg:pt-34 lg:pb-28">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8 xl:gap-10">
-            {/* Left Editorial Column */}
-            <div className="relative z-10 lg:col-span-6">
-              <motion.span
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-[#12552A]/35 px-3.5 py-1.5 text-[0.72rem] font-semibold tracking-wide text-white/95 backdrop-blur-sm sm:text-xs"
+          <motion.h1
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="mt-5 font-display text-[2.35rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#0D2622] sm:text-[3.35rem] lg:text-[4rem]"
+          >
+            {t.hero.headlineLine1}
+            <br />
+            {t.hero.headlineLine2}
+          </motion.h1>
+
+          <motion.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mx-auto mt-4 max-w-2xl text-[0.98rem] leading-[1.65] text-[#4D625E] sm:text-[1.1rem]"
+          >
+            {t.hero.subtitle}
+          </motion.p>
+
+          {/* Centered Paired Donate CTA + Arrow Badge + Mission Link */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
+          >
+            <div className="inline-flex items-center gap-1.5">
+              <a
+                href="#donate-upi"
+                className="inline-flex items-center rounded-full bg-[#0D6E6E] px-6 py-3 font-display text-sm font-bold text-white shadow-md shadow-[#0D6E6E]/20 transition-all hover:bg-[#095555]"
               >
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full bg-[#E2F72F]"
-                  aria-hidden="true"
+                {t.common.donateNow}
+              </a>
+              <a
+                href="#donate-upi"
+                aria-label={t.hero.ctaDonate}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0D6E6E] text-white shadow-md shadow-[#0D6E6E]/20 transition-transform hover:translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#095555]"
+              >
+                <ArrowUpRight className="h-4.5 w-4.5" />
+              </a>
+            </div>
+
+            <Link
+              to="/our-work"
+              className="inline-flex items-center rounded-full border border-[#0D6E6E]/25 bg-white px-5 py-3 font-display text-sm font-bold text-[#0D2622] shadow-xs transition-colors hover:border-[#0D6E6E] hover:bg-[#E5F6EE]"
+            >
+              {t.hero.ctaMission}
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Lower 3-Column Bento Row Inspired by HopeRise */}
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 lg:mt-12 lg:grid-cols-12">
+          {/* Card 1: Pastel Lime-Mint Mission & Volunteers Card */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.52, delay: 0.18 }}
+            className="flex flex-col justify-between rounded-[26px] border border-[#0D6E6E]/12 bg-white/80 p-5 shadow-sm backdrop-blur-xs lg:col-span-4"
+          >
+            <div className="flex items-center justify-between gap-2 pb-4">
+              <div>
+                <p className="font-display text-base font-extrabold text-[#0D2622]">
+                  {t.involve.title}
+                </p>
+                <p className="text-xs text-[#4D625E]">{t.common.tagline}</p>
+              </div>
+              <Link
+                to="/get-involved"
+                className="shrink-0 font-display text-xs font-bold text-[#0D6E6E] underline decoration-[#0D6E6E]/40 underline-offset-4 hover:text-[#074444]"
+              >
+                {t.common.getInvolved}
+              </Link>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#DDF4E9] via-[#E8F8DC] to-[#F4F9CE] p-5">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <span className="font-display text-2xl font-extrabold text-[#0D2622] sm:text-3xl">
+                    4 Pillars
+                  </span>
+                  <p className="text-[0.72rem] font-semibold text-[#0D6E6E] uppercase">
+                    {t.common.regdLabel}
+                  </p>
+                </div>
+
+                {/* Stacked community portraits */}
+                <div className="flex -space-x-2.5">
+                  {heroAvatars.map((img, i) => (
+                    <img
+                      key={i}
+                      src={img.src}
+                      alt={img.alt}
+                      className="h-10 w-10 rounded-full border-2 border-white object-cover shadow-xs"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <p className="mt-5 text-xs leading-relaxed text-[#364D49]">
+                {t.story.belief}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Card 2: Deep Teal Center Donation Slot / Humanitarian Feature Card */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.52, delay: 0.22 }}
+            className="relative flex flex-col justify-between overflow-hidden rounded-[26px] bg-gradient-to-b from-[#0E7A7A] to-[#074646] p-6 text-white shadow-xl shadow-[#0D6E6E]/20 lg:col-span-4"
+          >
+            {/* Donation slot visual bar inspired by HopeRise */}
+            <div className="relative z-10">
+              <div className="mx-auto mb-5 flex h-11 w-full max-w-[240px] items-center justify-center rounded-2xl border border-white/20 bg-white/12 px-4 shadow-inner">
+                <div className="h-2.5 w-full rounded-full bg-[#042828] ring-1 ring-white/25" />
+              </div>
+
+              <div className="overflow-hidden rounded-2xl border border-white/20 shadow-md">
+                <img
+                  src={HERO_IMAGES['meal-care'].src}
+                  alt={HERO_IMAGES['meal-care'].alt}
+                  className="aspect-[16/9] w-full object-cover object-center"
                 />
-                <span className="truncate">{t.hero.badge}</span>
-              </motion.span>
+              </div>
 
-              <motion.h1
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.05 }}
-                className="font-display text-[2.35rem] leading-[1.06] font-extrabold tracking-[-0.03em] text-white sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.35rem]"
+              <h2 className="mt-4 font-display text-xl leading-snug font-extrabold text-white">
+                {t.hero.previewTitle}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#D8EFEA]">
+                {t.missions.items['hungry-relief'].tagline} &bull;{' '}
+                {t.missions.items.healthcare.title} &bull;{' '}
+                {t.missions.items['kidney-awareness'].title}
+              </p>
+            </div>
+
+            <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href="#donate-upi"
+                className="inline-flex items-center gap-2 rounded-full bg-[#052F2F] px-5 py-2.5 font-display text-xs font-bold text-white ring-1 ring-white/20 transition-colors hover:bg-[#F09837]"
               >
-                {t.hero.headlineLine1}
-                <br />
-                {t.hero.headlineLine2}
-              </motion.h1>
+                <HeartHandshake className="h-3.5 w-3.5" />
+                <span>{t.hero.ctaDonate}</span>
+              </a>
 
-              <motion.p
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.12 }}
-                className="mt-4 max-w-[34rem] text-[0.98rem] leading-[1.6] text-white/92 sm:mt-5 sm:text-[1.12rem]"
+              <button
+                type="button"
+                onClick={onOpenPreview}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white/15 px-3.5 py-2 font-display text-xs font-bold text-white transition-colors hover:bg-white/25"
               >
-                {t.hero.subtitle}
-              </motion.p>
+                <Play className="h-3 w-3 fill-current" />
+                <span>{t.hero.previewLabel}</span>
+              </button>
+            </div>
+          </motion.div>
 
-              {/* Action CTAs + Compact 2026 Preview Card */}
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.18 }}
-                className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8"
-              >
-                <ActionPillButton to="/our-work" variant="forest">
-                  {t.hero.ctaMission}
-                </ActionPillButton>
+          {/* Card 3: Warm Amber Card + Dark Teal Compassion Strip */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.52, delay: 0.26 }}
+            className="flex flex-col gap-4 lg:col-span-4"
+          >
+            {/* Amber gradient highlight card */}
+            <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[26px] bg-gradient-to-br from-[#F4A23E] via-[#EA8E2B] to-[#CC721A] p-6 text-white shadow-lg shadow-[#EA8E2B]/20">
+              <div className="relative z-10 max-w-[230px]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 font-display text-[0.7rem] font-bold tracking-wider text-white uppercase backdrop-blur-xs">
+                  <Sparkles className="h-3 w-3" />
+                  <span>{t.donation.upiCardTitle}</span>
+                </span>
+                <p className="mt-4 font-display text-2xl leading-tight font-extrabold text-white">
+                  {t.common.tagline}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/90">
+                  {t.missions.items['kidney-awareness'].title} &bull;{' '}
+                  {t.missions.items['social-welfare'].title}
+                </p>
+              </div>
 
+              {/* Stylized circular stamp ring on right matching reference */}
+              <div className="mt-4 flex items-center justify-between gap-3">
                 <a
                   href="#donate-upi"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E2F72F] px-5 py-3 font-display text-sm font-bold text-[#12552A] shadow-md transition-all hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0D2622] px-4 py-2 font-display text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#0D2622]"
                 >
-                  <span>{t.hero.ctaDonate}</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <span>{t.donation.qrSectionTitle}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
 
-                <ActionPillButton to="/get-involved" variant="outline-light">
-                  {t.hero.ctaInvolved}
-                </ActionPillButton>
-              </motion.div>
-
-              {/* Decorative hand-drawn curved arrow + Video-Style Story Card */}
-              <div className="mt-6 flex items-center gap-3 sm:mt-8 lg:justify-end">
-                <svg
-                  aria-hidden="true"
-                  className="hidden h-14 w-20 shrink-0 text-[#E2F72F] sm:block"
-                  viewBox="0 0 110 72"
-                  fill="none"
-                >
-                  <path
-                    d="M8 10C40 4 64 16 62 36C60 50 44 50 42 40C40 31 54 27 72 38C82 44 90 54 96 64"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M86 60L97 65L99 53"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-
-                <button
-                  type="button"
-                  onClick={onOpenPreview}
-                  aria-label={`${t.hero.previewLabel}: ${t.hero.previewTitle}`}
-                  className="group relative flex w-full max-w-[270px] cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border border-white/30 bg-[#12552A]/85 p-2 text-left shadow-lg backdrop-blur-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#12552A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2F72F] sm:w-[250px] sm:p-2"
-                >
-                  <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl sm:h-16 sm:w-22">
-                    <img
-                      src={HERO_PREVIEW_CARD.image}
-                      alt={t.hero.previewTitle}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#12552A] shadow transition-transform duration-200 group-hover:scale-110">
-                        <Play className="ml-0.5 h-3 w-3 fill-current" />
-                      </span>
-                    </span>
-                  </div>
-                  <div className="min-w-0 pr-1.5">
-                    <span className="block text-[0.65rem] font-bold tracking-wider text-[#E2F72F] uppercase">
-                      {t.hero.previewLabel}
-                    </span>
-                    <span className="mt-0.5 block font-display text-xs leading-snug font-bold text-white">
-                      {t.hero.previewTitle}
-                    </span>
-                  </div>
-                </button>
+                <img
+                  src={HERO_PREVIEW_CARD.image}
+                  alt={HERO_PREVIEW_CARD.alt}
+                  className="h-14 w-14 rounded-2xl border-2 border-white/50 object-cover shadow-md"
+                />
               </div>
             </div>
 
-            {/* Right Cinematic Photograph Frame with Smooth Crossfade */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              className="lg:col-span-6"
-            >
-              <div className="relative mx-auto max-w-[560px] overflow-hidden rounded-[22px] border border-white/25 bg-[#12552A] shadow-[0_22px_50px_rgba(10,55,20,0.3)] sm:rounded-[28px]">
-                <div className="relative aspect-[16/10] w-full sm:aspect-[4/3.65]">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={currentSlide.id}
-                      src={currentImg.src}
-                      alt={currentImg.alt}
-                      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.03 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
-                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 h-full w-full object-cover object-center"
-                    />
-                  </AnimatePresence>
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#102618]/85 via-[#102618]/35 to-transparent"
-                  />
-
-                  <div className="absolute top-4 left-4 rounded-full border border-white/25 bg-[#12552A]/75 px-3 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-md">
-                    {currentSlide.tag}
-                  </div>
-
-                  <div className="absolute inset-x-4 bottom-4 flex flex-col gap-3 sm:inset-x-5 sm:bottom-5 sm:flex-row sm:items-end sm:justify-between">
-                    <p className="max-w-xs text-xs leading-snug font-medium text-white/95 sm:text-sm">
-                      {currentSlide.caption}
-                    </p>
-
-                    <div
-                      className="flex items-center gap-1.5 self-start rounded-full bg-black/30 px-2.5 py-1.5 backdrop-blur-sm sm:self-auto"
-                      role="tablist"
-                      aria-label={slideSelectLabel}
-                    >
-                      {slides.map((slide, idx) => {
-                        const isActive = idx === activeSlide;
-                        return (
-                          <button
-                            key={slide.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={isActive}
-                            aria-label={`${slide.tag}: ${slide.caption}`}
-                            onClick={() => setActiveSlide(idx)}
-                            className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                              isActive
-                                ? 'w-6 bg-[#E2F72F]'
-                                : 'w-2 bg-white/55 hover:bg-white'
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+            {/* Bottom Dark Pine Quote Strip */}
+            <div className="flex items-center gap-3.5 rounded-[20px] bg-[#0B302C] px-5 py-4 text-white shadow-md">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#F4A23E]">
+                <Smile className="h-5 w-5" />
+              </span>
+              <p className="text-xs leading-relaxed font-medium text-[#E5F6EE]">
+                {t.donation.flyerQuote}
+              </p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

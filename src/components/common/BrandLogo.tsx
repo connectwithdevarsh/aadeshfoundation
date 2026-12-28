@@ -16,9 +16,9 @@ export function BrandLogo({
   const isLightText = variant === 'on-green' || variant === 'on-dark';
 
   const markSizes = {
-    sm: 'h-9 w-9 p-1.5 rounded-xl',
-    md: 'h-10 w-10 p-1.5 rounded-xl',
-    lg: 'h-12 w-12 p-2 rounded-2xl',
+    sm: 'h-9 w-9 p-1.5 rounded-full',
+    md: 'h-10 w-10 p-1.5 rounded-full',
+    lg: 'h-12 w-12 p-2 rounded-full',
   };
 
   const titleSizes = {
@@ -33,11 +33,9 @@ export function BrandLogo({
         className={`inline-flex shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
           markSizes[size]
         } ${
-          variant === 'on-green'
-            ? 'bg-[#F6F5EE] shadow-sm ring-1 ring-white/40'
-            : variant === 'on-dark'
-              ? 'bg-[#E8FFF4] shadow-sm ring-1 ring-white/20'
-              : 'bg-[#E8FFF4] ring-1 ring-[#12552A]/12'
+          isLightText
+            ? 'bg-white/95 shadow-sm ring-1 ring-white/30'
+            : 'bg-[#E5F6EE] ring-1 ring-[#0D6E6E]/18'
         }`}
       >
         <img
@@ -49,7 +47,7 @@ export function BrandLogo({
       <span className="flex flex-col leading-tight">
         <span
           className={`font-display font-bold tracking-[-0.02em] ${titleSizes[size]} ${
-            isLightText ? 'text-white' : 'text-[#12552A]'
+            isLightText ? 'text-white' : 'text-[#0D2622]'
           }`}
         >
           {t.common.brandName}
@@ -57,7 +55,7 @@ export function BrandLogo({
         {showTagline && (
           <span
             className={`text-xs font-medium ${
-              isLightText ? 'text-[#E8FFF4]/88' : 'text-[#202522]/72'
+              isLightText ? 'text-[#D6F2EE]' : 'text-[#526360]'
             }`}
           >
             {t.common.tagline}

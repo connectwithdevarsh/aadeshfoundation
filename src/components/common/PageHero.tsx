@@ -18,7 +18,7 @@ export function PageHero({
   eyebrow,
   title,
   subtitle,
-  surface = 'bright-green',
+  surface = 'mint',
   breadcrumbs,
   image,
   imageAlt = '',
@@ -28,9 +28,9 @@ export function PageHero({
   const isLightSurface = surface === 'mint';
 
   const surfaceStyles = {
-    'bright-green': 'bg-[#0AB51A] text-white',
-    forest: 'bg-[#12552A] text-white',
-    mint: 'bg-[#E8FFF4] text-[#12552A] border-b border-[#12552A]/10',
+    'bright-green': 'bg-gradient-to-br from-[#0D6E6E] to-[#084A4A] text-white',
+    forest: 'bg-[#074444] text-white',
+    mint: 'hoperise-hero-bg text-[#0D2622] border-b border-[#0D6E6E]/10',
   };
 
   return (
@@ -40,7 +40,7 @@ export function PageHero({
       {!isLightSurface && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#E8FFF4]/12 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#199D8E]/20 blur-3xl"
         />
       )}
 
@@ -67,8 +67,8 @@ export function PageHero({
               <span
                 className={`inline-block rounded-full px-3.5 py-1 font-display text-xs font-bold tracking-[0.14em] uppercase ${
                   isLightSurface
-                    ? 'bg-white text-[#12552A] border border-[#12552A]/15'
-                    : 'bg-white/14 text-[#E2F72F] border border-white/20'
+                    ? 'border border-[#0D6E6E]/18 bg-white/90 text-[#0D6E6E] shadow-xs'
+                    : 'border border-white/20 bg-white/12 text-[#F5B056]'
                 }`}
               >
                 {eyebrow}
@@ -76,8 +76,8 @@ export function PageHero({
             )}
 
             <h1
-              className={`mt-4 font-display text-[2.3rem] leading-[1.06] font-extrabold tracking-[-0.03em] sm:text-[3.1rem] lg:text-[3.5rem] ${
-                isLightSurface ? 'text-[#12552A]' : 'text-white'
+              className={`mt-4 font-display text-[2.2rem] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[3rem] lg:text-[3.4rem] ${
+                isLightSurface ? 'text-[#0D2622]' : 'text-white'
               }`}
             >
               {title}
@@ -85,7 +85,7 @@ export function PageHero({
 
             <p
               className={`mt-4 max-w-2xl text-[1.02rem] leading-relaxed sm:text-[1.1rem] ${
-                isLightSurface ? 'text-[#202522]/80' : 'text-white/90'
+                isLightSurface ? 'text-[#4D625E]' : 'text-[#DDF2EE]'
               }`}
             >
               {subtitle}
@@ -103,7 +103,7 @@ export function PageHero({
               transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <div className="overflow-hidden rounded-[24px] border border-white/25 bg-black/10 shadow-xl">
+              <div className="overflow-hidden rounded-[24px] border border-[#0D6E6E]/15 bg-white shadow-xl">
                 <img
                   src={image}
                   alt={imageAlt}
@@ -113,8 +113,8 @@ export function PageHero({
                   <p
                     className={`px-4 py-2.5 text-xs font-medium ${
                       isLightSurface
-                        ? 'bg-white text-[#12552A]'
-                        : 'bg-[#12552A]/85 text-[#E8FFF4]'
+                        ? 'bg-white text-[#0D6E6E]'
+                        : 'bg-[#074444] text-[#DDF2EE]'
                     }`}
                   >
                     {imageCaption}

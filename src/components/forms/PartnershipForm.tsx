@@ -75,18 +75,18 @@ export function PartnershipForm() {
   };
 
   const inputClass = (hasError?: boolean) =>
-    `w-full rounded-xl border px-4 py-3 text-sm text-[#202522] transition-colors placeholder:text-[#202522]/45 focus:bg-white focus:outline-none focus:ring-2 ${
+    `w-full rounded-xl border px-4 py-3 text-sm text-[#0D2622] transition-colors placeholder:text-[#0D2622]/45 focus:bg-white focus:outline-none focus:ring-2 ${
       hasError
         ? 'border-red-500 bg-red-50/40 focus:border-red-600 focus:ring-red-200'
-        : 'border-[#12552A]/20 bg-[#F6F5EE]/55 focus:border-[#0AB51A] focus:ring-[#0AB51A]/20'
+        : 'border-[#0D6E6E]/20 bg-[#F6FAF8]/55 focus:border-[#0D6E6E] focus:ring-[#0D6E6E]/20'
     }`;
 
   return (
-    <div className="rounded-[26px] border border-[#12552A]/12 bg-white p-6 shadow-lg shadow-[#12552A]/6 sm:p-9">
-      <h3 className="font-display text-2xl font-extrabold text-[#12552A]">
+    <div className="rounded-[26px] border border-[#0D6E6E]/12 bg-white p-6 shadow-lg shadow-[#0D6E6E]/6 sm:p-9">
+      <h3 className="font-display text-2xl font-extrabold text-[#0D6E6E]">
         {t.forms.partnerTitle}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-[#202522]/75">
+      <p className="mt-1.5 text-sm leading-relaxed text-[#0D2622]/75">
         {t.forms.noServerNote} ({t.common.founderName}: <strong>{t.common.founderPhone}</strong>)
       </p>
 
@@ -95,7 +95,7 @@ export function PartnershipForm() {
           <div>
             <label
               htmlFor="pf-org"
-              className="mb-1.5 block font-display text-xs font-bold text-[#12552A] uppercase"
+              className="mb-1.5 block font-display text-xs font-bold text-[#0D6E6E] uppercase"
             >
               {t.forms.orgName}
             </label>
@@ -122,7 +122,7 @@ export function PartnershipForm() {
           <div>
             <label
               htmlFor="pf-contact"
-              className="mb-1.5 block font-display text-xs font-bold text-[#12552A] uppercase"
+              className="mb-1.5 block font-display text-xs font-bold text-[#0D6E6E] uppercase"
             >
               {t.forms.contactPerson}
             </label>
@@ -151,7 +151,7 @@ export function PartnershipForm() {
           <div>
             <label
               htmlFor="pf-phone"
-              className="mb-1.5 block font-display text-xs font-bold text-[#12552A] uppercase"
+              className="mb-1.5 block font-display text-xs font-bold text-[#0D6E6E] uppercase"
             >
               {t.forms.phone}
             </label>
@@ -177,7 +177,7 @@ export function PartnershipForm() {
           <div>
             <label
               htmlFor="pf-email"
-              className="mb-1.5 block font-display text-xs font-bold text-[#12552A] uppercase"
+              className="mb-1.5 block font-display text-xs font-bold text-[#0D6E6E] uppercase"
             >
               {t.forms.emailOpt}
             </label>
@@ -204,7 +204,7 @@ export function PartnershipForm() {
         <div>
           <label
             htmlFor="pf-type"
-            className="mb-1.5 block font-display text-xs font-bold text-[#12552A] uppercase"
+            className="mb-1.5 block font-display text-xs font-bold text-[#0D6E6E] uppercase"
           >
             {t.forms.partnerType}
           </label>
@@ -225,7 +225,7 @@ export function PartnershipForm() {
         <div>
           <label
             htmlFor="pf-message"
-            className="mb-1.5 block font-display text-xs font-bold text-[#12552A] uppercase"
+            className="mb-1.5 block font-display text-xs font-bold text-[#0D6E6E] uppercase"
           >
             {t.forms.message}
           </label>
@@ -241,19 +241,19 @@ export function PartnershipForm() {
 
         <button
           type="submit"
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#12552A] px-6 py-4 font-display text-sm font-bold text-white shadow-md shadow-[#12552A]/18 transition-all hover:bg-[#0AB51A] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12552A]"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#0D6E6E] px-6 py-4 font-display text-sm font-bold text-white shadow-md shadow-[#0D6E6E]/18 transition-all hover:bg-[#095555] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
         >
           <Send className="h-4 w-4" />
           <span>{t.forms.submitPartner}</span>
         </button>
 
         {preparedText && (
-          <div className="rounded-2xl border border-[#0AB51A]/35 bg-[#E8FFF4]/75 p-4 text-sm text-[#12552A]">
+          <div className="rounded-2xl border border-[#0D6E6E]/35 bg-[#E5F6EE]/75 p-4 text-sm text-[#0D6E6E]">
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0A7E16]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0D6E6E]" />
               <div>
                 <p className="font-bold">{t.forms.preparedTitle}</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#12552A]/85">
+                <p className="mt-1 text-xs leading-relaxed text-[#0D6E6E]/85">
                   {t.forms.preparedDesc}
                 </p>
               </div>
@@ -262,21 +262,21 @@ export function PartnershipForm() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#12552A]/20 bg-white px-4 py-2 font-display text-xs font-bold text-[#12552A] transition-colors hover:bg-[#F6F5EE]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0D6E6E]/20 bg-white px-4 py-2 font-display text-xs font-bold text-[#0D6E6E] transition-colors hover:bg-[#F6FAF8]"
               >
                 <Copy className="h-3.5 w-3.5" />
                 <span>{copied ? t.common.copied : t.forms.copyMessage}</span>
               </button>
               <a
                 href={`tel:${FOUNDATION_INFO.founderPhoneRaw}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#12552A]/20 bg-white px-4 py-2 font-display text-xs font-bold text-[#12552A] transition-colors hover:bg-[#F6F5EE]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0D6E6E]/20 bg-white px-4 py-2 font-display text-xs font-bold text-[#0D6E6E] transition-colors hover:bg-[#F6FAF8]"
               >
                 <PhoneCall className="h-3.5 w-3.5" />
                 <span>{t.common.founderPhone}</span>
               </a>
               <a
                 href={`mailto:${FOUNDATION_INFO.email}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#12552A]/20 bg-white px-4 py-2 font-display text-xs font-bold text-[#12552A] transition-colors hover:bg-[#F6F5EE]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0D6E6E]/20 bg-white px-4 py-2 font-display text-xs font-bold text-[#0D6E6E] transition-colors hover:bg-[#F6FAF8]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>{FOUNDATION_INFO.email}</span>

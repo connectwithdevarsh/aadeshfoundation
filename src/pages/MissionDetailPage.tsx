@@ -25,10 +25,10 @@ export function MissionDetailPage() {
   if (!isValidMission) {
     return (
       <div className="mx-auto max-w-[900px] px-5 py-24 text-center">
-        <h1 className="font-display text-3xl font-extrabold text-[#12552A]">
+        <h1 className="font-display text-3xl font-extrabold text-[#0D6E6E]">
           {t.notFound.title}
         </h1>
-        <p className="mt-3 text-[#202522]/75">{t.missions.sectionSub}</p>
+        <p className="mt-3 text-[#0D2622]/75">{t.missions.sectionSub}</p>
         <div className="mt-6 flex justify-center">
           <ActionPillButton to="/our-work" variant="forest">
             {t.missions.allMissionAreas}
@@ -96,9 +96,9 @@ export function MissionDetailPage() {
       />
 
       {/* Pre-launch clarity notice */}
-      <div className="border-b border-[#12552A]/10 bg-[#E8FFF4]/70">
-        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#12552A] sm:px-8 sm:text-sm">
-          <Info className="h-4 w-4 shrink-0 text-[#0AB51A]" />
+      <div className="border-b border-[#0D6E6E]/10 bg-[#E5F6EE]/70">
+        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#0D6E6E] sm:px-8 sm:text-sm">
+          <Info className="h-4 w-4 shrink-0 text-[#0D6E6E]" />
           <span>{t.missions.proposedBadge} · {t.common.regdLabel}</span>
         </div>
       </div>
@@ -112,21 +112,21 @@ export function MissionDetailPage() {
                 eyebrow={mission.badge}
                 title={mission.tagline}
               />
-              <p className="mt-5 text-[1.03rem] leading-[1.75] text-[#202522]/82">
+              <p className="mt-5 text-[1.03rem] leading-[1.75] text-[#0D2622]/82">
                 {mission.intro}
               </p>
 
-              <div className="mt-6 rounded-2xl border border-[#12552A]/12 bg-white p-6">
-                <h3 className="font-display text-base font-extrabold text-[#12552A]">
+              <div className="mt-6 rounded-2xl border border-[#0D6E6E]/12 bg-white p-6">
+                <h3 className="font-display text-base font-extrabold text-[#0D6E6E]">
                   {t.missions.aimsHeading}
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {mission.aims.map((aim) => (
                     <li
                       key={aim}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#202522]/82"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#0D2622]/82"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0AB51A]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D6E6E]" />
                       <span>{aim}</span>
                     </li>
                   ))}
@@ -136,19 +136,19 @@ export function MissionDetailPage() {
 
             {/* Right: Proposed Activities & Community Support Concepts */}
             <SectionReveal delay={0.08} className="lg:col-span-6">
-              <h2 className="font-display text-2xl font-extrabold text-[#12552A]">
+              <h2 className="font-display text-2xl font-extrabold text-[#0D6E6E]">
                 {t.missions.activitiesHeading}
               </h2>
               <div className="mt-5 space-y-4">
                 {mission.proposedActivities.map((act) => (
                   <div
                     key={act.title}
-                    className="rounded-2xl border border-[#12552A]/12 bg-[#F6F5EE] p-5"
+                    className="rounded-2xl border border-[#0D6E6E]/12 bg-[#F6FAF8] p-5"
                   >
-                    <h3 className="font-display text-base font-bold text-[#12552A]">
+                    <h3 className="font-display text-base font-bold text-[#0D6E6E]">
                       {act.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#202522]/78">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#0D2622]/78">
                       {act.summary}
                     </p>
                   </div>
@@ -156,15 +156,15 @@ export function MissionDetailPage() {
               </div>
 
               {/* Ways to contribute */}
-              <div className="mt-6 rounded-2xl border border-[#12552A]/12 bg-[#E8FFF4] p-6">
-                <h3 className="flex items-center gap-2 font-display text-base font-extrabold text-[#12552A]">
-                  <Sparkles className="h-4 w-4 text-[#0A7E16]" />
+              <div className="mt-6 rounded-2xl border border-[#0D6E6E]/12 bg-[#E5F6EE] p-6">
+                <h3 className="flex items-center gap-2 font-display text-base font-extrabold text-[#0D6E6E]">
+                  <Sparkles className="h-4 w-4 text-[#0D6E6E]" />
                   <span>{t.missions.waysHeading}</span>
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm text-[#202522]/82">
+                <ul className="mt-3 space-y-2 text-sm text-[#0D2622]/82">
                   {mission.waysToContribute.map((way) => (
                     <li key={way} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0AB51A]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D6E6E]" />
                       <span>{way}</span>
                     </li>
                   ))}
@@ -174,8 +174,8 @@ export function MissionDetailPage() {
           </div>
 
           {kidneyHighlights && (
-            <div className="mt-12 rounded-[24px] border border-[#12552A]/12 bg-[#12552A] p-6 text-white sm:p-8">
-              <h3 className="font-display text-xl font-extrabold text-[#E2F72F]">
+            <div className="mt-12 rounded-[24px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-6 text-white sm:p-8">
+              <h3 className="font-display text-xl font-extrabold text-[#F8C978]">
                 {mission.title} — {mission.tagline}
               </h3>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -184,7 +184,7 @@ export function MissionDetailPage() {
                     key={pt.title}
                     className="rounded-xl border border-white/15 bg-white/10 p-4"
                   >
-                    <p className="font-display text-sm font-bold text-[#E2F72F]">
+                    <p className="font-display text-sm font-bold text-[#F8C978]">
                       {pt.title}
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-white/85">
@@ -231,7 +231,7 @@ export function MissionDetailPage() {
             <div className="mt-10">
               <Link
                 to="/our-work"
-                className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#12552A] hover:text-[#0AB51A]"
+                className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>{t.missions.allMissionAreas}</span>

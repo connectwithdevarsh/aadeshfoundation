@@ -19,10 +19,10 @@ export function StoryDetailPage() {
   if (!story) {
     return (
       <div className="mx-auto max-w-[900px] px-5 py-24 text-center">
-        <h1 className="font-display text-3xl font-extrabold text-[#12552A]">
+        <h1 className="font-display text-3xl font-extrabold text-[#0D6E6E]">
           {t.notFound.title}
         </h1>
-        <p className="mt-3 text-[#202522]/75">{t.stories.subtitle}</p>
+        <p className="mt-3 text-[#0D2622]/75">{t.stories.subtitle}</p>
         <div className="mt-6 flex justify-center">
           <ActionPillButton to="/stories" variant="forest">
             {t.stories.backToStories}
@@ -90,7 +90,7 @@ export function StoryDetailPage() {
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E2F72F] px-5 py-2.5 font-display text-sm font-bold text-[#202522] hover:bg-[#eafc57]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F09837] px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-[#DB8323]"
           >
             <Share2 className="h-4 w-4" />
             <span>{shareBtnLabel}</span>
@@ -99,28 +99,28 @@ export function StoryDetailPage() {
       />
 
       {shareNote && (
-        <div className="bg-[#0AB51A] px-5 py-2.5 text-center text-xs font-bold text-white">
+        <div className="bg-[#0D6E6E] px-5 py-2.5 text-center text-xs font-bold text-white">
           {shareNote}
         </div>
       )}
 
       <article className="py-14 sm:py-20">
         <div className="mx-auto max-w-[820px] px-5 sm:px-8">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#12552A]/12 pb-5 text-sm text-[#202522]/70">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#0D6E6E]/12 pb-5 text-sm text-[#0D2622]/70">
             <Link
               to="/stories"
-              className="inline-flex items-center gap-2 font-display font-bold text-[#12552A] hover:text-[#0AB51A]"
+              className="inline-flex items-center gap-2 font-display font-bold text-[#0D6E6E] hover:text-[#074444]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{t.stories.backToStories}</span>
             </Link>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
-              <Clock className="h-3.5 w-3.5 text-[#0AB51A]" />
+              <Clock className="h-3.5 w-3.5 text-[#0D6E6E]" />
               {story.readTime} · {story.label}
             </span>
           </div>
 
-          <div className="space-y-6 text-[1.06rem] leading-[1.82] text-[#202522]/86">
+          <div className="space-y-6 text-[1.06rem] leading-[1.82] text-[#0D2622]/86">
             {story.paragraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
@@ -128,19 +128,19 @@ export function StoryDetailPage() {
 
           {/* Photo Section */}
           <div className="mt-12">
-            <h2 className="mb-4 font-display text-xl font-extrabold text-[#12552A]">
+            <h2 className="mb-4 font-display text-xl font-extrabold text-[#0D6E6E]">
               {t.gallery.eyebrow}
             </h2>
             <ImageGallery images={gallery} columns={2} />
           </div>
 
           {/* Related Mission Callout */}
-          <div className="mt-12 flex flex-col justify-between gap-5 rounded-[24px] border border-[#12552A]/15 bg-[#E8FFF4] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-12 flex flex-col justify-between gap-5 rounded-[24px] border border-[#0D6E6E]/15 bg-[#E5F6EE] p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
-              <p className="font-display text-xs font-bold tracking-wider text-[#0A7E16] uppercase">
+              <p className="font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
                 {t.stories.relatedMissionLabel}
               </p>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-[#12552A]">
+              <h3 className="mt-1 font-display text-xl font-extrabold text-[#0D6E6E]">
                 {story.relatedMissionTitle}
               </h3>
             </div>
@@ -152,17 +152,17 @@ export function StoryDetailPage() {
             </ActionPillButton>
           </div>
 
-          <div className="mt-10 flex items-center justify-between border-t border-[#12552A]/12 pt-6">
+          <div className="mt-10 flex items-center justify-between border-t border-[#0D6E6E]/12 pt-6">
             <Link
               to="/stories"
-              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#12552A] hover:text-[#0AB51A]"
+              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{t.stories.backToStories}</span>
             </Link>
             <Link
               to="/get-involved"
-              className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-[#12552A] hover:text-[#0AB51A]"
+              className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
             >
               <span>{t.common.getInvolved}</span>
               <ArrowRight className="h-4 w-4" />

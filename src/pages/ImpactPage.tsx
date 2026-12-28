@@ -42,9 +42,9 @@ export function ImpactPage() {
       />
 
       {/* Transparency Notice */}
-      <div className="border-b border-[#12552A]/10 bg-[#E8FFF4]">
-        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#12552A] sm:px-8 sm:text-sm">
-          <Info className="h-4 w-4 shrink-0 text-[#0AB51A]" />
+      <div className="border-b border-[#0D6E6E]/10 bg-[#E5F6EE]">
+        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#0D6E6E] sm:px-8 sm:text-sm">
+          <Info className="h-4 w-4 shrink-0 text-[#0D6E6E]" />
           <span>{t.impact.banner}</span>
         </div>
       </div>
@@ -84,18 +84,18 @@ export function ImpactPage() {
                 <SectionReveal
                   key={id}
                   delay={idx * 0.05}
-                  className="rounded-[24px] border border-[#12552A]/12 bg-white p-7 shadow-xs"
+                  className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 shadow-xs"
                 >
-                  <span className="inline-block rounded-full bg-[#E8FFF4] px-3 py-1 font-display text-xs font-bold text-[#12552A]">
+                  <span className="inline-block rounded-full bg-[#E5F6EE] px-3 py-1 font-display text-xs font-bold text-[#0D6E6E]">
                     {area.title} · {area.badge}
                   </span>
-                  <p className="mt-3 text-sm leading-relaxed text-[#202522]/80">
+                  <p className="mt-3 text-sm leading-relaxed text-[#0D2622]/80">
                     {area.description}
                   </p>
-                  <ul className="mt-4 space-y-2 text-xs text-[#202522]/75">
+                  <ul className="mt-4 space-y-2 text-xs text-[#0D2622]/75">
                     {area.details.map((d) => (
                       <li key={d} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0AB51A]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D6E6E]" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -141,39 +141,39 @@ export function ImpactPage() {
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SectionReveal className="rounded-[26px] border border-[#12552A]/12 bg-white p-7 sm:p-9">
+            <SectionReveal className="rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 sm:p-9">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8FFF4] text-[#0A7E16]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
                   <FileText className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="font-display text-xl font-extrabold text-[#12552A]">
+                  <h2 className="font-display text-xl font-extrabold text-[#0D6E6E]">
                     {t.impact.reportsTitle}
                   </h2>
-                  <p className="text-xs text-[#202522]/70">{t.common.regdLabel}</p>
+                  <p className="text-xs text-[#0D2622]/70">{t.common.regdLabel}</p>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#202522]/80">
+              <p className="mt-4 text-sm leading-relaxed text-[#0D2622]/80">
                 {t.impact.reportsDesc}
               </p>
             </SectionReveal>
 
             <SectionReveal
               delay={0.08}
-              className="rounded-[26px] border border-[#12552A]/12 bg-[#12552A] p-7 text-white sm:p-9"
+              className="rounded-[26px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-7 text-white sm:p-9"
             >
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-[#E2F72F]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-[#F8C978]">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
                 <h2 className="font-display text-xl font-extrabold text-white">
                   {t.impact.transparencyTitle}
                 </h2>
               </div>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#E8FFF4]/88">
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#E5F6EE]/88">
                 {t.impact.transparencyPoints.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E2F72F]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F8C978]" />
                     <span>{pt}</span>
                   </li>
                 ))}

@@ -21,10 +21,10 @@ export function CampaignDetailPage() {
   if (!campaign) {
     return (
       <div className="mx-auto max-w-[900px] px-5 py-24 text-center">
-        <h1 className="font-display text-3xl font-extrabold text-[#12552A]">
+        <h1 className="font-display text-3xl font-extrabold text-[#0D6E6E]">
           {t.notFound.title}
         </h1>
-        <p className="mt-3 text-[#202522]/75">{t.campaigns.bannerNote}</p>
+        <p className="mt-3 text-[#0D2622]/75">{t.campaigns.bannerNote}</p>
         <div className="mt-6 flex justify-center">
           <ActionPillButton to="/campaigns" variant="forest">
             {t.campaigns.allLink}
@@ -112,15 +112,15 @@ export function CampaignDetailPage() {
       />
 
       {shareStatus && (
-        <div className="bg-[#12552A] px-5 py-2.5 text-center text-xs font-semibold text-[#E2F72F]">
+        <div className="bg-[#0D6E6E] px-5 py-2.5 text-center text-xs font-semibold text-[#F8C978]">
           {shareStatus}
         </div>
       )}
 
       {/* Pre-launch transparency strip */}
-      <div className="border-b border-[#12552A]/10 bg-[#E8FFF4]">
-        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#12552A] sm:px-8 sm:text-sm">
-          <Info className="h-4 w-4 shrink-0 text-[#0AB51A]" />
+      <div className="border-b border-[#0D6E6E]/10 bg-[#E5F6EE]">
+        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#0D6E6E] sm:px-8 sm:text-sm">
+          <Info className="h-4 w-4 shrink-0 text-[#0D6E6E]" />
           <span>{campaign.transparencyNote}</span>
         </div>
       </div>
@@ -135,22 +135,22 @@ export function CampaignDetailPage() {
                   eyebrow={t.campaigns.goalHeading}
                   title={t.campaigns.goalSub}
                 />
-                <p className="mt-4 text-[1.02rem] leading-[1.75] text-[#202522]/82">
+                <p className="mt-4 text-[1.02rem] leading-[1.75] text-[#0D2622]/82">
                   {campaign.objective}
                 </p>
               </div>
 
-              <div className="rounded-[24px] border border-[#12552A]/12 bg-white p-6 sm:p-8">
-                <h2 className="font-display text-xl font-extrabold text-[#12552A]">
+              <div className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-6 sm:p-8">
+                <h2 className="font-display text-xl font-extrabold text-[#0D6E6E]">
                   {t.campaigns.detailsHeading}
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {campaign.activityDetails.map((detail) => (
                     <li
                       key={detail}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#202522]/82"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#0D2622]/82"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0AB51A]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D6E6E]" />
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -159,17 +159,17 @@ export function CampaignDetailPage() {
             </SectionReveal>
 
             <SectionReveal delay={0.08} className="space-y-6 lg:col-span-5">
-              <div className="rounded-[26px] border border-[#12552A]/12 bg-[#12552A] p-7 text-white shadow-lg">
-                <span className="inline-block rounded-full bg-white/15 px-3 py-1 font-display text-xs font-bold text-[#E2F72F]">
+              <div className="rounded-[26px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-7 text-white shadow-lg">
+                <span className="inline-block rounded-full bg-white/15 px-3 py-1 font-display text-xs font-bold text-[#F8C978]">
                   {campaign.statusLabel}
                 </span>
                 <h2 className="mt-4 font-display text-2xl font-extrabold text-white">
                   {t.campaigns.supportHeading}
                 </h2>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#E8FFF4]/90">
+                <ul className="mt-4 space-y-2.5 text-sm text-[#E5F6EE]/90">
                   {campaign.waysToSupport.map((way) => (
                     <li key={way} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E2F72F]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F8C978]" />
                       <span>{way}</span>
                     </li>
                   ))}
@@ -192,11 +192,11 @@ export function CampaignDetailPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#12552A]/12 bg-[#F6F5EE] p-5">
-                <p className="font-display text-xs font-bold tracking-wider text-[#12552A] uppercase">
+              <div className="rounded-2xl border border-[#0D6E6E]/12 bg-[#F6FAF8] p-5">
+                <p className="font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
                   {overviewLabel} · {t.common.regdLabel}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#202522]/75">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#0D2622]/75">
                   {t.campaigns.bannerNote}
                 </p>
               </div>
@@ -217,7 +217,7 @@ export function CampaignDetailPage() {
           <div className="mt-10">
             <Link
               to="/campaigns"
-              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#12552A] hover:text-[#0AB51A]"
+              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{t.campaigns.allLink}</span>

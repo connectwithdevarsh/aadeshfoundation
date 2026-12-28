@@ -36,9 +36,9 @@ export function OurWorkPage() {
       />
 
       {/* Quick Pillar Jump Strip */}
-      <div className="border-b border-[#12552A]/10 bg-white">
+      <div className="border-b border-[#0D6E6E]/10 bg-white">
         <div className="mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
-          <span className="font-display text-xs font-bold tracking-wider text-[#12552A] uppercase">
+          <span className="font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
             {t.missions.sectionEyebrow}:
           </span>
           <div className="flex flex-wrap gap-2">
@@ -46,7 +46,7 @@ export function OurWorkPage() {
               <Link
                 key={id}
                 to={`/our-work/${id}`}
-                className="rounded-full border border-[#12552A]/15 bg-[#E8FFF4]/70 px-3.5 py-1.5 font-display text-xs font-bold text-[#12552A] transition-colors hover:bg-[#12552A] hover:text-white"
+                className="rounded-full border border-[#0D6E6E]/15 bg-[#E5F6EE]/70 px-3.5 py-1.5 font-display text-xs font-bold text-[#0D6E6E] transition-colors hover:bg-[#0D6E6E] hover:text-white"
               >
                 {t.missions.items[id].title}
               </Link>
@@ -64,7 +64,7 @@ export function OurWorkPage() {
               title={t.missions.sectionTitle}
               subtitle={t.missions.sectionSub}
             />
-            <span className="inline-block self-start rounded-full border border-[#12552A]/15 bg-[#E8FFF4] px-3.5 py-1.5 font-display text-xs font-bold text-[#12552A]">
+            <span className="inline-block self-start rounded-full border border-[#0D6E6E]/15 bg-[#E5F6EE] px-3.5 py-1.5 font-display text-xs font-bold text-[#0D6E6E]">
               {t.missions.proposedBadge}
             </span>
           </div>
@@ -89,17 +89,17 @@ export function OurWorkPage() {
       {/* Kidney Health Educational Spotlight */}
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
-          <SectionReveal className="rounded-[28px] border border-[#12552A]/12 bg-[#E8FFF4] p-6 sm:p-11">
+          <SectionReveal className="rounded-[28px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-6 sm:p-11">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold tracking-[0.2em] text-[#12552A] uppercase">
-                  <ShieldAlert className="h-4 w-4 text-[#0A7E16]" />
+                <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold tracking-[0.2em] text-[#0D6E6E] uppercase">
+                  <ShieldAlert className="h-4 w-4 text-[#0D6E6E]" />
                   <span>{kidney.badge}</span>
                 </span>
-                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#12552A] sm:text-3xl">
+                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#0D6E6E] sm:text-3xl">
                   {kidney.title} — {kidney.tagline}
                 </h2>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#202522]/80">
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/80">
                   {kidney.description}
                 </p>
               </div>
@@ -112,19 +112,19 @@ export function OurWorkPage() {
               {kidney.kidneyHighlights.map((pt) => (
                 <div
                   key={pt.title}
-                  className="rounded-2xl border border-[#12552A]/10 bg-white p-5"
+                  className="rounded-2xl border border-[#0D6E6E]/10 bg-white p-5"
                 >
-                  <p className="font-display text-sm font-extrabold text-[#12552A]">
+                  <p className="font-display text-sm font-extrabold text-[#0D6E6E]">
                     {pt.title}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#202522]/78">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#0D2622]/78">
                     {pt.detail}
                   </p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-5 text-xs text-[#202522]/68">
+            <p className="mt-5 text-xs text-[#0D2622]/68">
               {t.missions.medicalDisclaimer}
             </p>
           </SectionReveal>

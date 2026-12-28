@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
+  ChevronRight,
   Globe,
   HeartPulse,
   Menu,
@@ -61,7 +62,7 @@ export function PublicNavbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 14);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -112,17 +113,17 @@ export function PublicNavbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/15 bg-[#099E17]/95 shadow-lg shadow-[#12552A]/16 backdrop-blur-md'
-          : 'bg-[#0AB51A]'
+          ? 'border-b border-[#0D6E6E]/12 bg-white/95 shadow-sm shadow-[#0D6E6E]/6 backdrop-blur-md'
+          : 'border-b border-[#0D6E6E]/8 bg-[#F9FCFB]/90 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex max-w-[1260px] items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 xl:px-8">
         <Link
           to="/"
           aria-label={t.common.brandName}
-          className="group shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="group shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E6E]"
         >
-          <BrandLogo variant="on-green" size="md" />
+          <BrandLogo variant="on-light" size="md" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -143,20 +144,20 @@ export function PublicNavbar() {
                   <div
                     className={`relative flex items-center rounded-full transition-colors ${
                       isWorkActive
-                        ? 'text-white'
-                        : 'text-white/95 hover:bg-white/14 hover:text-white'
+                        ? 'text-[#0D6E6E]'
+                        : 'text-[#425855] hover:bg-[#E5F6EE]/70 hover:text-[#0D6E6E]'
                     }`}
                   >
                     {isWorkActive && (
                       <motion.span
                         layoutId="desktop-nav-active"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-[#12552A]/45 ring-1 ring-white/30"
+                        className="absolute inset-0 rounded-full bg-[#E5F6EE] ring-1 ring-[#0D6E6E]/18"
                       />
                     )}
                     <Link
                       to={item.href}
-                      className="relative z-10 inline-flex items-center rounded-l-full py-2 pl-2.5 pr-1 text-[0.84rem] font-semibold whitespace-nowrap xl:pl-3.5 xl:text-[0.9rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="relative z-10 inline-flex items-center rounded-l-full py-2 pl-2.5 pr-1 text-[0.84rem] font-semibold whitespace-nowrap xl:pl-3.5 xl:text-[0.9rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
                     >
                       {item.label}
                     </Link>
@@ -166,7 +167,7 @@ export function PublicNavbar() {
                       aria-haspopup="true"
                       aria-label={t.nav.toggleSubmenu}
                       onClick={() => setMegaOpen((prev) => !prev)}
-                      className="relative z-10 inline-flex h-8 w-6 cursor-pointer items-center justify-center rounded-r-full pr-1 text-white/95 hover:text-[#E2F72F] focus-visible:outline-2 focus-visible:outline-white"
+                      className="relative z-10 inline-flex h-8 w-6 cursor-pointer items-center justify-center rounded-r-full pr-1 text-current hover:text-[#0D6E6E] focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
                     >
                       <ChevronDown
                         className={`h-3.5 w-3.5 transition-transform duration-200 ${
@@ -184,21 +185,21 @@ export function PublicNavbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
                         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute top-full left-1/2 z-50 mt-2.5 w-[610px] -translate-x-1/2 rounded-[26px] border border-[#12552A]/12 bg-[#F6F5EE] p-5 text-[#202522] shadow-2xl"
+                        className="absolute top-full left-1/2 z-50 mt-2.5 w-[610px] -translate-x-1/2 rounded-[24px] border border-[#0D6E6E]/15 bg-white p-5 text-[#0D2622] shadow-2xl"
                       >
-                        <div className="mb-3 flex items-center justify-between border-b border-[#12552A]/10 pb-3">
+                        <div className="mb-3 flex items-center justify-between border-b border-[#0D6E6E]/10 pb-3">
                           <div>
-                            <p className="font-display text-xs font-bold tracking-wider text-[#0A7E16] uppercase">
+                            <p className="font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
                               {t.nav.megaEyebrow}
                             </p>
-                            <p className="text-xs text-[#202522]/72">
+                            <p className="text-xs text-[#526360]">
                               {t.nav.megaSub}
                             </p>
                           </div>
                           <Link
                             to="/our-work"
                             onClick={() => setMegaOpen(false)}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#12552A] px-3.5 py-1.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0AB51A]"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#0D6E6E] px-3.5 py-1.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#095555]"
                           >
                             <span>{t.nav.viewAllWork}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -217,24 +218,24 @@ export function PublicNavbar() {
                                 onClick={() => setMegaOpen(false)}
                                 className={`group flex items-start gap-3 rounded-2xl border p-3 transition-all ${
                                   isSubActive
-                                    ? 'border-[#0AB51A] bg-[#E8FFF4]'
-                                    : 'border-[#12552A]/10 bg-white hover:border-[#0AB51A] hover:bg-[#E8FFF4]/55'
+                                    ? 'border-[#0D6E6E] bg-[#E5F6EE]'
+                                    : 'border-[#0D6E6E]/10 bg-[#FBFDFC] hover:border-[#0D6E6E]/40 hover:bg-[#E5F6EE]/60'
                                 }`}
                               >
                                 <span
                                   className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                                     isSubActive
-                                      ? 'bg-[#0AB51A] text-white'
-                                      : 'bg-[#E8FFF4] text-[#12552A] group-hover:bg-[#0AB51A] group-hover:text-white'
+                                      ? 'bg-[#0D6E6E] text-white'
+                                      : 'bg-[#E5F6EE] text-[#0D6E6E] group-hover:bg-[#0D6E6E] group-hover:text-white'
                                   }`}
                                 >
                                   <Icon className="h-4 w-4" />
                                 </span>
                                 <div className="min-w-0">
-                                  <p className="font-display text-sm font-bold text-[#12552A]">
+                                  <p className="font-display text-sm font-bold text-[#0D2622]">
                                     {m.title}
                                   </p>
-                                  <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#202522]/72">
+                                  <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#526360]">
                                     {m.tagline}
                                   </p>
                                 </div>
@@ -243,22 +244,22 @@ export function PublicNavbar() {
                           })}
                         </div>
 
-                        <div className="mt-3 flex items-center justify-between rounded-xl bg-[#E8FFF4] px-4 py-2.5 text-xs">
-                          <span className="font-semibold text-[#12552A]">
+                        <div className="mt-3 flex items-center justify-between rounded-xl bg-[#E5F6EE]/75 px-4 py-2.5 text-xs">
+                          <span className="font-semibold text-[#0D2622]">
                             {t.nav.megaExplore}
                           </span>
-                          <div className="flex items-center gap-3.5 font-display font-bold text-[#12552A]">
+                          <div className="flex items-center gap-3.5 font-display font-bold text-[#0D6E6E]">
                             <Link
                               to="/stories"
                               onClick={() => setMegaOpen(false)}
-                              className="hover:text-[#0A7E16]"
+                              className="hover:text-[#074444]"
                             >
                               {t.nav.stories}
                             </Link>
                             <Link
                               to="/faq"
                               onClick={() => setMegaOpen(false)}
-                              className="hover:text-[#0A7E16]"
+                              className="hover:text-[#074444]"
                             >
                               {t.nav.faq}
                             </Link>
@@ -277,10 +278,10 @@ export function PublicNavbar() {
                 to={item.href}
                 end={item.href === '/'}
                 className={({ isActive }) =>
-                  `relative rounded-full px-2.5 py-2 text-[0.84rem] font-semibold whitespace-nowrap transition-colors xl:px-3.5 xl:text-[0.9rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  `relative rounded-full px-2.5 py-2 text-[0.84rem] font-semibold whitespace-nowrap transition-colors xl:px-3.5 xl:text-[0.9rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
                     isActive
-                      ? 'text-white'
-                      : 'text-white/95 hover:bg-white/14 hover:text-white'
+                      ? 'text-[#0D6E6E] font-bold'
+                      : 'text-[#425855] hover:bg-[#E5F6EE]/70 hover:text-[#0D6E6E]'
                   }`
                 }
               >
@@ -290,7 +291,7 @@ export function PublicNavbar() {
                       <motion.span
                         layoutId="desktop-nav-active"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-[#12552A]/45 ring-1 ring-white/30"
+                        className="absolute inset-0 rounded-full bg-[#E5F6EE] ring-1 ring-[#0D6E6E]/18"
                       />
                     )}
                     <span className="relative z-10">{item.label}</span>
@@ -301,9 +302,8 @@ export function PublicNavbar() {
           })}
         </nav>
 
-        {/* Right Controls: Language Switcher + Donate Now + Mobile Trigger */}
+        {/* Right Controls: Language Switcher + HopeRise Teal Donate CTA */}
         <div className="flex items-center gap-2">
-          {/* Language Dropdown Selector */}
           <div ref={langContainerRef} className="relative">
             <button
               type="button"
@@ -311,13 +311,13 @@ export function PublicNavbar() {
               aria-expanded={langMenuOpen}
               aria-haspopup="menu"
               aria-label={t.nav.langLabel}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-[#12552A]/35 px-3 py-2 font-display text-xs font-bold text-white transition-colors hover:bg-[#12552A]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0D6E6E]/20 bg-white px-3 py-2 font-display text-xs font-bold text-[#0D2622] transition-colors hover:border-[#0D6E6E]/45 hover:bg-[#E5F6EE]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
             >
-              <Globe className="h-3.5 w-3.5 text-[#E2F72F]" />
+              <Globe className="h-3.5 w-3.5 text-[#0D6E6E]" />
               <span className="hidden sm:inline">{currentLangObj.label}</span>
               <span className="sm:hidden">{currentLangObj.short}</span>
               <ChevronDown
-                className={`h-3 w-3 transition-transform duration-200 ${
+                className={`h-3 w-3 text-[#526360] transition-transform duration-200 ${
                   langMenuOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -331,7 +331,7 @@ export function PublicNavbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.96 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-2xl border border-[#12552A]/15 bg-[#F6F5EE] p-1.5 text-[#12552A] shadow-xl"
+                  className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-2xl border border-[#0D6E6E]/15 bg-white p-1.5 text-[#0D2622] shadow-xl"
                 >
                   {LANGUAGE_OPTIONS.map((opt) => {
                     const active = opt.code === language;
@@ -347,12 +347,12 @@ export function PublicNavbar() {
                         }}
                         className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left font-display text-xs font-bold transition-colors ${
                           active
-                            ? 'bg-[#12552A] text-white'
-                            : 'text-[#12552A] hover:bg-[#E8FFF4]'
+                            ? 'bg-[#0D6E6E] text-white'
+                            : 'text-[#0D2622] hover:bg-[#E5F6EE]'
                         }`}
                       >
                         <span>{opt.label}</span>
-                        {active && <Check className="h-3.5 w-3.5 text-[#E2F72F]" />}
+                        {active && <Check className="h-3.5 w-3.5 text-[#F09837]" />}
                       </button>
                     );
                   })}
@@ -363,9 +363,10 @@ export function PublicNavbar() {
 
           <Link
             to="/donate"
-            className="hidden rounded-full bg-[#E2F72F] px-4 py-2.5 font-display text-[0.86rem] font-bold whitespace-nowrap text-[#202522] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#eafc57] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex xl:px-5 xl:text-[0.9rem]"
+            className="hidden items-center gap-1 rounded-full bg-[#0D6E6E] px-4 py-2.5 font-display text-[0.86rem] font-bold whitespace-nowrap text-white shadow-sm shadow-[#0D6E6E]/20 transition-all hover:-translate-y-0.5 hover:bg-[#095555] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] sm:inline-flex xl:px-5 xl:text-[0.9rem]"
           >
-            {t.nav.donateNow}
+            <span>{t.nav.donateNow}</span>
+            <ChevronRight className="h-4 w-4" />
           </Link>
 
           <button
@@ -374,7 +375,7 @@ export function PublicNavbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/30 bg-[#12552A]/35 text-white transition-colors hover:bg-[#12552A]/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#0D6E6E]/20 bg-white text-[#0D6E6E] transition-colors hover:bg-[#E5F6EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -390,17 +391,16 @@ export function PublicNavbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-[84vh] overflow-y-auto border-t border-white/20 bg-[#12552A] lg:hidden"
+            className="max-h-[84vh] overflow-y-auto border-t border-[#0D6E6E]/12 bg-white lg:hidden"
           >
             <nav
               aria-label="Mobile navigation"
               className="mx-auto flex max-w-[1220px] flex-col gap-1 px-4 py-5 sm:px-8"
             >
-              {/* Full Mobile Language Segmented Switcher */}
               <div
                 role="group"
                 aria-label={t.nav.langLabel}
-                className="mb-3 grid grid-cols-3 gap-1.5 rounded-2xl bg-white/10 p-1.5"
+                className="mb-3 grid grid-cols-3 gap-1.5 rounded-2xl bg-[#E5F6EE] p-1.5"
               >
                 {LANGUAGE_OPTIONS.map((opt) => {
                   const active = opt.code === language;
@@ -412,8 +412,8 @@ export function PublicNavbar() {
                       onClick={() => setLanguage(opt.code)}
                       className={`cursor-pointer rounded-xl py-2 font-display text-xs font-bold transition-colors ${
                         active
-                          ? 'bg-[#E2F72F] text-[#202522]'
-                          : 'text-white/90 hover:bg-white/10'
+                          ? 'bg-[#0D6E6E] text-white'
+                          : 'text-[#0D2622] hover:bg-white/70'
                       }`}
                     >
                       {opt.label}
@@ -425,13 +425,13 @@ export function PublicNavbar() {
               {navItems.map((item) => {
                 if (item.hasMegaMenu) {
                   return (
-                    <div key={item.href} className="rounded-xl bg-white/6">
+                    <div key={item.href} className="rounded-xl bg-[#F6FAF8]">
                       <div className="flex items-center justify-between">
                         <NavLink
                           to={item.href}
                           className={({ isActive }) =>
                             `flex-1 px-4 py-3 font-display text-base font-semibold ${
-                              isActive ? 'text-[#E2F72F]' : 'text-white'
+                              isActive ? 'text-[#0D6E6E]' : 'text-[#0D2622]'
                             }`
                           }
                         >
@@ -442,7 +442,7 @@ export function PublicNavbar() {
                           onClick={() => setMobileWorkOpen((prev) => !prev)}
                           aria-expanded={mobileWorkOpen}
                           aria-label={t.nav.toggleSubmenu}
-                          className="mr-2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-white hover:bg-white/10"
+                          className="mr-2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#0D6E6E] hover:bg-[#E5F6EE]"
                         >
                           <ChevronDown
                             className={`h-4 w-4 transition-transform duration-200 ${
@@ -457,14 +457,14 @@ export function PublicNavbar() {
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden border-t border-white/10"
+                            className="overflow-hidden border-t border-[#0D6E6E]/10"
                           >
                             <div className="flex flex-col gap-1 px-4 py-2.5">
                               {MISSION_IDS.map((id) => (
                                 <Link
                                   key={id}
                                   to={`/our-work/${id}`}
-                                  className="rounded-lg px-3 py-2 text-sm font-medium text-[#E8FFF4]/90 hover:bg-white/10 hover:text-[#E2F72F]"
+                                  className="rounded-lg px-3 py-2 text-sm font-medium text-[#425855] hover:bg-[#E5F6EE] hover:text-[#0D6E6E]"
                                 >
                                   {t.missions.items[id].title}
                                 </Link>
@@ -485,8 +485,8 @@ export function PublicNavbar() {
                     className={({ isActive }) =>
                       `rounded-xl px-4 py-3 font-display text-base font-semibold transition-colors ${
                         isActive
-                          ? 'bg-white/15 text-[#E2F72F]'
-                          : 'text-white hover:bg-white/10'
+                          ? 'bg-[#E5F6EE] text-[#0D6E6E]'
+                          : 'text-[#0D2622] hover:bg-[#F6FAF8]'
                       }`
                     }
                   >
@@ -495,33 +495,33 @@ export function PublicNavbar() {
                 );
               })}
 
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/15 pt-3 text-center text-xs font-semibold text-[#E8FFF4]">
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#0D6E6E]/10 pt-3 text-center text-xs font-semibold text-[#0D6E6E]">
                 <Link
                   to="/stories"
-                  className="rounded-xl bg-white/8 py-2.5 hover:bg-white/15"
+                  className="rounded-xl bg-[#F6FAF8] py-2.5 hover:bg-[#E5F6EE]"
                 >
                   {t.nav.stories}
                 </Link>
                 <Link
                   to="/faq"
-                  className="rounded-xl bg-white/8 py-2.5 hover:bg-white/15"
+                  className="rounded-xl bg-[#F6FAF8] py-2.5 hover:bg-[#E5F6EE]"
                 >
                   {t.nav.faq}
                 </Link>
               </div>
 
-              <div className="mt-3 flex flex-col gap-3 border-t border-white/15 pt-4">
+              <div className="mt-3 flex flex-col gap-3 border-t border-[#0D6E6E]/10 pt-4">
                 <Link
                   to="/donate"
-                  className="w-full rounded-full bg-[#E2F72F] px-5 py-3 text-center font-display text-base font-bold text-[#202522] shadow-sm"
+                  className="w-full rounded-full bg-[#0D6E6E] px-5 py-3 text-center font-display text-base font-bold text-white shadow-sm"
                 >
                   {t.nav.donateNow}
                 </Link>
                 <a
                   href={`tel:${FOUNDATION_INFO.founderPhoneRaw}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-5 py-2.5 text-sm font-semibold text-[#0D2622]"
                 >
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-4 w-4 text-[#0D6E6E]" />
                   <span>{FOUNDATION_INFO.founderPhoneDisplay}</span>
                 </a>
               </div>

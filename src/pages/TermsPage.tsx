@@ -87,31 +87,31 @@ export function TermsPage() {
 
       <article className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-start gap-8 px-4 sm:px-8 lg:grid-cols-12">
-          <aside className="rounded-2xl border border-[#12552A]/12 bg-white p-5 lg:sticky lg:top-24 lg:col-span-4">
-            <p className="font-display text-xs font-bold tracking-wider text-[#0A7E16] uppercase">
+          <aside className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-5 lg:sticky lg:top-24 lg:col-span-4">
+            <p className="font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
               {t.legal.onThisPage}
             </p>
-            <ul className="mt-3 space-y-2 text-sm font-medium text-[#12552A]">
+            <ul className="mt-3 space-y-2 text-sm font-medium text-[#0D6E6E]">
               {sections.map((s) => (
                 <li key={s.title}>{s.title}</li>
               ))}
             </ul>
             <Link
               to="/"
-              className="mt-5 inline-flex items-center gap-2 font-display text-xs font-bold text-[#12552A] underline decoration-[#0AB51A]/50 underline-offset-4 hover:text-[#0A7E16]"
+              className="mt-5 inline-flex items-center gap-2 font-display text-xs font-bold text-[#0D6E6E] underline decoration-[#0D6E6E]/50 underline-offset-4 hover:text-[#0D6E6E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>{t.common.backHome}</span>
             </Link>
           </aside>
 
-          <div className="space-y-6 text-[0.98rem] leading-[1.8] text-[#202522]/85 lg:col-span-8">
+          <div className="space-y-6 text-[0.98rem] leading-[1.8] text-[#0D2622]/85 lg:col-span-8">
             {sections.map((sec) => (
               <section
                 key={sec.title}
-                className="rounded-[24px] border border-[#12552A]/12 bg-white p-7 sm:p-9"
+                className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 sm:p-9"
               >
-                <h2 className="font-display text-xl font-extrabold text-[#12552A]">
+                <h2 className="font-display text-xl font-extrabold text-[#0D6E6E]">
                   {sec.title}
                 </h2>
                 <p className="mt-3">{sec.body}</p>

@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bright-green: #0AB51A;
-  --color-bright-green-text: #0A7E16;
-  --color-mint: #E8FFF4;
-  --color-forest: #12552A;
-  --color-ivory: #F6F5EE;
-  --color-charcoal: #202522;
-  --color-lime-accent: #E2F72F;
+  --color-teal-primary: #0D6E6E;
+  --color-teal-dark: #074444;
+  --color-teal-mid: #10847E;
+  --color-ink-dark: #0D2622;
+  --color-amber-warm: #F09837;
+  --color-mint-soft: #E5F6EE;
+  --color-lime-soft: #ECF9D2;
+  --color-canvas-light: #FBFDFC;
 
   --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
@@ -17,16 +18,16 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #202522;
-    background-color: #F6F5EE;
+    color: #0D2622;
+    background-color: #FBFDFC;
     overflow-x: clip;
   }
 
   body {
     margin: 0;
     overflow-x: clip;
-    background-color: #F6F5EE;
-    color: #202522;
+    background-color: #FBFDFC;
+    color: #0D2622;
     text-rendering: optimizeLegibility;
   }
 
@@ -51,5 +52,48 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+.hoperise-hero-bg {
+  background-color: #F9FCFB;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 14% 48%, rgba(212, 245, 219, 0.72), transparent 72%),
+    radial-gradient(ellipse 55% 55% at 88% 36%, rgba(249, 232, 198, 0.56), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 52% 95%, rgba(218, 242, 236, 0.55), transparent 72%);
+}
+
+.hoperise-soft-wash {
+  background-color: #FBFDFC;
+  background-image:
+    radial-gradient(ellipse 55% 50% at 10% 35%, rgba(226, 247, 236, 0.65), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 92% 70%, rgba(250, 238, 210, 0.45), transparent 70%);
+}
+
+@keyframes hoperise-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hoperise-marquee {
+  display: flex;
+  width: max-content;
+  animation: hoperise-marquee 26s linear infinite;
+}
+
+.animate-hoperise-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: hoperise-marquee 30s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hoperise-marquee,
+  .animate-hoperise-marquee-reverse {
+    animation: none;
   }
 }

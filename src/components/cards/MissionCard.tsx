@@ -24,14 +24,14 @@ export function MissionCard({ missionId, variant = 'light' }: MissionCardProps) 
 
   const surfaceClass =
     variant === 'forest'
-      ? 'bg-[#12552A] text-white border-[#12552A]'
+      ? 'bg-gradient-to-b from-[#0D7575] to-[#084D4D] text-white border-[#0D6E6E]'
       : variant === 'mint'
-        ? 'bg-[#E8FFF4] text-[#12552A] border-[#12552A]/12'
-        : 'bg-white text-[#202522] border-[#12552A]/10';
+        ? 'bg-[#E5F6EE] text-[#0D2622] border-[#0D6E6E]/12'
+        : 'bg-white text-[#0D2622] border-[#0D6E6E]/12';
 
   return (
     <article
-      className={`group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#12552A]/10 ${surfaceClass}`}
+      className={`group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#0D6E6E]/10 ${surfaceClass}`}
     >
       <div>
         <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -44,9 +44,9 @@ export function MissionCard({ missionId, variant = 'light' }: MissionCardProps) 
           />
           <span
             aria-hidden="true"
-            className="absolute top-3.5 right-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-[#12552A] shadow-sm"
+            className="absolute top-3.5 right-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-[#0D6E6E] shadow-sm"
           >
-            <Icon className="h-4.5 w-4.5 text-[#0AB51A]" />
+            <Icon className="h-4.5 w-4.5" />
           </span>
         </div>
 
@@ -54,8 +54,8 @@ export function MissionCard({ missionId, variant = 'light' }: MissionCardProps) 
           <span
             className={`inline-block rounded-full px-3 py-1 font-display text-[0.72rem] font-bold tracking-wide uppercase ${
               variant === 'forest'
-                ? 'bg-white/15 text-[#E2F72F]'
-                : 'bg-[#E8FFF4] text-[#12552A]'
+                ? 'bg-white/15 text-[#F5B056]'
+                : 'bg-[#E5F6EE] text-[#0D6E6E]'
             }`}
           >
             {mission.tagline}
@@ -63,7 +63,7 @@ export function MissionCard({ missionId, variant = 'light' }: MissionCardProps) 
 
           <h3
             className={`mt-3 font-display text-xl font-extrabold tracking-[-0.02em] ${
-              variant === 'forest' ? 'text-white' : 'text-[#12552A]'
+              variant === 'forest' ? 'text-white' : 'text-[#0D2622]'
             }`}
           >
             {mission.title}
@@ -71,7 +71,7 @@ export function MissionCard({ missionId, variant = 'light' }: MissionCardProps) 
 
           <p
             className={`mt-2 text-sm leading-relaxed ${
-              variant === 'forest' ? 'text-[#E8FFF4]/85' : 'text-[#202522]/78'
+              variant === 'forest' ? 'text-[#D8EFEA]' : 'text-[#4D625E]'
             }`}
           >
             {mission.description}
@@ -84,8 +84,8 @@ export function MissionCard({ missionId, variant = 'light' }: MissionCardProps) 
           to={`/our-work/${missionId}`}
           className={`inline-flex items-center gap-2 font-display text-sm font-bold underline decoration-2 underline-offset-4 transition-colors ${
             variant === 'forest'
-              ? 'text-[#E2F72F] decoration-[#E2F72F]/55 hover:text-white'
-              : 'text-[#12552A] decoration-[#0AB51A]/50 hover:text-[#0A7E16]'
+              ? 'text-[#F5B056] decoration-[#F5B056]/55 hover:text-white'
+              : 'text-[#0D6E6E] decoration-[#0D6E6E]/45 hover:text-[#074444]'
           }`}
         >
           <span>{t.common.learnMore}</span>

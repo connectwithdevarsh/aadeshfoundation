@@ -51,7 +51,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
             type="button"
             onClick={() => setSelectedIndex(idx)}
             aria-label={`Open photo: ${item.caption}`}
-            className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#12552A]/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12552A]"
+            className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#0D6E6E]/10 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <img
@@ -63,12 +63,12 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
               />
               <span
                 aria-hidden="true"
-                className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#12552A] opacity-0 shadow-xs transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] opacity-0 shadow-xs transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
               >
                 <Expand className="h-4 w-4" />
               </span>
             </div>
-            <p className="px-4 py-3 text-xs font-medium text-[#202522]/82">
+            <p className="px-4 py-3 text-xs font-medium text-[#0D2622]/82">
               {item.caption}
             </p>
           </button>
@@ -93,13 +93,13 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#F6F5EE] shadow-2xl"
+              className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#F6FAF8] shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setSelectedIndex(null)}
                 aria-label="Close photo preview"
-                className="absolute top-3.5 right-3.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#12552A] shadow-md transition-colors hover:bg-[#E8FFF4] focus-visible:outline-2 focus-visible:outline-[#12552A]"
+                className="absolute top-3.5 right-3.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#0D6E6E] shadow-md transition-colors hover:bg-[#E5F6EE] focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -114,7 +114,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
                       )
                     }
                     aria-label="Previous photo"
-                    className="absolute top-1/2 left-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#12552A] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#12552A]"
+                    className="absolute top-1/2 left-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -124,7 +124,7 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
                       setSelectedIndex((selectedIndex + 1) % images.length)
                     }
                     aria-label="Next photo"
-                    className="absolute top-1/2 right-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#12552A] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#12552A]"
+                    className="absolute top-1/2 right-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#0D6E6E] shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0D6E6E]"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -137,11 +137,11 @@ export function ImageGallery({ images, columns = 3 }: ImageGalleryProps) {
                 className="max-h-[72vh] w-full bg-black/8 object-contain"
               />
               <div className="flex items-center justify-between gap-4 px-6 py-4">
-                <p className="text-sm font-medium text-[#12552A]">
+                <p className="text-sm font-medium text-[#0D6E6E]">
                   {selected.caption}
                 </p>
                 {images.length > 1 && (
-                  <span className="shrink-0 rounded-full bg-[#E8FFF4] px-3 py-1 font-display text-xs font-bold text-[#12552A]">
+                  <span className="shrink-0 rounded-full bg-[#E5F6EE] px-3 py-1 font-display text-xs font-bold text-[#0D6E6E]">
                     {selectedIndex + 1} / {images.length}
                   </span>
                 )}

@@ -65,8 +65,8 @@ function RouteLoadingFallback() {
   const { t } = useTranslation();
   return (
     <div className="mx-auto flex min-h-[50vh] max-w-[1220px] items-center justify-center px-5 py-20">
-      <div className="flex items-center gap-3 rounded-full border border-[#12552A]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#12552A] shadow-xs">
-        <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#0AB51A]" />
+      <div className="flex items-center gap-3 rounded-full border border-[#0D6E6E]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#0D6E6E] shadow-xs">
+        <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#0D6E6E]" />
         <span>{t.common.loadingPage}</span>
       </div>
     </div>
@@ -120,12 +120,12 @@ function AppShell() {
       <ScrollToTop />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#12552A] focus:px-5 focus:py-2.5 focus:font-display focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#0D6E6E] focus:px-5 focus:py-2.5 focus:font-display focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
       >
         {t.common.skipToContent}
       </a>
 
-      <div className="flex min-h-screen flex-col bg-[#F6F5EE] text-[#202522]">
+      <div className="flex min-h-screen flex-col bg-[#FBFDFC] text-[#0D2622]">
         <PublicNavbar />
 
         <main id="main-content" className="flex-1">

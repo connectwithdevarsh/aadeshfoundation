@@ -75,15 +75,15 @@ export function GetInvolvedPage() {
             {t.involve.howSteps.map((step) => (
               <SectionReveal
                 key={step.num}
-                className="rounded-[24px] border border-[#12552A]/12 bg-white p-7 text-center shadow-xs"
+                className="rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 text-center shadow-xs"
               >
-                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#12552A] font-display text-lg font-extrabold text-[#E2F72F]">
+                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0D6E6E] font-display text-lg font-extrabold text-[#F8C978]">
                   {step.num}
                 </span>
-                <h3 className="mt-4 font-display text-xl font-extrabold text-[#12552A]">
+                <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D6E6E]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#202522]/78">
+                <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
                   {step.desc}
                 </p>
               </SectionReveal>
@@ -102,7 +102,7 @@ export function GetInvolvedPage() {
             />
             <Link
               to="/volunteer"
-              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#12552A] underline decoration-[#0AB51A]/50 decoration-2 underline-offset-4 hover:text-[#0AB51A]"
+              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] underline decoration-[#0D6E6E]/50 decoration-2 underline-offset-4 hover:text-[#074444]"
             >
               <span>{t.forms.volunteerTitle}</span>
               <ArrowRight className="h-4 w-4" />
@@ -116,29 +116,29 @@ export function GetInvolvedPage() {
                 <SectionReveal
                   key={role.id}
                   delay={idx * 0.05}
-                  className="flex flex-col justify-between rounded-[22px] border border-[#12552A]/12 bg-white p-6 shadow-xs transition-transform duration-200 hover:-translate-y-1 hover:shadow-md"
+                  className="flex flex-col justify-between rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-transform duration-200 hover:-translate-y-1 hover:shadow-md"
                 >
                   <div>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8FFF4] text-[#0A7E16]">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
                       <Users className="h-5 w-5" />
                     </span>
-                    <span className="mt-3 block font-display text-xs font-bold tracking-wider text-[#0A7E16] uppercase">
+                    <span className="mt-3 block font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
                       {role.missionArea}
                     </span>
-                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#12552A]">
+                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#0D6E6E]">
                       {role.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#202522]/78">
+                    <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
                       {role.description}
                     </p>
                   </div>
-                  <div className="mt-5 border-t border-[#12552A]/10 pt-3">
-                    <p className="text-xs font-medium text-[#202522]/65">
+                  <div className="mt-5 border-t border-[#0D6E6E]/10 pt-3">
+                    <p className="text-xs font-medium text-[#0D2622]/65">
                       {role.timeCommitment}
                     </p>
                     <Link
                       to={`/volunteer?area=${encodeURIComponent(targetMission)}`}
-                      className="mt-2 inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#12552A] hover:text-[#0AB51A]"
+                      className="mt-2 inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] hover:text-[#074444]"
                     >
                       <span>{t.common.volunteerWithUs}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -161,7 +161,7 @@ export function GetInvolvedPage() {
             />
             <Link
               to="/partner"
-              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#12552A] underline decoration-[#0AB51A]/50 decoration-2 underline-offset-4 hover:text-[#0AB51A]"
+              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] underline decoration-[#0D6E6E]/50 decoration-2 underline-offset-4 hover:text-[#074444]"
             >
               <span>{t.forms.partnerTitle}</span>
               <ArrowRight className="h-4 w-4" />
@@ -173,25 +173,25 @@ export function GetInvolvedPage() {
               <SectionReveal
                 key={tier.id}
                 delay={idx * 0.06}
-                className="flex flex-col justify-between rounded-[24px] border border-[#12552A]/12 bg-[#E8FFF4] p-7"
+                className="flex flex-col justify-between rounded-[24px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7"
               >
                 <div>
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#12552A]">
-                    <Handshake className="h-5 w-5 text-[#0A7E16]" />
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0D6E6E]">
+                    <Handshake className="h-5 w-5 text-[#0D6E6E]" />
                   </span>
-                  <span className="mt-3 block font-display text-xs font-bold text-[#0A7E16] uppercase">
+                  <span className="mt-3 block font-display text-xs font-bold text-[#0D6E6E] uppercase">
                     {tier.audience}
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-extrabold text-[#12552A]">
+                  <h3 className="mt-1 font-display text-xl font-extrabold text-[#0D6E6E]">
                     {tier.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#202522]/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#0D2622]/80">
                     {tier.description}
                   </p>
-                  <ul className="mt-4 space-y-2 text-xs text-[#202522]/78">
+                  <ul className="mt-4 space-y-2 text-xs text-[#0D2622]/78">
                     {tier.examples.map((ex) => (
                       <li key={ex} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0AB51A]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D6E6E]" />
                         <span>{ex}</span>
                       </li>
                     ))}
@@ -200,7 +200,7 @@ export function GetInvolvedPage() {
 
                 <Link
                   to="/partner"
-                  className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-[#12552A] hover:text-[#0AB51A]"
+                  className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
                 >
                   <span>{t.common.partnerWithUs}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -214,9 +214,9 @@ export function GetInvolvedPage() {
       {/* UPI Donate Strip */}
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <SectionReveal className="flex flex-col justify-between gap-6 rounded-[26px] bg-[#12552A] p-7 text-white sm:flex-row sm:items-center sm:p-10">
+          <SectionReveal className="flex flex-col justify-between gap-6 rounded-[26px] bg-[#0D6E6E] p-7 text-white sm:flex-row sm:items-center sm:p-10">
             <div className="max-w-xl">
-              <div className="flex items-center gap-2 text-[#E2F72F]">
+              <div className="flex items-center gap-2 text-[#F8C978]">
                 <HeartHandshake className="h-5 w-5" />
                 <span className="font-display text-xs font-bold tracking-wider uppercase">
                   {t.donation.eyebrow}
@@ -225,7 +225,7 @@ export function GetInvolvedPage() {
               <h2 className="mt-2 font-display text-2xl font-extrabold text-white">
                 {t.donation.headline}
               </h2>
-              <p className="mt-2 text-sm text-[#E8FFF4]/85">
+              <p className="mt-2 text-sm text-[#E5F6EE]/85">
                 {t.donation.subtitle}
               </p>
             </div>

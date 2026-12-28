@@ -22,8 +22,8 @@ export function FAQAccordion({ items, defaultOpenId }: FAQAccordionProps) {
             key={item.id}
             className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
               isOpen
-                ? 'border-[#0AB51A] shadow-sm shadow-[#12552A]/8'
-                : 'border-[#12552A]/12 hover:border-[#12552A]/28'
+                ? 'border-[#0D6E6E] shadow-sm shadow-[#0D6E6E]/8'
+                : 'border-[#0D6E6E]/12 hover:border-[#0D6E6E]/30'
             }`}
           >
             <button
@@ -31,15 +31,15 @@ export function FAQAccordion({ items, defaultOpenId }: FAQAccordionProps) {
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${item.id}`}
               onClick={() => setOpenId(isOpen ? null : item.id)}
-              className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-[1rem] font-bold text-[#12552A] sm:px-6 sm:py-5 sm:text-[1.03rem] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#12552A]"
+              className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-[1rem] font-bold text-[#0D2622] sm:px-6 sm:py-5 sm:text-[1.03rem] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0D6E6E]"
             >
               <span>{item.question}</span>
               <span
                 aria-hidden="true"
                 className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
                   isOpen
-                    ? 'rotate-180 bg-[#0AB51A] text-white'
-                    : 'bg-[#E8FFF4] text-[#12552A]'
+                    ? 'rotate-180 bg-[#0D6E6E] text-white'
+                    : 'bg-[#E5F6EE] text-[#0D6E6E]'
                 }`}
               >
                 <ChevronDown className="h-4 w-4" />

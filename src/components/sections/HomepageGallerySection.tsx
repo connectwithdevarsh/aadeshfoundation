@@ -16,18 +16,17 @@ export function HomepageGallerySection() {
   }));
 
   return (
-    <section className="py-14 sm:py-18">
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+    <section className="bg-white py-14 sm:py-18">
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
         <SectionReveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.2em] text-[#0A7E16] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0AB51A]" aria-hidden="true" />
-              <span>{t.gallery.eyebrow}</span>
+            <span className="inline-block font-display text-xs font-bold tracking-[0.2em] text-[#0D6E6E] uppercase">
+              {t.gallery.eyebrow}
             </span>
-            <h2 className="mt-2 font-display text-[2rem] leading-[1.08] font-extrabold tracking-[-0.025em] text-[#12552A] sm:text-[2.55rem]">
+            <h2 className="mt-2 font-display text-[2rem] leading-[1.08] font-extrabold tracking-[-0.025em] text-[#0D2622] sm:text-[2.55rem]">
               {t.gallery.title}
             </h2>
-            <p className="mt-2.5 text-[0.98rem] text-[#202522]/76">
+            <p className="mt-2.5 text-[0.98rem] text-[#4D625E]">
               {t.gallery.subtitle}
             </p>
           </div>

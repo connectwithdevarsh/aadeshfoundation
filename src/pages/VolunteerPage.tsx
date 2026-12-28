@@ -86,22 +86,22 @@ export function VolunteerPage() {
                       onClick={() => setSelectedArea(areaKey)}
                       className={`w-full cursor-pointer rounded-2xl border p-5 text-left transition-all ${
                         active
-                          ? 'border-[#0AB51A] bg-[#E8FFF4] shadow-sm'
-                          : 'border-[#12552A]/12 bg-white hover:border-[#0AB51A]/60'
+                          ? 'border-[#0D6E6E] bg-[#E5F6EE] shadow-sm'
+                          : 'border-[#0D6E6E]/12 bg-white hover:border-[#0D6E6E]/60'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-xs font-bold text-[#0A7E16] uppercase">
+                        <span className="font-display text-xs font-bold text-[#0D6E6E] uppercase">
                           {role.missionArea}
                         </span>
                         {active && (
-                          <CheckCircle2 className="h-4.5 w-4.5 text-[#0AB51A]" />
+                          <CheckCircle2 className="h-4.5 w-4.5 text-[#0D6E6E]" />
                         )}
                       </div>
-                      <h3 className="mt-1.5 font-display text-lg font-extrabold text-[#12552A]">
+                      <h3 className="mt-1.5 font-display text-lg font-extrabold text-[#0D6E6E]">
                         {role.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#202522]/75">
+                      <p className="mt-1 text-xs leading-relaxed text-[#0D2622]/75">
                         {role.description}
                       </p>
                     </button>
@@ -109,24 +109,24 @@ export function VolunteerPage() {
                 })}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-[#12552A]/12 bg-white p-5">
-                <p className="font-display text-sm font-bold text-[#12552A]">
+              <div className="mt-6 rounded-2xl border border-[#0D6E6E]/12 bg-white p-5">
+                <p className="font-display text-sm font-bold text-[#0D6E6E]">
                   {t.contact.founderCardRole}
                 </p>
-                <p className="mt-1 text-xs text-[#202522]/75">
+                <p className="mt-1 text-xs text-[#0D2622]/75">
                   {t.common.founderName} · {t.common.founderPhone}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <a
                     href={`tel:${FOUNDATION_INFO.founderPhoneRaw}`}
-                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0A7E16] hover:text-[#12552A]"
+                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] hover:text-[#0D6E6E]"
                   >
                     <PhoneCall className="h-3.5 w-3.5" />
                     <span>{t.common.callDirect}</span>
                   </a>
                   <a
                     href={`mailto:${FOUNDATION_INFO.email}`}
-                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#12552A] hover:text-[#0A7E16]"
+                    className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] hover:text-[#0D6E6E]"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>{FOUNDATION_INFO.email}</span>

@@ -36,9 +36,9 @@ export function StoriesPage() {
       />
 
       {/* Demonstration Notice */}
-      <div className="border-b border-[#12552A]/10 bg-white">
-        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#12552A] sm:px-8 sm:text-sm">
-          <Info className="h-4 w-4 shrink-0 text-[#0AB51A]" />
+      <div className="border-b border-[#0D6E6E]/10 bg-white">
+        <div className="mx-auto flex max-w-[1220px] items-center gap-3 px-5 py-3.5 text-xs font-medium text-[#0D6E6E] sm:px-8 sm:text-sm">
+          <Info className="h-4 w-4 shrink-0 text-[#0D6E6E]" />
           <span>{t.stories.banner}</span>
         </div>
       </div>
@@ -46,21 +46,21 @@ export function StoriesPage() {
       {/* Featured Story */}
       <section className="py-14 sm:py-18">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <SectionReveal className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-[#12552A]/12 bg-white shadow-md lg:grid-cols-12">
+          <SectionReveal className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-[#0D6E6E]/12 bg-white shadow-md lg:grid-cols-12">
             <div className="relative min-h-[260px] overflow-hidden lg:col-span-6">
               <img
                 src={featuredImg.src}
                 alt={featuredImg.alt}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-4 left-4 rounded-full bg-[#12552A] px-3.5 py-1 font-display text-xs font-bold text-[#E2F72F]">
+              <span className="absolute top-4 left-4 rounded-full bg-[#0D6E6E] px-3.5 py-1 font-display text-xs font-bold text-[#F8C978]">
                 {t.stories.featuredBadge}
               </span>
             </div>
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6">
               <div>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#202522]/70">
-                  <span className="rounded-full bg-[#E8FFF4] px-3 py-1 font-display font-bold text-[#12552A]">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#0D2622]/70">
+                  <span className="rounded-full bg-[#E5F6EE] px-3 py-1 font-display font-bold text-[#0D6E6E]">
                     {featured.category}
                   </span>
                   <span className="inline-flex items-center gap-1">
@@ -69,10 +69,10 @@ export function StoriesPage() {
                   </span>
                   <span>{featured.label}</span>
                 </div>
-                <h2 className="mt-4 font-display text-2xl font-extrabold text-[#12552A] sm:text-3xl">
+                <h2 className="mt-4 font-display text-2xl font-extrabold text-[#0D6E6E] sm:text-3xl">
                   {featured.title}
                 </h2>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#202522]/80">
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/80">
                   {featured.excerpt}
                 </p>
               </div>
@@ -101,8 +101,8 @@ export function StoriesPage() {
                 aria-pressed={selectedMission === 'all'}
                 className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
                   selectedMission === 'all'
-                    ? 'bg-[#12552A] text-white'
-                    : 'border border-[#12552A]/18 bg-white text-[#12552A] hover:bg-[#E8FFF4]'
+                    ? 'bg-[#0D6E6E] text-white'
+                    : 'border border-[#0D6E6E]/18 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
                 }`}
               >
                 {t.campaigns.filterAll}
@@ -117,8 +117,8 @@ export function StoriesPage() {
                     aria-pressed={active}
                     className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
                       active
-                        ? 'bg-[#12552A] text-white'
-                        : 'border border-[#12552A]/18 bg-white text-[#12552A] hover:bg-[#E8FFF4]'
+                        ? 'bg-[#0D6E6E] text-white'
+                        : 'border border-[#0D6E6E]/18 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
                     }`}
                   >
                     {t.missions.items[mId].title}

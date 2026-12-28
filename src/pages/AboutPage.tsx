@@ -106,9 +106,9 @@ export function AboutPage() {
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <SectionReveal className="lg:col-span-5">
-              <div className="rounded-[28px] border border-[#12552A]/12 bg-[#12552A] p-7 text-white shadow-xl shadow-[#12552A]/12 sm:p-10">
+              <div className="rounded-[28px] border border-[#0D6E6E]/12 bg-[#0D6E6E] p-7 text-white shadow-xl shadow-[#0D6E6E]/12 sm:p-10">
                 <div className="flex items-center gap-5">
-                  <div className="h-20 w-20 shrink-0 rounded-2xl bg-[#F6F5EE] p-3 shadow-sm">
+                  <div className="h-20 w-20 shrink-0 rounded-2xl bg-[#F6FAF8] p-3 shadow-sm">
                     <img
                       src={logoSrc}
                       alt={t.common.brandName}
@@ -119,15 +119,15 @@ export function AboutPage() {
                     <p className="font-display text-2xl font-extrabold text-white">
                       {t.common.brandName}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-[#E2F72F]">
+                    <p className="mt-1 text-sm font-semibold text-[#F8C978]">
                       {t.common.tagline}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-[#E8FFF4]/80">
+                    <p className="mt-1 text-xs font-medium text-[#E5F6EE]/80">
                       {t.common.regdLabel} · {t.common.founderLine}
                     </p>
                   </div>
                 </div>
-                <blockquote className="mt-6 border-t border-white/15 pt-6 text-base leading-relaxed font-medium text-[#E8FFF4]">
+                <blockquote className="mt-6 border-t border-white/15 pt-6 text-base leading-relaxed font-medium text-[#E5F6EE]">
                   “{t.story.belief}”
                 </blockquote>
               </div>
@@ -138,7 +138,7 @@ export function AboutPage() {
                 eyebrow={t.story.eyebrow}
                 title={heroTitle}
               />
-              <div className="mt-5 space-y-4 text-[1.02rem] leading-[1.75] text-[#202522]/82">
+              <div className="mt-5 space-y-4 text-[1.02rem] leading-[1.75] text-[#0D2622]/82">
                 <p>{t.story.p1}</p>
                 <p>{t.story.p2}</p>
                 <p>{t.story.p3}</p>
@@ -152,29 +152,29 @@ export function AboutPage() {
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <SectionReveal className="rounded-[26px] border border-[#12552A]/12 bg-white p-7 shadow-xs sm:p-10">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8FFF4] text-[#12552A]">
-                <Target className="h-6 w-6 text-[#0A7E16]" />
+            <SectionReveal className="rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 shadow-xs sm:p-10">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F6EE] text-[#0D6E6E]">
+                <Target className="h-6 w-6 text-[#0D6E6E]" />
               </span>
-              <h2 className="mt-5 font-display text-2xl font-extrabold text-[#12552A]">
+              <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
                 {t.missionVision.missionTitle}
               </h2>
-              <p className="mt-3 text-[0.98rem] leading-relaxed text-[#202522]/80">
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/80">
                 {t.missionVision.missionText}
               </p>
             </SectionReveal>
 
             <SectionReveal
               delay={0.08}
-              className="rounded-[26px] border border-[#12552A]/12 bg-[#E8FFF4] p-7 shadow-xs sm:p-10"
+              className="rounded-[26px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7 shadow-xs sm:p-10"
             >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#12552A]">
-                <Compass className="h-6 w-6 text-[#0A7E16]" />
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#0D6E6E]">
+                <Compass className="h-6 w-6 text-[#0D6E6E]" />
               </span>
-              <h2 className="mt-5 font-display text-2xl font-extrabold text-[#12552A]">
+              <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
                 {t.missionVision.visionTitle}
               </h2>
-              <p className="mt-3 text-[0.98rem] leading-relaxed text-[#202522]/82">
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/82">
                 {t.missionVision.visionText}
               </p>
             </SectionReveal>
@@ -194,15 +194,15 @@ export function AboutPage() {
             {t.common.values.map((val, idx) => (
               <StaggerItem
                 key={val}
-                className="rounded-[22px] border border-[#12552A]/12 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                className="rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8FFF4] text-[#0A7E16]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
                   <Sprout className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 font-display text-xl font-extrabold text-[#12552A]">
+                <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D6E6E]">
                   {val}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#202522]/78">
+                <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
                   {valueDescs[idx] ?? valueDescs[0]}
                 </p>
               </StaggerItem>
@@ -214,26 +214,26 @@ export function AboutPage() {
       {/* Founder & Official Representative (Strictly Verified Info) */}
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
-          <SectionReveal className="rounded-[28px] border border-[#12552A]/12 bg-[#ECE9DA]/80 p-6 sm:p-11">
-            <span className="inline-block font-display text-xs font-bold tracking-[0.2em] text-[#12552A] uppercase">
+          <SectionReveal className="rounded-[28px] border border-[#0D6E6E]/12 bg-[#ECE9DA]/80 p-6 sm:p-11">
+            <span className="inline-block font-display text-xs font-bold tracking-[0.2em] text-[#0D6E6E] uppercase">
               {leadershipTitle} · {t.common.regdLabel}
             </span>
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-[#12552A]/12 bg-white p-6">
-                <p className="font-display text-xs font-bold text-[#0A7E16] uppercase">
+              <div className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-6">
+                <p className="font-display text-xs font-bold text-[#0D6E6E] uppercase">
                   {t.contact.founderCardRole}
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-[#12552A]">
+                <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D6E6E]">
                   {t.common.founderName}
                 </h2>
-                <p className="mt-1 text-sm text-[#202522]/75">
+                <p className="mt-1 text-sm text-[#0D2622]/75">
                   {t.common.founderLine}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <a
                     href={`tel:${FOUNDATION_INFO.founderPhoneRaw}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#12552A] px-4 py-2 font-display text-xs font-bold text-white hover:bg-[#0AB51A]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0D6E6E] px-4 py-2 font-display text-xs font-bold text-white hover:bg-[#095555]"
                   >
                     <PhoneCall className="h-3.5 w-3.5" />
                     <span>{t.common.founderPhone}</span>
@@ -242,14 +242,14 @@ export function AboutPage() {
                     href={`https://wa.me/${FOUNDATION_INFO.founderWhatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#12552A]/20 bg-[#E8FFF4] px-4 py-2 font-display text-xs font-bold text-[#12552A] hover:bg-[#0AB51A] hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#0D6E6E]/20 bg-[#E5F6EE] px-4 py-2 font-display text-xs font-bold text-[#0D6E6E] hover:bg-[#095555] hover:text-white"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>{t.common.chatWhatsapp}</span>
                   </a>
                   <a
                     href={`mailto:${FOUNDATION_INFO.email}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#12552A]/20 bg-[#F6F5EE] px-4 py-2 font-display text-xs font-bold text-[#12552A]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-4 py-2 font-display text-xs font-bold text-[#0D6E6E]"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>{FOUNDATION_INFO.email}</span>
@@ -257,27 +257,27 @@ export function AboutPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#12552A]/12 bg-white p-6">
-                <p className="font-display text-xs font-bold text-[#0A7E16] uppercase">
+              <div className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-6">
+                <p className="font-display text-xs font-bold text-[#0D6E6E] uppercase">
                   {t.contact.repCardRole}
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-[#12552A]">
+                <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D6E6E]">
                   {t.common.repName}
                 </h2>
-                <p className="mt-1 text-sm text-[#202522]/75">
+                <p className="mt-1 text-sm text-[#0D2622]/75">
                   {t.common.brandLegal} · {t.common.regdLabel}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <a
                     href={`tel:${FOUNDATION_INFO.phoneRaw}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#12552A] px-4 py-2 font-display text-xs font-bold text-white hover:bg-[#0AB51A]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0D6E6E] px-4 py-2 font-display text-xs font-bold text-white hover:bg-[#095555]"
                   >
                     <PhoneCall className="h-3.5 w-3.5" />
                     <span>{t.common.repPhone}</span>
                   </a>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#12552A]/20 bg-[#F6F5EE] px-4 py-2 font-display text-xs font-bold text-[#12552A] hover:bg-[#E8FFF4]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-4 py-2 font-display text-xs font-bold text-[#0D6E6E] hover:bg-[#E5F6EE]"
                   >
                     <HeartHandshake className="h-3.5 w-3.5" />
                     <span>{t.common.contactUs}</span>
@@ -298,15 +298,15 @@ export function AboutPage() {
             {ROADMAP_STEPS.map((step) => (
               <StaggerItem
                 key={step.phase}
-                className="rounded-[22px] border border-[#12552A]/12 bg-white p-6 shadow-xs"
+                className="rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs"
               >
-                <span className="inline-block rounded-full bg-[#E8FFF4] px-3 py-1 font-display text-xs font-bold text-[#12552A]">
+                <span className="inline-block rounded-full bg-[#E5F6EE] px-3 py-1 font-display text-xs font-bold text-[#0D6E6E]">
                   {step.phase}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-extrabold text-[#12552A]">
+                <h3 className="mt-4 font-display text-lg font-extrabold text-[#0D6E6E]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#202522]/78">
+                <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
                   {step.description}
                 </p>
               </StaggerItem>

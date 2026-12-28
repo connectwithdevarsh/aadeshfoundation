@@ -17,27 +17,21 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const alignClass =
     align === 'center' ? 'mx-auto text-center max-w-2xl' : 'max-w-2xl';
-  const eyebrowColor = tone === 'light' ? 'text-[#E2F72F]' : 'text-[#0A7E16]';
-  const titleColor = tone === 'light' ? 'text-white' : 'text-[#12552A]';
-  const subColor = tone === 'light' ? 'text-[#E8FFF4]/88' : 'text-[#202522]/78';
+  const eyebrowColor = tone === 'light' ? 'text-[#F09837]' : 'text-[#0D6E6E]';
+  const titleColor = tone === 'light' ? 'text-white' : 'text-[#0D2622]';
+  const subColor = tone === 'light' ? 'text-[#DDF2EE]' : 'text-[#526360]';
 
   return (
     <div className={`${alignClass} ${className}`}>
       {eyebrow && (
         <span
-          className={`inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.18em] uppercase ${eyebrowColor}`}
+          className={`inline-flex items-center gap-2 font-display text-[0.72rem] font-bold tracking-[0.2em] uppercase ${eyebrowColor}`}
         >
-          <span
-            aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
-              tone === 'light' ? 'bg-[#E2F72F]' : 'bg-[#0AB51A]'
-            }`}
-          />
           <span>{eyebrow}</span>
         </span>
       )}
       <h2
-        className={`mt-2.5 font-display text-[1.95rem] leading-[1.08] font-extrabold tracking-[-0.025em] sm:text-[2.55rem] ${titleColor}`}
+        className={`mt-2.5 font-display text-[1.95rem] leading-[1.12] font-extrabold tracking-[-0.025em] sm:text-[2.55rem] ${titleColor}`}
       >
         {title}
       </h2>

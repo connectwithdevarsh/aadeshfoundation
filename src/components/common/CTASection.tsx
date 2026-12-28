@@ -33,27 +33,27 @@ export function CTASection({
         <SectionReveal
           className={`rounded-[28px] border px-6 py-12 text-center sm:px-12 sm:py-16 ${
             isForest
-              ? 'border-[#12552A] bg-[#12552A] text-white'
-              : 'border-[#12552A]/12 bg-[#E8FFF4] text-[#12552A]'
+              ? 'border-[#074444] bg-gradient-to-br from-[#0D6E6E] to-[#074444] text-white'
+              : 'border-[#0D6E6E]/12 bg-gradient-to-br from-[#E7F7EE] via-[#F2FBF6] to-[#FDF5E7] text-[#0D2622]'
           }`}
         >
           <span
             className={`inline-block font-display text-xs font-bold tracking-[0.2em] uppercase ${
-              isForest ? 'text-[#E2F72F]' : 'text-[#0A7E16]'
+              isForest ? 'text-[#F09837]' : 'text-[#0D6E6E]'
             }`}
           >
             {resolvedEyebrow}
           </span>
           <h2
-            className={`mx-auto mt-3 max-w-2xl font-display text-[2rem] leading-[1.08] font-extrabold tracking-[-0.025em] sm:text-[2.65rem] ${
-              isForest ? 'text-white' : 'text-[#12552A]'
+            className={`mx-auto mt-3 max-w-2xl font-display text-[2rem] leading-[1.1] font-extrabold tracking-[-0.025em] sm:text-[2.6rem] ${
+              isForest ? 'text-white' : 'text-[#0D2622]'
             }`}
           >
             {title}
           </h2>
           <p
             className={`mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed ${
-              isForest ? 'text-[#E8FFF4]/85' : 'text-[#202522]/80'
+              isForest ? 'text-[#DDF2EE]' : 'text-[#4D625E]'
             }`}
           >
             {description}

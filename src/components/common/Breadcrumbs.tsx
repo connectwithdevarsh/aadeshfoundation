@@ -17,11 +17,11 @@ export function Breadcrumbs({ items, tone = 'on-dark' }: BreadcrumbsProps) {
   const { language } = useTranslation();
   const linkClass =
     tone === 'on-dark'
-      ? 'text-white/80 hover:text-[#E2F72F]'
-      : 'text-[#12552A]/75 hover:text-[#0AB51A]';
+      ? 'text-white/80 hover:text-[#F5B056]'
+      : 'text-[#0D6E6E]/80 hover:text-[#0D2622]';
   const currentClass =
-    tone === 'on-dark' ? 'text-white font-semibold' : 'text-[#12552A] font-semibold';
-  const sepClass = tone === 'on-dark' ? 'text-white/50' : 'text-[#12552A]/40';
+    tone === 'on-dark' ? 'text-white font-semibold' : 'text-[#0D2622] font-semibold';
+  const sepClass = tone === 'on-dark' ? 'text-white/50' : 'text-[#0D6E6E]/40';
   const navLabel =
     language === 'gu' ? 'નેવિગેશન માર્ગ' : language === 'hi' ? 'नेविगेशन पथ' : 'Breadcrumb';
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Droplets, HandHeart, HeartPulse, Utensils } from 'lucide-react';
+import { Droplets, HandHeart, Heart, HeartPulse, Utensils } from 'lucide-react';
 import { CAMPAIGN_IMAGES } from '../../data/foundationData';
 import { useTranslation } from '../../i18n';
 
@@ -22,49 +22,50 @@ export function CampaignCard({ campaignId }: CampaignCardProps) {
   const Icon = iconById[campaign.id] ?? HandHeart;
 
   return (
-    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#12552A]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#12552A]/10">
+    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#0D6E6E]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0D6E6E]/10">
       <div>
-        <div className="relative aspect-[16/11] w-full overflow-hidden">
-          <img
-            src={media.src}
-            alt={media.alt}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+        <div className="relative m-3 overflow-hidden rounded-[18px]">
+          <div className="aspect-[16/11] w-full overflow-hidden">
+            <img
+              src={media.src}
+              alt={media.alt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12552A]/85 via-transparent to-black/10"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15"
           />
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/25 px-3 py-1 font-display text-[0.72rem] font-bold text-white backdrop-blur-md">
+            <Icon className="h-3.5 w-3.5" />
+            <span>{campaign.category}</span>
+          </span>
           <span
             aria-hidden="true"
-            className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E2F72F] text-[#202522] shadow-xs"
+            className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F09837] text-white shadow-md"
           >
-            <Icon className="h-4 w-4" />
+            <Heart className="h-4 w-4 fill-current" />
           </span>
-          <div className="absolute inset-x-0 bottom-0 p-5">
-            <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-white drop-shadow-xs">
-              {campaign.category}
-            </span>
-          </div>
         </div>
 
-        <div className="p-6 pb-4">
-          <h3 className="font-display text-lg font-bold leading-snug text-[#12552A]">
+        <div className="px-6 pt-3 pb-4">
+          <h3 className="font-display text-lg font-extrabold leading-snug text-[#0D2622]">
             {campaign.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#202522]/78">
+          <p className="mt-2 text-sm leading-relaxed text-[#4D625E]">
             {campaign.description}
           </p>
         </div>
       </div>
 
       <div className="px-6 pt-2 pb-6">
-        <div className="rounded-xl border border-[#12552A]/10 bg-[#F6F5EE] px-3.5 py-2.5">
-          <p className="font-display text-[0.72rem] font-bold tracking-wide text-[#12552A] uppercase">
+        <div className="border-t border-[#E6EFEC] pt-3.5">
+          <p className="font-display text-[0.7rem] font-bold tracking-wide text-[#0D6E6E] uppercase">
             {campaign.statusLabel}
           </p>
-          <p className="mt-0.5 text-xs text-[#202522]/68">
+          <p className="mt-0.5 text-xs text-[#526360]">
             {campaign.transparencyNote}
           </p>
         </div>
@@ -72,13 +73,13 @@ export function CampaignCard({ campaignId }: CampaignCardProps) {
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <Link
             to={`/campaigns/${campaign.id}`}
-            className="inline-flex items-center justify-center rounded-full border border-[#12552A]/20 bg-[#E8FFF4]/70 px-4 py-2.5 font-display text-xs font-bold text-[#12552A] transition-colors hover:bg-[#E8FFF4]"
+            className="inline-flex items-center justify-center rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-4 py-2.5 font-display text-xs font-bold text-[#0D2622] transition-colors hover:bg-[#E5F6EE]"
           >
             {t.common.learnMore}
           </Link>
           <Link
             to={`/donate?campaign=${encodeURIComponent(campaign.title)}`}
-            className="inline-flex items-center justify-center rounded-full bg-[#12552A] px-4 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0AB51A]"
+            className="inline-flex items-center justify-center rounded-full bg-[#0D6E6E] px-4 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#095555]"
           >
             {t.common.donateNow}
           </Link>
