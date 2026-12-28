@@ -14,7 +14,6 @@ export function ImpactStatsBar() {
       className="bg-white py-10 sm:py-14"
     >
       <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
-        {/* Core Values Row */}
         <SectionReveal className="text-center">
           <p className="font-display text-lg font-extrabold tracking-tight text-[#0D2622] sm:text-2xl">
             {t.common.brandName} &middot; {t.common.regdLabel}
@@ -36,7 +35,6 @@ export function ImpactStatsBar() {
           </div>
         </SectionReveal>
 
-        {/* Rounded Gradient Teal Stats Card with Viewport-Triggered Animated Counter */}
         <SectionReveal delay={0.08} className="mt-8 sm:mt-10">
           <div className="overflow-hidden rounded-[26px] bg-gradient-to-r from-[#095555] via-[#0D6E6E] to-[#138D83] px-6 py-8 text-white shadow-xl shadow-[#0D6E6E]/18 sm:px-10 sm:py-10">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">

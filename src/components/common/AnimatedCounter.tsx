@@ -40,7 +40,6 @@ export function AnimatedCounter({
     const step = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / durationMs, 1);
-      // Smooth cubic ease-out deceleration so final digits settle cleanly
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * numericTarget);
       setDisplayCount(current);

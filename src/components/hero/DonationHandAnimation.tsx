@@ -28,11 +28,9 @@ export function DonationHandAnimation() {
   const handRotate = [3, 0, -1.2, 0, 1.2, 3, 3];
   const handOpacity = [0, 1, 1, 1, 1, 0, 0];
 
-  // Subtle thumb micro-lift when releasing the coin
   const thumbX = [145, 0, 0, 2, 22, 160, 160];
   const mobileThumbX = [130, 0, 0, 2, 18, 140, 140];
 
-  // Coin moves cleanly with fingers until t=0.36 release, then enters inside the black slot
   const mobileCoinX = [130, 0, 0, 0, 0, 0, 0];
   const desktopCoinX = [145, 0, 0, 0, 0, 0, 0];
   const coinY = [-24, 0, 3, 96, 106, 106, 106];
@@ -75,8 +73,8 @@ export function DonationHandAnimation() {
         {/* ================= DESKTOP HAND BACK LAYER (>= lg) — z-[20] ================= */}
         <div
           className="
-            pointer-events-none absolute bottom-[28px] left-1/2 z-[20] hidden -translate-x-[5.6%]
-            lg:block lg:w-[700px] xl:w-[760px] 2xl:w-[960px]
+            pointer-events-none absolute bottom-[22px] left-1/2 z-[20] hidden -translate-x-[5.6%]
+            lg:block lg:w-[730px] xl:w-[780px] 2xl:w-[1000px]
           "
         >
           <div className="relative aspect-[1120/314] w-full">
@@ -102,7 +100,7 @@ export function DonationHandAnimation() {
             -translate-x-1/2 overflow-hidden sm:h-[185px] sm:w-[110px]
           "
         >
-          {/* Mobile Coin (cradled neatly inside mobile pinch) */}
+          {/* Mobile Coin */}
           <div className="absolute bottom-[28px] left-1/2 h-[54px] w-[54px] -translate-x-1/2 sm:bottom-[35px] sm:h-[62px] sm:w-[62px] lg:hidden">
             <motion.img
               src={coinDonateSrc}
@@ -124,11 +122,11 @@ export function DonationHandAnimation() {
             />
           </div>
 
-          {/* Desktop Coin (tucked crisply inside desktop thumb & index grip) */}
+          {/* Desktop Coin */}
           <div
             className="
-              absolute bottom-[20px] left-1/2 hidden h-[44px] w-[44px] -translate-x-1/2
-              lg:block xl:bottom-[22px] xl:h-[46px] xl:w-[46px] 2xl:bottom-[27px] 2xl:h-[54px] 2xl:w-[54px]
+              absolute bottom-[16px] left-1/2 hidden h-[44px] w-[44px] -translate-x-1/2
+              lg:block xl:bottom-[17px] xl:h-[48px] xl:w-[48px] 2xl:bottom-[23px] 2xl:h-[54px] 2xl:w-[54px]
             "
           >
             <motion.img
@@ -224,8 +222,8 @@ export function DonationHandAnimation() {
         {/* ================= DESKTOP FOREGROUND THUMB OVERLAY (>= lg) — z-[40] ================= */}
         <div
           className="
-            pointer-events-none absolute bottom-[28px] left-1/2 z-[40] hidden -translate-x-[5.6%]
-            lg:block lg:w-[700px] xl:w-[760px] 2xl:w-[960px]
+            pointer-events-none absolute bottom-[22px] left-1/2 z-[40] hidden -translate-x-[5.6%]
+            lg:block lg:w-[730px] xl:w-[780px] 2xl:w-[1000px]
           "
         >
           <div className="relative aspect-[1120/314] w-full">
