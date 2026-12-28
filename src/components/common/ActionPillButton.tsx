@@ -30,15 +30,15 @@ export function ActionPillButton({
     forest:
       'bg-[#0D6E6E] text-white hover:bg-[#095555] shadow-md shadow-[#0D6E6E]/20 focus-visible:outline-[#0D6E6E]',
     charcoal:
-      'border border-[#0D6E6E]/22 bg-white text-[#0D2622] hover:border-[#0D6E6E] hover:bg-[#E5F6EE] shadow-xs focus-visible:outline-[#0D6E6E]',
+      'border border-[#0D6E6E]/35 bg-white text-[#0D6E6E] hover:border-[#0D6E6E] hover:bg-[#0D6E6E] hover:text-white shadow-xs focus-visible:outline-[#0D6E6E]',
     lime: 'bg-[#F09837] text-white hover:bg-[#DB8323] shadow-sm shadow-[#F09837]/25 focus-visible:outline-[#F09837]',
     'outline-light':
-      'border border-white/40 bg-white/12 text-white backdrop-blur-xs hover:bg-white/22 focus-visible:outline-white',
+      'border border-white/45 bg-white/12 text-white backdrop-blur-xs hover:bg-white/22 focus-visible:outline-white',
   };
 
   const badgeVariants = {
     forest: 'bg-[#095555] text-white ring-1 ring-white/25',
-    charcoal: 'bg-[#0D6E6E] text-white',
+    charcoal: 'bg-[#0D6E6E] text-white group-hover:bg-white group-hover:text-[#0D6E6E]',
     lime: 'bg-[#0D2622] text-white',
     'outline-light': 'bg-white text-[#0D6E6E]',
   };

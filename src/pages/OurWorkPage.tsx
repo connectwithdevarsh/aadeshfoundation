@@ -28,7 +28,7 @@ export function OurWorkPage() {
             <ActionPillButton to="/volunteer" variant="forest">
               {t.common.volunteerWithUs}
             </ActionPillButton>
-            <ActionPillButton to="/campaigns" variant="outline-light">
+            <ActionPillButton to="/campaigns" variant="charcoal">
               {t.common.viewAllCampaigns}
             </ActionPillButton>
           </>

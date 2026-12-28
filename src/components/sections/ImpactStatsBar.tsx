@@ -1,5 +1,6 @@
 import { HeartHandshake, ShieldCheck, Sprout, Users } from 'lucide-react';
 import { useTranslation } from '../../i18n';
+import { AnimatedCounter } from '../common/AnimatedCounter';
 import { SectionReveal, StaggerContainer, StaggerItem } from '../common/SectionReveal';
 
 const valueIcons = [HeartHandshake, ShieldCheck, Sprout, Users];
@@ -13,7 +14,7 @@ export function ImpactStatsBar() {
       className="bg-white py-10 sm:py-14"
     >
       <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
-        {/* Core Values Row (Clean non-fabricated alternative above the stats card) */}
+        {/* Core Values Row */}
         <SectionReveal className="text-center">
           <p className="font-display text-lg font-extrabold tracking-tight text-[#0D2622] sm:text-2xl">
             {t.common.brandName} &middot; {t.common.regdLabel}
@@ -35,7 +36,7 @@ export function ImpactStatsBar() {
           </div>
         </SectionReveal>
 
-        {/* Rounded Gradient Teal Stats Card (HopeRise Signature Block) */}
+        {/* Rounded Gradient Teal Stats Card with Viewport-Triggered Animated Counter */}
         <SectionReveal delay={0.08} className="mt-8 sm:mt-10">
           <div className="overflow-hidden rounded-[26px] bg-gradient-to-r from-[#095555] via-[#0D6E6E] to-[#138D83] px-6 py-8 text-white shadow-xl shadow-[#0D6E6E]/18 sm:px-10 sm:py-10">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">
@@ -49,13 +50,16 @@ export function ImpactStatsBar() {
             </div>
 
             <StaggerContainer className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
-              {t.stats.items.map((metric) => (
+              {t.stats.items.map((metric, idx) => (
                 <StaggerItem
                   key={metric.id}
                   className="text-center"
                 >
-                  <p className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
-                    {metric.value}
+                  <p className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-5xl">
+                    <AnimatedCounter
+                      value={metric.value}
+                      durationMs={1250 + idx * 140}
+                    />
                   </p>
                   <p className="mt-2 font-display text-xs font-bold tracking-wide text-[#E5F6EE] uppercase sm:text-sm">
                     {metric.label}

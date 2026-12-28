@@ -21,7 +21,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
   ];
 
   return (
-    <section className="hoperise-hero-bg relative overflow-x-clip pt-9 pb-14 sm:pt-12 sm:pb-18 lg:pt-9">
+    <section className="hoperise-hero-bg relative overflow-x-clip pt-7 pb-12 sm:pt-10 sm:pb-16 lg:pt-8">
       <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
         {/* Centered Editorial Hero Header (HopeRise Inspiration) */}
         <div className="mx-auto max-w-3xl text-center">
@@ -60,7 +60,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
+            className="mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:mt-6"
           >
             <div className="inline-flex items-center gap-1.5">
               <a
@@ -87,8 +87,8 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Lower 3-Column Bento Row Inspired by HopeRise (Desktop clearance prevents hand overlapping CTAs) */}
-        <div className="mt-26 grid grid-cols-1 items-stretch gap-5 sm:mt-32 lg:mt-[176px] xl:mt-[190px] 2xl:mt-[228px] lg:grid-cols-12">
+        {/* Lower 3-Column Bento Row Inspired by HopeRise (Moved upward cleanly while clearing animated hand) */}
+        <div className="mt-22 grid grid-cols-1 items-stretch gap-5 sm:mt-28 lg:mt-[138px] xl:mt-[148px] 2xl:mt-[174px] lg:grid-cols-12">
           {/* Card 1: Pastel Lime-Mint Mission & Volunteers Card */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}

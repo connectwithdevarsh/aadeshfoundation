@@ -55,7 +55,7 @@ export function GetInvolvedPage() {
             <ActionPillButton to="/volunteer" variant="forest">
               {t.common.volunteerWithUs}
             </ActionPillButton>
-            <ActionPillButton to="/partner" variant="outline-light">
+            <ActionPillButton to="/partner" variant="charcoal">
               {t.common.partnerWithUs}
             </ActionPillButton>
           </>

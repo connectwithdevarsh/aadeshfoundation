@@ -1,4 +1,5 @@
 import { useTranslation } from '../../i18n';
+import { AnimatedCounter } from '../common/AnimatedCounter';
 
 interface ImpactStatCardProps {
   label: string;
@@ -17,8 +18,8 @@ export function ImpactStatCard({ label, value, note }: ImpactStatCardProps) {
       <p className="mt-3 font-display text-xs font-semibold tracking-wide text-[#526360] uppercase">
         {label}
       </p>
-      <p className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[#0D6E6E]">
-        {value}
+      <p className="mt-2 font-display text-3xl font-extrabold tracking-[-0.02em] text-[#0D6E6E] tabular-nums">
+        <AnimatedCounter value={value} durationMs={1300} />
       </p>
       <p className="mt-1.5 text-xs leading-relaxed text-[#4D625E]">
         {note}
