@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/foundationData';
 import { useTranslation } from '../i18n';
 import { PageHero } from '../components/common/PageHero';
 import { SectionReveal } from '../components/common/SectionReveal';
+import { LegalDeveloperAttribution } from '../components/common/LegalDeveloperAttribution';
 
 export function PrivacyPage() {
   const { t, language } = useTranslation();
@@ -12,56 +13,44 @@ export function PrivacyPage() {
     language === 'gu'
       ? [
           {
-            title: '1. ફ્રન્ટએન્ડ-માત્ર માળખું અને ડેટા સંગ્રહ નહીં',
-            body: `${t.common.brandLegal} (${t.common.regdLabel}) ની આ વેબસાઇટ સંપૂર્ણપણે સ્ટેટિક ફ્રન્ટએન્ડ પોર્ટલ છે. અહીં કોઈ બેકએન્ડ સર્વર, ડેટાબેઝ કે યુઝર લોગિન નથી.`,
-          },
-          {
-            title: '2. સંપર્ક, સ્વયંસેવક અને ભાગીદારી ફોર્મ',
+            title: '1. સંપર્ક, સ્વયંસેવક અને ભાગીદારી ફોર્મ',
             body: `ફોર્મમાં દાખલ કરેલી વિગતો ફક્ત તમારા બ્રાઉઝરમાં WhatsApp સંદેશ તૈયાર કરવા પૂરતી જ રહે છે. સંદેશ મોકલવો કે નહીં તે સંપૂર્ણપણે તમારી મરજી પર છે.`,
           },
           {
-            title: '3. UPI દાન સુરક્ષા',
+            title: '2. UPI દાન સુરક્ષા',
             body: `આ વેબસાઇટ UPI PIN, બેંક ઓળખપત્ર અથવા કાર્ડ વિગતો સાચવતી નથી. ચુકવણી માત્ર તમારી પોતાની UPI એપમાં થાય છે.`,
           },
           {
-            title: '4. સંપર્ક વિગતો',
+            title: '3. સંપર્ક વિગતો',
             body: `પ્રશ્નો માટે સ્થાપક ${FOUNDATION_INFO.founderName} (${FOUNDATION_INFO.founderPhoneDisplay}, ${FOUNDATION_INFO.email}) અથવા પ્રતિનિધિ ${FOUNDATION_INFO.contactPerson} (${FOUNDATION_INFO.phoneDisplay}) નો સંપર્ક કરો.`,
           },
         ]
       : language === 'hi'
         ? [
             {
-              title: '1. फ्रंटएंड-मात्र संरचना (कोई सर्वर संग्रहण नहीं)',
-              body: `${t.common.brandLegal} (${t.common.regdLabel}) की यह वेबसाइट पूरी तरह स्टैटिक फ्रंटएंड पोर्टल है। इसमें कोई बैकएंड सर्वर, डेटाबेस या यूजर लॉगिन नहीं है।`,
-            },
-            {
-              title: '2. संपर्क, स्वयंसेवक और साझेदारी फॉर्म',
+              title: '1. संपर्क, स्वयंसेवक और साझेदारी फॉर्म',
               body: `फॉर्म में दर्ज विवरण केवल आपके ब्राउज़र में WhatsApp संदेश तैयार करने तक सीमित रहते हैं। कोई भी व्यक्तिगत डेटा वेबसाइट पर संग्रहीत नहीं होता।`,
             },
             {
-              title: '3. UPI दान सुरक्षा',
+              title: '2. UPI दान सुरक्षा',
               body: `यह वेबसाइट कभी भी UPI पिन, बैंक पासवर्ड या कार्ड विवरण नहीं मांगती या संग्रहीत नहीं करती। भुगतान केवल आपके अपने UPI ऐप में पूरा होता है।`,
             },
             {
-              title: '4. आधिकारिक संपर्क',
+              title: '3. आधिकारिक संपर्क',
               body: `किसी भी प्रश्न के लिए संस्थापक ${FOUNDATION_INFO.founderName} (${FOUNDATION_INFO.founderPhoneDisplay}, ${FOUNDATION_INFO.email}) या प्रतिनिधि ${FOUNDATION_INFO.contactPerson} (${FOUNDATION_INFO.phoneDisplay}) से संपर्क करें।`,
             },
           ]
         : [
             {
-              title: '1. Frontend-Only Architecture & Zero Server Storage',
-              body: `This website for ${t.common.brandLegal} (${t.common.regdLabel}) is a static frontend website with no backend server, no database, and no user account system.`,
-            },
-            {
-              title: '2. Contact, Volunteer & Partnership Forms',
+              title: '1. Contact, Volunteer & Partnership Forms',
               body: `Information you enter into our forms remains locally on your own device solely to format a WhatsApp message. You remain in complete control before sending.`,
             },
             {
-              title: '3. UPI Donation Safeguards',
+              title: '2. UPI Donation Safeguards',
               body: `We never ask for or store UPI PINs, bank passwords, or card numbers. Donations via UPI ID ${FOUNDATION_INFO.upiId} are authorized directly inside your own UPI application.`,
             },
             {
-              title: '4. Official Contact',
+              title: '3. Official Contact',
               body: `For questions, please contact founder ${FOUNDATION_INFO.founderName} (${FOUNDATION_INFO.founderPhoneDisplay}, ${FOUNDATION_INFO.email}) or representative ${FOUNDATION_INFO.contactPerson} (${FOUNDATION_INFO.phoneDisplay}).`,
             },
           ];
@@ -69,7 +58,7 @@ export function PrivacyPage() {
   return (
     <div>
       <PageHero
-        eyebrow={t.legal.draftBadge}
+        eyebrow={`${t.common.brandName} · ${t.common.regdLabel}`}
         title={t.legal.privacyTitle}
         subtitle={t.legal.privacySubtitle}
         surface="mint"
@@ -78,13 +67,6 @@ export function PrivacyPage() {
           { label: t.legal.privacyTitle },
         ]}
       />
-
-      <div className="border-b border-amber-300/60 bg-amber-50">
-        <div className="mx-auto flex max-w-[900px] items-start gap-3 px-5 py-4 text-xs text-amber-950 sm:px-8 sm:text-sm">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-          <span>{t.legal.draftNotice}</span>
-        </div>
-      </div>
 
       <article className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-start gap-8 px-4 sm:px-8 lg:grid-cols-12">
@@ -128,6 +110,10 @@ export function PrivacyPage() {
               </SectionReveal>
             ))}
           </div>
+        </div>
+
+        <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
+          <LegalDeveloperAttribution />
         </div>
       </article>
     </div>
