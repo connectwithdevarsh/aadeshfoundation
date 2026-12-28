@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Compass,
@@ -16,6 +17,7 @@ import {
 } from '../data/foundationData';
 import { MISSION_ORDER } from '../data/pagesData';
 import { useTranslation } from '../i18n';
+import type { MissionArea } from '../types/foundation';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
 import {
@@ -29,6 +31,8 @@ import { ActionPillButton } from '../components/common/ActionPillButton';
 
 export function AboutPage() {
   const { t, language } = useTranslation();
+  const [selectedStatement, setSelectedStatement] = useState<'mission' | 'vision'>('vision');
+  const [activeMissionId, setActiveMissionId] = useState<MissionArea['id']>('healthcare');
 
   const eyebrow =
     language === 'gu'
@@ -153,31 +157,73 @@ export function AboutPage() {
         <div className="mx-auto max-w-[1220px] px-4 sm:px-8">
           <StaggerContainer className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <StaggerItem>
-              <div className="group h-full rounded-[26px] border border-[#0D6E6E]/12 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E5F6EE] text-[#0D6E6E] transition-transform duration-300 group-hover:scale-105">
-                  <Target className="h-6 w-6 text-[#0D6E6E]" />
+              <button
+                type="button"
+                aria-pressed={selectedStatement === 'mission'}
+                onClick={() => setSelectedStatement('mission')}
+                className={`af-card-transition af-card-pressable group h-full w-full cursor-pointer rounded-[26px] border p-7 text-left sm:p-10 ${
+                  selectedStatement === 'mission' ? 'af-card-active' : 'af-card-idle'
+                }`}
+              >
+                <span
+                  className={`af-card-icon inline-flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-105 ${
+                    selectedStatement === 'mission'
+                      ? 'bg-white text-[#0D6E6E] shadow-sm'
+                      : 'bg-[#E5F6EE] text-[#0D6E6E]'
+                  }`}
+                >
+                  <Target className="h-6 w-6" />
                 </span>
-                <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
+                <h2
+                  className={`af-card-title mt-5 font-display text-2xl font-extrabold transition-colors ${
+                    selectedStatement === 'mission' ? 'text-white' : 'text-[#0D6E6E]'
+                  }`}
+                >
                   {t.missionVision.missionTitle}
                 </h2>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/80">
+                <p
+                  className={`af-card-body mt-3 text-[0.98rem] leading-relaxed transition-colors ${
+                    selectedStatement === 'mission' ? 'text-[#D8EFEA]' : 'text-[#0D2622]/80'
+                  }`}
+                >
                   {t.missionVision.missionText}
                 </p>
-              </div>
+              </button>
             </StaggerItem>
 
             <StaggerItem>
-              <div className="group h-full rounded-[26px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#0D6E6E] transition-transform duration-300 group-hover:scale-105">
-                  <Compass className="h-6 w-6 text-[#0D6E6E]" />
+              <button
+                type="button"
+                aria-pressed={selectedStatement === 'vision'}
+                onClick={() => setSelectedStatement('vision')}
+                className={`af-card-transition af-card-pressable group h-full w-full cursor-pointer rounded-[26px] border p-7 text-left sm:p-10 ${
+                  selectedStatement === 'vision' ? 'af-card-active' : 'af-card-idle'
+                }`}
+              >
+                <span
+                  className={`af-card-icon inline-flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-105 ${
+                    selectedStatement === 'vision'
+                      ? 'bg-white text-[#0D6E6E] shadow-sm'
+                      : 'bg-[#E5F6EE] text-[#0D6E6E]'
+                  }`}
+                >
+                  <Compass className="h-6 w-6" />
                 </span>
-                <h2 className="mt-5 font-display text-2xl font-extrabold text-[#0D6E6E]">
+                <h2
+                  className={`af-card-title mt-5 font-display text-2xl font-extrabold transition-colors ${
+                    selectedStatement === 'vision' ? 'text-white' : 'text-[#0D6E6E]'
+                  }`}
+                >
                   {t.missionVision.visionTitle}
                 </h2>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-[#0D2622]/82">
+                <p
+                  className={`af-card-body mt-3 text-[0.98rem] leading-relaxed transition-colors ${
+                    selectedStatement === 'vision' ? 'text-[#D8EFEA]' : 'text-[#0D2622]/82'
+                  }`}
+                >
                   {t.missionVision.visionText}
                 </p>
-              </div>
+              </button>
             </StaggerItem>
           </StaggerContainer>
         </div>
@@ -326,11 +372,12 @@ export function AboutPage() {
           />
 
           <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {MISSION_ORDER.map((id, idx) => (
+            {MISSION_ORDER.map((id) => (
               <StaggerItem key={id}>
                 <MissionCard
                   missionId={id}
-                  variant={idx === 3 ? 'forest' : idx === 1 ? 'mint' : 'light'}
+                  isActive={activeMissionId === id}
+                  onActivate={() => setActiveMissionId(id)}
                 />
               </StaggerItem>
             ))}

@@ -26,13 +26,20 @@ export function FeaturedCampaignsSection() {
   const [startIndex, setStartIndex] = useState(0);
   const items = t.campaigns.items;
   const total = items.length;
+  const [selectedId, setSelectedId] = useState<string>(
+    items[0]?.id ?? 'sample-meal-drive'
+  );
 
   const handlePrev = () => {
-    setStartIndex((prev) => (prev - 1 + total) % total);
+    const nextStart = (startIndex - 1 + total) % total;
+    setStartIndex(nextStart);
+    setSelectedId(items[nextStart].id);
   };
 
   const handleNext = () => {
-    setStartIndex((prev) => (prev + 1) % total);
+    const nextStart = (startIndex + 1) % total;
+    setStartIndex(nextStart);
+    setSelectedId(items[nextStart].id);
   };
 
   const orderedCampaigns = [
@@ -102,6 +109,7 @@ export function FeaturedCampaignsSection() {
               const Icon = campaignIconById[campaign.id] ?? HandHeart;
               const img =
                 CAMPAIGN_IMAGES[campaign.id] ?? CAMPAIGN_IMAGES['sample-meal-drive'];
+              const isSelected = selectedId === campaign.id;
               return (
                 <motion.article
                   layout
@@ -110,9 +118,10 @@ export function FeaturedCampaignsSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                  className={`group flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#0D6E6E]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0D6E6E]/10 ${
-                    idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
-                  }`}
+                  onClick={() => setSelectedId(campaign.id)}
+                  className={`af-card-transition af-card-pressable group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border ${
+                    isSelected ? 'af-card-active' : 'af-card-idle'
+                  } ${idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}
                 >
                   <div>
                     {/* HopeRise Inset Rounded Photo with Frosted Tag & Warm Amber Badge */}
@@ -139,28 +148,50 @@ export function FeaturedCampaignsSection() {
 
                       <span
                         aria-hidden="true"
-                        className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F09837] text-white shadow-md"
+                        className={`af-card-icon absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full shadow-md transition-colors duration-300 ${
+                          isSelected ? 'bg-white text-[#0D6E6E]' : 'bg-[#F09837] text-white'
+                        }`}
                       >
                         <Heart className="h-4 w-4 fill-current" />
                       </span>
                     </div>
 
                     <div className="px-6 pt-3 pb-4">
-                      <h3 className="font-display text-lg font-extrabold leading-snug text-[#0D2622]">
+                      <h3
+                        className={`af-card-title font-display text-lg font-extrabold leading-snug transition-colors duration-200 ${
+                          isSelected ? 'text-white' : 'text-[#0D2622]'
+                        }`}
+                      >
                         {campaign.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4D625E]">
+                      <p
+                        className={`af-card-body mt-2 text-sm leading-relaxed transition-colors duration-200 ${
+                          isSelected ? 'text-[#D8EFEA]' : 'text-[#4D625E]'
+                        }`}
+                      >
                         {campaign.description}
                       </p>
                     </div>
                   </div>
 
                   <div className="px-6 pt-2 pb-6">
-                    <div className="border-t border-[#E6EFEC] pt-3.5">
-                      <p className="font-display text-[0.7rem] font-bold tracking-wide text-[#0D6E6E] uppercase">
+                    <div
+                      className={`border-t pt-3.5 transition-colors duration-200 ${
+                        isSelected ? 'border-white/15' : 'border-[#E6EFEC]'
+                      }`}
+                    >
+                      <p
+                        className={`af-card-accent font-display text-[0.7rem] font-bold tracking-wide uppercase transition-colors duration-200 ${
+                          isSelected ? 'text-[#F5B056]' : 'text-[#0D6E6E]'
+                        }`}
+                      >
                         {campaign.statusLabel}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#526360]">
+                      <p
+                        className={`af-card-body mt-0.5 text-xs transition-colors duration-200 ${
+                          isSelected ? 'text-[#D8EFEA]' : 'text-[#526360]'
+                        }`}
+                      >
                         {campaign.transparencyNote}
                       </p>
                     </div>
@@ -168,13 +199,23 @@ export function FeaturedCampaignsSection() {
                     <div className="mt-4 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
                       <Link
                         to={`/campaigns/${campaign.id}`}
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#0D6E6E]/20 bg-[#F6FAF8] px-4 py-2.5 font-display text-xs font-bold text-[#0D2622] transition-all hover:bg-[#E5F6EE] active:scale-[0.98]"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`inline-flex min-h-[42px] items-center justify-center rounded-full border px-4 py-2.5 font-display text-xs font-bold transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
+                          isSelected
+                            ? 'border-white/30 bg-white/15 text-white hover:bg-white/25'
+                            : 'border-[#0D6E6E]/20 bg-[#F6FAF8] text-[#0D2622] hover:bg-[#E5F6EE]'
+                        }`}
                       >
                         {t.common.learnMore}
                       </Link>
                       <a
                         href="#donate-upi"
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0D6E6E] px-4 py-2.5 font-display text-xs font-bold text-white transition-all hover:bg-[#095555] active:scale-[0.98]"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`inline-flex min-h-[42px] items-center justify-center rounded-full px-4 py-2.5 font-display text-xs font-bold transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
+                          isSelected
+                            ? 'bg-white text-[#074444] shadow-sm hover:bg-[#F5B056] hover:text-white'
+                            : 'bg-[#0D6E6E] text-white hover:bg-[#095555]'
+                        }`}
                       >
                         {t.common.donateNow}
                       </a>
@@ -200,11 +241,14 @@ export function FeaturedCampaignsSection() {
                 role="tab"
                 aria-selected={active}
                 aria-label={camp.title}
-                onClick={() => setStartIndex(idx)}
-                className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                onClick={() => {
+                  setStartIndex(idx);
+                  setSelectedId(camp.id);
+                }}
+                className={`h-2.5 cursor-pointer rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
                   active
                     ? 'w-7 bg-[#0D6E6E]'
-                    : 'w-2 bg-[#0D6E6E]/25 hover:bg-[#0D6E6E]/50'
+                    : 'w-2.5 bg-[#0D6E6E]/25 hover:bg-[#0D6E6E]/55'
                 }`}
               />
             );

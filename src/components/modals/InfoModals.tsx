@@ -323,12 +323,12 @@ export function InfoModals({
                         key={key}
                         to={`/our-work/${key}`}
                         onClick={onClose}
-                        className="rounded-2xl border border-[#0D6E6E]/12 bg-white p-4 transition-colors hover:border-[#0D6E6E]/40 hover:bg-[#E5F6EE]/40"
+                        className="af-card-transition af-card-idle af-card-pressable rounded-2xl border p-4"
                       >
-                        <h3 className="font-display text-base font-bold text-[#0D6E6E]">
+                        <h3 className="af-card-title font-display text-base font-bold text-[#0D6E6E] transition-colors">
                           {area.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#0D2622]/75">
+                        <p className="af-card-body mt-1 text-xs leading-relaxed text-[#0D2622]/75 transition-colors">
                           {area.description}
                         </p>
                       </Link>

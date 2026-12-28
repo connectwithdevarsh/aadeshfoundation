@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Handshake, HeartHandshake, Users } from 'lucide-react';
 import { useTranslation } from '../i18n';
@@ -22,6 +23,9 @@ const roleMissionId: Record<string, string> = {
 
 export function GetInvolvedPage() {
   const { t, language } = useTranslation();
+  const [activeStepNum, setActiveStepNum] = useState<string>(
+    t.involve.howSteps[0]?.num ?? '01'
+  );
 
   const involvedFaqs: FaqItem[] = t.faq.items.slice(3, 8).map((item) => ({
     id: item.id,
@@ -76,21 +80,45 @@ export function GetInvolvedPage() {
           />
 
           <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {t.involve.howSteps.map((step) => (
-              <StaggerItem key={step.num}>
-                <div className="h-full rounded-[24px] border border-[#0D6E6E]/12 bg-white p-7 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                  <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0D6E6E] font-display text-lg font-extrabold text-[#F8C978]">
-                    {step.num}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D6E6E]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
-                    {step.desc}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
+            {t.involve.howSteps.map((step) => {
+              const isSelected = activeStepNum === step.num;
+              return (
+                <StaggerItem key={step.num}>
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveStepNum(step.num)}
+                    className={`af-card-transition af-card-pressable h-full w-full cursor-pointer rounded-[24px] border p-7 text-center ${
+                      isSelected ? 'af-card-active' : 'af-card-idle'
+                    }`}
+                  >
+                    <span
+                      className={`af-card-icon mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full font-display text-lg font-extrabold transition-all duration-300 ${
+                        isSelected
+                          ? 'bg-white text-[#0D6E6E] shadow-sm'
+                          : 'bg-[#0D6E6E] text-[#F8C978]'
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                    <h3
+                      className={`af-card-title mt-4 font-display text-xl font-extrabold transition-colors ${
+                        isSelected ? 'text-white' : 'text-[#0D6E6E]'
+                      }`}
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className={`af-card-body mt-2 text-sm leading-relaxed transition-colors ${
+                        isSelected ? 'text-[#D8EFEA]' : 'text-[#0D2622]/78'
+                      }`}
+                    >
+                      {step.desc}
+                    </p>
+                  </button>
+                </StaggerItem>
+              );
+            })}
           </StaggerContainer>
         </div>
       </section>
@@ -117,28 +145,28 @@ export function GetInvolvedPage() {
               const targetMission = roleMissionId[role.id] ?? 'hungry-relief';
               return (
                 <StaggerItem key={role.id}>
-                  <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#0D6E6E]/12 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <div className="af-card-transition af-card-idle af-card-pressable flex h-full flex-col justify-between rounded-[22px] border p-6">
                     <div>
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E]">
+                      <span className="af-card-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F6EE] text-[#0D6E6E] transition-colors">
                         <Users className="h-5 w-5" />
                       </span>
-                      <span className="mt-3 block font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
+                      <span className="af-card-accent mt-3 block font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase transition-colors">
                         {role.missionArea}
                       </span>
-                      <h3 className="mt-1 font-display text-lg font-extrabold text-[#0D6E6E]">
+                      <h3 className="af-card-title mt-1 font-display text-lg font-extrabold text-[#0D6E6E] transition-colors">
                         {role.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#0D2622]/78">
+                      <p className="af-card-body mt-2 text-sm leading-relaxed text-[#0D2622]/78 transition-colors">
                         {role.description}
                       </p>
                     </div>
                     <div className="mt-5 border-t border-[#0D6E6E]/10 pt-3">
-                      <p className="text-xs font-medium text-[#0D2622]/65">
+                      <p className="af-card-body text-xs font-medium text-[#0D2622]/65 transition-colors">
                         {role.timeCommitment}
                       </p>
                       <Link
                         to={`/volunteer?area=${encodeURIComponent(targetMission)}`}
-                        className="mt-2 inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#0D6E6E] hover:text-[#074444]"
+                        className="af-card-accent mt-2 inline-flex items-center gap-1.5 rounded-lg font-display text-xs font-bold text-[#0D6E6E] hover:text-[#074444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
                       >
                         <span>{t.common.volunteerWithUs}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -172,24 +200,24 @@ export function GetInvolvedPage() {
           <StaggerContainer className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {t.involve.partnerships.map((tier) => (
               <StaggerItem key={tier.id}>
-                <div className="flex h-full flex-col justify-between rounded-[24px] border border-[#0D6E6E]/12 bg-[#E5F6EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="af-card-transition af-card-mint af-card-pressable flex h-full flex-col justify-between rounded-[24px] border p-7">
                   <div>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0D6E6E]">
+                    <span className="af-card-icon inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0D6E6E] transition-colors">
                       <Handshake className="h-5 w-5 text-[#0D6E6E]" />
                     </span>
-                    <span className="mt-3 block font-display text-xs font-bold text-[#0D6E6E] uppercase">
+                    <span className="af-card-accent mt-3 block font-display text-xs font-bold text-[#0D6E6E] uppercase transition-colors">
                       {tier.audience}
                     </span>
-                    <h3 className="mt-1 font-display text-xl font-extrabold text-[#0D6E6E]">
+                    <h3 className="af-card-title mt-1 font-display text-xl font-extrabold text-[#0D6E6E] transition-colors">
                       {tier.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#0D2622]/80">
+                    <p className="af-card-body mt-2.5 text-sm leading-relaxed text-[#0D2622]/80 transition-colors">
                       {tier.description}
                     </p>
-                    <ul className="mt-4 space-y-2 text-xs text-[#0D2622]/78">
+                    <ul className="af-card-body mt-4 space-y-2 text-xs text-[#0D2622]/78 transition-colors">
                       {tier.examples.map((ex) => (
                         <li key={ex} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D6E6E]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
                           <span>{ex}</span>
                         </li>
                       ))}
@@ -198,7 +226,7 @@ export function GetInvolvedPage() {
 
                   <Link
                     to="/partner"
-                    className="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444]"
+                    className="af-card-accent mt-6 inline-flex items-center gap-2 rounded-lg font-display text-sm font-bold text-[#0D6E6E] hover:text-[#074444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E]"
                   >
                     <span>{t.common.partnerWithUs}</span>
                     <ArrowRight className="h-4 w-4" />

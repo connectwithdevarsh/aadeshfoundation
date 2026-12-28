@@ -1,7 +1,12 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Copy, Mail, PhoneCall, Send } from 'lucide-react';
 import { FOUNDATION_INFO } from '../../data/foundationData';
 import { useTranslation } from '../../i18n';
+
+interface PartnershipFormProps {
+  selectedPartnerIndex?: number;
+  onPartnerTypeChange?: (index: number) => void;
+}
 
 interface PartnershipErrors {
   organization?: string;
@@ -10,17 +15,26 @@ interface PartnershipErrors {
   phone?: string;
 }
 
-export function PartnershipForm() {
+export function PartnershipForm({
+  selectedPartnerIndex,
+  onPartnerTypeChange,
+}: PartnershipFormProps = {}) {
   const { t } = useTranslation();
   const [organization, setOrganization] = useState('');
   const [contactPerson, setContactPerson] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [partnerIndex, setPartnerIndex] = useState(0);
+  const [partnerIndex, setPartnerIndex] = useState(selectedPartnerIndex ?? 0);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<PartnershipErrors>({});
   const [preparedText, setPreparedText] = useState('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (selectedPartnerIndex !== undefined) {
+      setPartnerIndex(selectedPartnerIndex);
+    }
+  }, [selectedPartnerIndex]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -211,7 +225,11 @@ export function PartnershipForm() {
           <select
             id="pf-type"
             value={partnerIndex}
-            onChange={(e) => setPartnerIndex(Number(e.target.value))}
+            onChange={(e) => {
+              const next = Number(e.target.value);
+              setPartnerIndex(next);
+              onPartnerTypeChange?.(next);
+            }}
             className={inputClass()}
           >
             {t.forms.partnerOptions.map((opt, idx) => (

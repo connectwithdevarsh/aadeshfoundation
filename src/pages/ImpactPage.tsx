@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FileText, Info, ShieldCheck } from 'lucide-react';
 import { IMPACT_GALLERY_MEDIA } from '../data/foundationData';
 import { MISSION_ORDER } from '../data/pagesData';
@@ -17,6 +18,9 @@ import { CTASection } from '../components/common/CTASection';
 
 export function ImpactPage() {
   const { t, language } = useTranslation();
+  const [selectedMetricId, setSelectedMetricId] = useState<string>(
+    t.stats.items[0]?.id ?? 'families'
+  );
 
   const galleryImages: GalleryImage[] = IMPACT_GALLERY_MEDIA.map((item, idx) => ({
     id: item.id,
@@ -68,6 +72,8 @@ export function ImpactPage() {
                   label={metric.label}
                   value={metric.value}
                   note={metric.note}
+                  isActive={selectedMetricId === metric.id}
+                  onSelect={() => setSelectedMetricId(metric.id)}
                 />
               </StaggerItem>
             ))}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { HeartHandshake, ShieldCheck, Sprout, Users } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import { AnimatedCounter } from '../common/AnimatedCounter';
@@ -7,6 +8,7 @@ const valueIcons = [HeartHandshake, ShieldCheck, Sprout, Users];
 
 export function ImpactStatsBar() {
   const { t } = useTranslation();
+  const [selectedMetricId, setSelectedMetricId] = useState<string | null>(null);
 
   return (
     <section
@@ -47,26 +49,45 @@ export function ImpactStatsBar() {
               </span>
             </div>
 
-            <StaggerContainer className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
-              {t.stats.items.map((metric, idx) => (
-                <StaggerItem
-                  key={metric.id}
-                  className="text-center"
-                >
-                  <p className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-5xl">
-                    <AnimatedCounter
-                      value={metric.value}
-                      durationMs={1250 + idx * 140}
-                    />
-                  </p>
-                  <p className="mt-2 font-display text-xs font-bold tracking-wide text-[#E5F6EE] uppercase sm:text-sm">
-                    {metric.label}
-                  </p>
-                  <p className="mt-0.5 text-[0.72rem] text-[#B8DFD8]">
-                    {metric.note}
-                  </p>
-                </StaggerItem>
-              ))}
+            <StaggerContainer className="grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-5">
+              {t.stats.items.map((metric, idx) => {
+                const isSelected = selectedMetricId === metric.id;
+                return (
+                  <StaggerItem key={metric.id}>
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() =>
+                        setSelectedMetricId((prev) =>
+                          prev === metric.id ? null : metric.id
+                        )
+                      }
+                      className={`af-card-transition h-full w-full cursor-pointer rounded-2xl border p-4 text-center active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B056] sm:p-5 ${
+                        isSelected
+                          ? 'border-[#F5B056]/80 bg-[#053535]/75 shadow-lg shadow-black/25 -translate-y-1'
+                          : 'border-white/10 bg-white/[0.06] hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.12]'
+                      }`}
+                    >
+                      <p className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-5xl">
+                        <AnimatedCounter
+                          value={metric.value}
+                          durationMs={1250 + idx * 140}
+                        />
+                      </p>
+                      <p
+                        className={`mt-2 font-display text-xs font-bold tracking-wide uppercase sm:text-sm ${
+                          isSelected ? 'text-[#F5B056]' : 'text-[#E5F6EE]'
+                        }`}
+                      >
+                        {metric.label}
+                      </p>
+                      <p className="mt-0.5 text-[0.72rem] text-[#B8DFD8]">
+                        {metric.note}
+                      </p>
+                    </button>
+                  </StaggerItem>
+                );
+              })}
             </StaggerContainer>
           </div>
         </SectionReveal>

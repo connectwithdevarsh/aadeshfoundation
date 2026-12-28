@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { HeartHandshake, ShieldCheck, Sprout } from 'lucide-react';
 import { WHY_US_MEDIA } from '../../data/foundationData';
 import { useTranslation } from '../../i18n';
@@ -8,13 +9,16 @@ import {
 } from '../common/SectionReveal';
 
 const pillarStyles = [
-  { Icon: HeartHandshake, tone: 'bg-[#E5F6EE] text-[#0D2622] border-[#0D6E6E]/12', offset: 'lg:ml-8' },
-  { Icon: ShieldCheck, tone: 'bg-[#FFF3E3] text-[#0D2622] border-[#F09837]/25', offset: 'lg:mr-10' },
-  { Icon: Sprout, tone: 'bg-white text-[#0D2622] border-[#0D6E6E]/12', offset: 'lg:ml-14' },
+  { Icon: HeartHandshake, offset: 'lg:ml-8' },
+  { Icon: ShieldCheck, offset: 'lg:mr-10' },
+  { Icon: Sprout, offset: 'lg:ml-14' },
 ];
 
 export function WhyUsSection() {
   const { t } = useTranslation();
+  const [activePillarId, setActivePillarId] = useState<string>(
+    t.whyUs.pillars[1]?.id ?? t.whyUs.pillars[0]?.id ?? 'transparent-intent'
+  );
 
   return (
     <section id="why-us" className="py-6 sm:py-10">
@@ -48,30 +52,50 @@ export function WhyUsSection() {
               </div>
             </div>
 
-            {/* Right staggered commitment cards */}
+            {/* Right staggered interactive commitment cards */}
             <StaggerContainer className="flex flex-col gap-4 lg:col-span-7">
               {t.whyUs.pillars.map((pillar, idx) => {
                 const style = pillarStyles[idx] ?? pillarStyles[0];
                 const Icon = style.Icon;
+                const isActive = activePillarId === pillar.id;
                 return (
                   <StaggerItem key={pillar.id}>
-                    <div
-                      className={`group rounded-2xl border p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 ${style.tone} ${style.offset}`}
+                    <button
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setActivePillarId(pillar.id)}
+                      className={`af-card-transition af-card-pressable group w-full cursor-pointer rounded-2xl border p-5 text-left sm:p-6 ${
+                        isActive ? 'af-card-active' : 'af-card-idle'
+                      } ${style.offset}`}
                     >
                       <div className="flex items-start gap-4">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#0D6E6E] shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <span
+                          className={`af-card-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105 ${
+                            isActive
+                              ? 'bg-white text-[#0D6E6E] shadow-sm'
+                              : 'bg-[#E5F6EE] text-[#0D6E6E] shadow-xs'
+                          }`}
+                        >
                           <Icon className="h-5 w-5" />
                         </span>
                         <div>
-                          <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#0D2622]">
+                          <h3
+                            className={`af-card-title font-display text-lg font-bold tracking-[-0.01em] transition-colors duration-200 ${
+                              isActive ? 'text-white' : 'text-[#0D2622]'
+                            }`}
+                          >
                             {pillar.title}
                           </h3>
-                          <p className="mt-1.5 text-[0.93rem] leading-relaxed text-[#4D625E]">
+                          <p
+                            className={`af-card-body mt-1.5 text-[0.93rem] leading-relaxed transition-colors duration-200 ${
+                              isActive ? 'text-[#D8EFEA]' : 'text-[#4D625E]'
+                            }`}
+                          >
                             {pillar.description}
                           </p>
                         </div>
                       </div>
-                    </div>
+                    </button>
                   </StaggerItem>
                 );
               })}

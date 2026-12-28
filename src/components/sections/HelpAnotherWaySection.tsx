@@ -37,7 +37,7 @@ export function HelpAnotherWaySection() {
               <SectionReveal key={option.id} delay={idx * 0.06}>
                 <Link
                   to={routeByOptionId[option.id] ?? '/get-involved'}
-                  className="group relative block h-[370px] w-full overflow-hidden rounded-[24px] bg-[#074444] text-left shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#0D6E6E]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E6E] md:h-[380px] lg:h-[420px]"
+                  className="af-card-transition group relative block h-[370px] w-full overflow-hidden rounded-[24px] bg-[#074444] text-left shadow-md hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#0D6E6E]/25 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D6E6E] md:h-[380px] lg:h-[420px]"
                 >
                   <img
                     src={media.src}

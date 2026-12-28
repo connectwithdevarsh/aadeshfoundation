@@ -84,25 +84,36 @@ export function VolunteerPage() {
                     <button
                       key={role.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setSelectedArea(areaKey)}
-                      className={`min-h-[44px] w-full cursor-pointer rounded-2xl border p-5 text-left transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
-                        active
-                          ? 'border-[#0D6E6E] bg-[#E5F6EE] shadow-sm'
-                          : 'border-[#0D6E6E]/12 bg-white hover:border-[#0D6E6E]/60 hover:shadow-xs'
+                      className={`af-card-transition af-card-pressable min-h-[44px] w-full cursor-pointer rounded-2xl border p-5 text-left ${
+                        active ? 'af-card-active' : 'af-card-idle'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-xs font-bold text-[#0D6E6E] uppercase">
+                        <span
+                          className={`af-card-accent font-display text-xs font-bold uppercase transition-colors ${
+                            active ? 'text-[#F5B056]' : 'text-[#0D6E6E]'
+                          }`}
+                        >
                           {role.missionArea}
                         </span>
                         {active && (
-                          <CheckCircle2 className="h-4.5 w-4.5 text-[#0D6E6E]" />
+                          <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-white" />
                         )}
                       </div>
-                      <h3 className="mt-1.5 font-display text-lg font-extrabold text-[#0D6E6E]">
+                      <h3
+                        className={`af-card-title mt-1.5 font-display text-lg font-extrabold transition-colors ${
+                          active ? 'text-white' : 'text-[#0D6E6E]'
+                        }`}
+                      >
                         {role.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#0D2622]/75">
+                      <p
+                        className={`af-card-body mt-1 text-xs leading-relaxed transition-colors ${
+                          active ? 'text-[#D8EFEA]' : 'text-[#0D2622]/75'
+                        }`}
+                      >
                         {role.description}
                       </p>
                     </button>

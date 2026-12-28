@@ -127,18 +127,22 @@ export function UpiDonationWidget({
           <p className="font-display text-xs font-bold tracking-wider text-[#0D6E6E] uppercase">
             {t.donation.causeLabel}
           </p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+          <div
+            role="radiogroup"
+            aria-label={t.donation.causeLabel}
+            className="mt-2.5 flex flex-wrap gap-2"
+          >
             {causes.map((cause) => {
               const active = selectedCause === cause;
               return (
                 <button
                   key={cause}
                   type="button"
+                  role="radio"
+                  aria-checked={active}
                   onClick={() => setSelectedCause(cause)}
-                  className={`cursor-pointer rounded-full px-3.5 py-2 font-display text-xs font-bold transition-all ${
-                    active
-                      ? 'bg-[#0D6E6E] text-white shadow-xs'
-                      : 'border border-[#0D6E6E]/18 bg-[#F6FAF8] text-[#0D2622] hover:bg-[#E5F6EE]'
+                  className={`af-card-transition min-h-[40px] cursor-pointer rounded-full border px-4 py-2 font-display text-xs font-bold active:scale-[0.98] ${
+                    active ? 'af-chip-active' : 'af-chip-idle'
                   }`}
                 >
                   {cause}
@@ -160,14 +164,13 @@ export function UpiDonationWidget({
                 <button
                   key={amt}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setSelectedAmount(amt);
                     setCustomAmount('');
                   }}
-                  className={`min-h-[44px] cursor-pointer rounded-xl border py-3 font-display text-sm font-extrabold transition-all active:scale-[0.98] ${
-                    active
-                      ? 'border-[#0D6E6E] bg-[#E5F6EE] text-[#0D6E6E] shadow-xs ring-1 ring-[#0D6E6E]'
-                      : 'border-[#0D6E6E]/15 bg-[#F6FAF8] text-[#0D2622] hover:border-[#0D6E6E]/40'
+                  className={`af-card-transition af-card-pressable min-h-[48px] cursor-pointer rounded-xl border py-3 font-display text-sm font-extrabold ${
+                    active ? 'af-card-active' : 'af-card-idle'
                   }`}
                 >
                   ₹{amt.toLocaleString('en-IN')}
@@ -273,22 +276,27 @@ export function UpiDonationWidget({
             {t.donation.appsHeading}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {UPI_CONFIG.supportedApps.map((app) => (
-              <a
-                key={app}
-                href={isCustomInvalid ? undefined : intentUrl}
-                onClick={(e) => {
-                  if (isCustomInvalid) {
-                    e.preventDefault();
-                    return;
-                  }
-                  handleUpiLaunch(app);
-                }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#0D6E6E]/18 bg-[#F6FAF8] px-3 py-2.5 text-center font-display text-xs font-bold text-[#0D2622] transition-all hover:border-[#0D6E6E] hover:bg-[#E5F6EE] active:scale-[0.98]"
-              >
-                {app}
-              </a>
-            ))}
+            {UPI_CONFIG.supportedApps.map((app) => {
+              const activeApp = attemptedApp === app;
+              return (
+                <a
+                  key={app}
+                  href={isCustomInvalid ? undefined : intentUrl}
+                  onClick={(e) => {
+                    if (isCustomInvalid) {
+                      e.preventDefault();
+                      return;
+                    }
+                    handleUpiLaunch(app);
+                  }}
+                  className={`af-card-transition inline-flex min-h-[44px] items-center justify-center rounded-xl border px-3 py-2.5 text-center font-display text-xs font-bold active:scale-[0.98] ${
+                    activeApp ? 'af-chip-active' : 'af-chip-idle'
+                  }`}
+                >
+                  {app}
+                </a>
+              );
+            })}
           </div>
 
           {/* Desktop / Unsupported Browser Guidance Fallback */}

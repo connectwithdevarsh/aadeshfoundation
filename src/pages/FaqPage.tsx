@@ -100,17 +100,17 @@ export function FaqPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`relative cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold transition-colors ${
+                  className={`af-card-transition relative min-h-[40px] cursor-pointer rounded-full border px-4 py-2 font-display text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
                     active
-                      ? 'text-white'
-                      : 'border border-[#0D6E6E]/15 bg-white text-[#0D6E6E] hover:bg-[#E5F6EE]'
+                      ? 'border-[#0D6E6E] text-white'
+                      : 'af-chip-idle'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="faq-cat-pill"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#0D6E6E]"
+                      className="af-chip-active absolute inset-0 rounded-full"
                     />
                   )}
                   <span className="relative z-10">{label}</span>

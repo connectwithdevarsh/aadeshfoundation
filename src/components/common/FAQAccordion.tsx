@@ -32,14 +32,18 @@ export function FAQAccordion({ items, defaultOpenId }: FAQAccordionProps) {
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${item.id}`}
               onClick={() => setOpenId(isOpen ? null : item.id)}
-              className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-[1rem] font-bold text-[#0D2622] sm:px-6 sm:py-5 sm:text-[1.03rem] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0D6E6E]"
+              className={`af-card-transition flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-[1rem] font-bold sm:px-6 sm:py-5 sm:text-[1.03rem] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0D6E6E] ${
+                isOpen
+                  ? 'bg-gradient-to-r from-[#0E7A7A] to-[#074444] text-white'
+                  : 'text-[#0D2622] hover:bg-[#F6FAF8]'
+              }`}
             >
               <span>{item.question}</span>
               <span
                 aria-hidden="true"
                 className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
                   isOpen
-                    ? 'rotate-180 bg-[#0D6E6E] text-white'
+                    ? 'rotate-180 bg-white text-[#0D6E6E] shadow-xs'
                     : 'bg-[#E5F6EE] text-[#0D6E6E]'
                 }`}
               >

@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 import { MISSION_ORDER } from '../data/pagesData';
 import { useTranslation } from '../i18n';
+import type { MissionArea } from '../types/foundation';
 import { PageHero } from '../components/common/PageHero';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { SectionReveal } from '../components/common/SectionReveal';
@@ -11,6 +13,7 @@ import { ActionPillButton } from '../components/common/ActionPillButton';
 
 export function OurWorkPage() {
   const { t } = useTranslation();
+  const [activePillar, setActivePillar] = useState<MissionArea['id']>('healthcare');
   const kidney = t.missions.items['kidney-awareness'];
 
   return (
@@ -42,15 +45,25 @@ export function OurWorkPage() {
             {t.missions.sectionEyebrow}:
           </span>
           <div className="flex flex-wrap gap-2">
-            {MISSION_ORDER.map((id) => (
-              <Link
-                key={id}
-                to={`/our-work/${id}`}
-                className="inline-flex min-h-[38px] items-center rounded-full border border-[#0D6E6E]/15 bg-[#E5F6EE]/70 px-3.5 py-1.5 font-display text-xs font-bold text-[#0D6E6E] transition-all hover:bg-[#0D6E6E] hover:text-white active:scale-[0.98]"
-              >
-                {t.missions.items[id].title}
-              </Link>
-            ))}
+            {MISSION_ORDER.map((id) => {
+              const active = activePillar === id;
+              return (
+                <Link
+                  key={id}
+                  to={`/our-work/${id}`}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setActivePillar(id);
+                  }}
+                  onFocus={() => setActivePillar(id)}
+                  onClick={() => setActivePillar(id)}
+                  className={`af-card-transition inline-flex min-h-[38px] items-center rounded-full border px-3.5 py-1.5 font-display text-xs font-bold active:scale-[0.98] ${
+                    active ? 'af-chip-active' : 'af-chip-idle'
+                  }`}
+                >
+                  {t.missions.items[id].title}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -71,16 +84,33 @@ export function OurWorkPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <SectionReveal className="lg:col-span-7">
-              <MissionCard missionId="hungry-relief" variant="light" />
+              <MissionCard
+                missionId="hungry-relief"
+                isActive={activePillar === 'hungry-relief'}
+                onActivate={() => setActivePillar('hungry-relief')}
+              />
             </SectionReveal>
             <SectionReveal delay={0.05} className="lg:col-span-5">
-              <MissionCard missionId="social-welfare" variant="mint" />
+              <MissionCard
+                missionId="social-welfare"
+                variant="mint"
+                isActive={activePillar === 'social-welfare'}
+                onActivate={() => setActivePillar('social-welfare')}
+              />
             </SectionReveal>
             <SectionReveal delay={0.08} className="lg:col-span-5">
-              <MissionCard missionId="healthcare" variant="light" />
+              <MissionCard
+                missionId="healthcare"
+                isActive={activePillar === 'healthcare'}
+                onActivate={() => setActivePillar('healthcare')}
+              />
             </SectionReveal>
             <SectionReveal delay={0.12} className="lg:col-span-7">
-              <MissionCard missionId="kidney-awareness" variant="forest" />
+              <MissionCard
+                missionId="kidney-awareness"
+                isActive={activePillar === 'kidney-awareness'}
+                onActivate={() => setActivePillar('kidney-awareness')}
+              />
             </SectionReveal>
           </div>
         </div>

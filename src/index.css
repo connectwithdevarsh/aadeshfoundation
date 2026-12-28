@@ -55,6 +55,132 @@
   }
 }
 
+/* Unified Dark Teal Active-Card & Interactive Surface System */
+.af-card-transition {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.af-card-idle {
+  background-color: #ffffff;
+  border-color: rgba(13, 110, 110, 0.14);
+  color: #0d2622;
+  box-shadow: 0 2px 10px -4px rgba(13, 110, 110, 0.08);
+}
+
+.af-card-mint {
+  background-color: #e8f7f0;
+  border-color: rgba(13, 110, 110, 0.16);
+  color: #0d2622;
+  box-shadow: 0 2px 10px -4px rgba(13, 110, 110, 0.08);
+}
+
+.af-card-active {
+  background-image: linear-gradient(155deg, #0e7a7a 0%, #0d6e6e 48%, #074444 100%);
+  background-color: #0d6e6e;
+  border-color: #0d6e6e;
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px -12px rgba(7, 68, 68, 0.34);
+}
+
+.af-card-pressable:active {
+  background-image: linear-gradient(155deg, #0e7a7a 0%, #0d6e6e 48%, #074444 100%);
+  background-color: #0d6e6e;
+  border-color: #0d6e6e;
+  color: #ffffff;
+  transform: translateY(-2px) scale(0.99);
+  box-shadow: 0 16px 30px -12px rgba(7, 68, 68, 0.3);
+}
+
+.af-card-pressable:active .af-card-title,
+.af-card-active .af-card-title {
+  color: #ffffff;
+}
+
+.af-card-pressable:active .af-card-body,
+.af-card-active .af-card-body {
+  color: #d8efea;
+}
+
+.af-card-pressable:active .af-card-accent,
+.af-card-active .af-card-accent {
+  color: #f5b056;
+}
+
+.af-card-pressable:active .af-card-badge,
+.af-card-active .af-card-badge {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f5b056;
+}
+
+.af-card-pressable:active .af-card-icon,
+.af-card-active .af-card-icon {
+  background-color: #ffffff;
+  color: #0d6e6e;
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.22);
+}
+
+.af-chip-active {
+  background-image: linear-gradient(145deg, #0e7a7a 0%, #0d6e6e 55%, #074444 100%);
+  background-color: #0d6e6e;
+  border-color: #0d6e6e;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(7, 68, 68, 0.36);
+}
+
+.af-chip-idle {
+  background-color: #f6faf8;
+  border-color: rgba(13, 110, 110, 0.16);
+  color: #0d2622;
+}
+
+@media (hover: hover) {
+  .af-card-idle:hover,
+  .af-card-mint:hover {
+    border-color: rgba(13, 110, 110, 0.38);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 34px -14px rgba(13, 110, 110, 0.16);
+  }
+
+  .af-card-active:hover {
+    box-shadow: 0 24px 44px -12px rgba(7, 68, 68, 0.4);
+  }
+
+  .af-chip-idle:hover {
+    background-color: #ffffff;
+    border-color: rgba(13, 110, 110, 0.45);
+    color: #0d6e6e;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -8px rgba(13, 110, 110, 0.16);
+  }
+}
+
+.af-card-idle:focus-visible,
+.af-card-mint:focus-visible,
+.af-card-active:focus-visible,
+.af-chip-idle:focus-visible,
+.af-chip-active:focus-visible {
+  outline: 2px solid #0d6e6e;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-card-transition {
+    transition-duration: 1ms;
+  }
+
+  .af-card-active,
+  .af-card-idle:hover,
+  .af-card-mint:hover,
+  .af-card-pressable:active,
+  .af-chip-idle:hover {
+    transform: none;
+  }
+}
+
 .hoperise-hero-bg {
   background-color: #F9FCFB;
   background-image:
