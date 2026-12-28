@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { LanguageProvider, useTranslation } from './i18n';
 import { ScrollToTop } from './components/common/ScrollToTop';
 import { PublicNavbar } from './components/layout/PublicNavbar';
+import { DeveloperCreditStrip } from './components/layout/DeveloperCreditStrip';
 import { PublicFooter } from './components/layout/PublicFooter';
 import { HomePage } from './pages/HomePage';
 
@@ -131,6 +132,8 @@ function AppShell() {
         <main id="main-content" className="flex-1">
           <AnimatedRoutes />
         </main>
+
+        <DeveloperCreditStrip />
 
         <PublicFooter />
       </div>
